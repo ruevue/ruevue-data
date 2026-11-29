@@ -1,15 +1,16 @@
 'use strict';
 // Convierte el extracto OSM (GeoJSON por líneas, salida de osmium) en el fichero compacto que lee ruevue.
-// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson]
+// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl]
 // Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación, 8 antena móvil,
-// 10-15 comercios y servicios, 20-24 vías. En los nombres de estaciones: "Nombre\tlíneas\tapertura".
+// 10-16 comercios y servicios, 20-26 vías. En los nombres de estaciones y paradas: "Nombre\tlíneas\tapertura".
 // Formato: "RVOSM1" + uint32 longitud de cabecera + cabecera JSON {built, tiles:{clave:[offset,len,n]}} + teselas gzip.
 // Cada tesela (0,5° x 0,5°): uint32 n, uint32 lenNombres, nombres JSON, relleno a 4, float32 lat[n], float32 lon[n], uint32 nombre[n], uint8 cat[n], uint8 extra[n].
 const fs = require('fs');
 const readline = require('readline');
 const zlib = require('zlib');
 
-const [, , IN, OUT, IDFM, GPE, FIBRE, SITES] = process.argv;
+const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES] = process.argv;
+const busLines = new Map(); // id de nodo de parada → Set de números de línea
 const communes = {};
 const GPE_TABLE = require('./gpe');
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
@@ -83,7 +84,12 @@ function sampleLine(line, cat, ex, name) {
 }
 function classify(t) {
   const name = t.name || '';
-  if (t.highway === 'bus_stop') return [0, 0, name];
+  if (t.highway === 'bus_stop') {
+    const refs = new Set(busLines.get(+t['@id']) || []);
+    for (const r of String(t.route_ref || t['route_ref:bus'] || '').split(/[;,]/)) { const x = r.trim(); if (x && x.length <= 6) refs.add(x); }
+    const lines = [...refs].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · ');
+    return [0, 0, lines ? name + '\t' + lines : name];
+  }
   if ((t.railway === 'station' && (t.station === 'subway' || t.subway === 'yes')) || (t.railway === 'subway_entrance' && name)) return [1, 0, name];
   if ((t.railway === 'station' || t.railway === 'halt') && /\bRER\b/.test(t.network || '')) return [3, 0, name];
   if (t.railway === 'tram_stop' || (t.railway === 'station' && t.station === 'light_rail')) return [2, 0, name];
@@ -184,6 +190,28 @@ function loadSites(file) {
   }
   console.log('Antenas móviles:', n);
 }
+// Líneas de bus (relaciones route=bus de OpenStreetMap en formato OPL): «ref» de la línea y nodos miembros (paradas y andenes).
+function loadBusRoutes(file) {
+  const dec = v => v.replace(/%([0-9a-fA-F]+)%/g, (m, h) => String.fromCodePoint(parseInt(h, 16)));
+  let n = 0;
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    if (line[0] !== 'r') continue;
+    const T = / T([^ ]*)/.exec(line), M = / M([^ ]*)/.exec(line);
+    if (!T || !M) continue;
+    const tags = {};
+    for (const kv of T[1].split(',')) { const i = kv.indexOf('='); if (i > 0) tags[dec(kv.slice(0, i))] = dec(kv.slice(i + 1)); }
+    const ref = (tags.ref || '').trim();
+    if (!ref || ref.length > 6 || tags.route !== 'bus' || /^(disused|abandoned|proposed)/.test(tags.state || '')) continue;
+    for (const m of M[1].split(',')) {
+      if (m[0] !== 'n') continue;
+      const id = +m.slice(1, m.indexOf('@'));
+      if (!busLines.has(id)) busLines.set(id, new Set());
+      busLines.get(id).add(ref);
+    }
+    n++;
+  }
+  console.log('Líneas de bus:', n, 'relaciones,', busLines.size, 'paradas');
+}
 // Fibra y cierre del cobre por commune (ANCT «Indicateur France Très Haut Débit», Licence Ouverte 2.0).
 function loadFibre(file) {
   const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
@@ -213,6 +241,7 @@ function loadFibre(file) {
 
 (async () => {
   // Las fuentes complementarias nunca bloquean la generación: si fallan, se avisa y se continúa.
+  if (BUSROUTES && fs.existsSync(BUSROUTES)) { try { loadBusRoutes(BUSROUTES); } catch (e) { console.warn('AVISO líneas de bus:', e.message); } }
   if (FIBRE && fs.existsSync(FIBRE)) { try { loadFibre(FIBRE); } catch (e) { console.warn('AVISO fibra:', e.message); } }
   if (SITES && fs.existsSync(SITES)) { try { loadSites(SITES); } catch (e) { console.warn('AVISO antenas:', e.message); } }
   if (IDFM && fs.existsSync(IDFM)) { try { loadIdfm(IDFM); } catch (e) { console.warn('AVISO IDFM:', e.message); } }
