@@ -11,4 +11,12 @@ jobs:
     steps:
       - run: |
           Q='[out:json][timeout:60];way(48.8545,2.3500,48.8590,2.3620)["name"~"Rivoli|Saint-Antoine"];out tags;'
-          curl -s --retry 3 -X POST --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter | python3 -c "import json,sys; [print(e['id'], json.dumps(e.get('tags',{}), ensure_ascii=False)) for e in json.load(sys.stdin)['elements']]"
+          for EP in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
+            echo "== $EP"
+            curl -s -A "ruevue-data probe (github.com/ruevue/ruevue-data)" --retry 2 -X POST --data-urlencode "data=$Q" "$EP" -o out.json || true
+            head -c 200 out.json; echo
+            if python3 -c "import json; json.load(open('out.json'))" 2>/dev/null; then
+              python3 -c "import json; [print('WAY', e['id'], json.dumps(e.get('tags',{}), ensure_ascii=False)) for e in json.load(open('out.json'))['elements']]"
+              break
+            fi
+          done
