@@ -14,7 +14,7 @@ const busLines = new Map(); // id de nodo de parada → Set de números de líne
 const communes = {};
 const GPE_TABLE = require('./gpe');
 const FUTURES = require('./futures');
-let futureCount = 0; const futureLog = [];
+let futureCount = 0, skippedFutures = 0; const futureLog = [];
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
 const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
@@ -237,7 +237,7 @@ function loadRailRoutes(file) {
 }
 function railLines(la, lo, cat, id) {
   const refs = new Set(railById.get(id) || []);
-  const R = cat === 1 ? 150 : 60, cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
+  const R = cat === 1 ? 150 : 100, cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of railStops.get((cla + i) + ',' + (clo + j)) || []) {
     if (s.mode !== cat) continue;
     const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180);
@@ -321,6 +321,8 @@ function loadFibre(file) {
         const [nm, line, od, mode] = c[2].split('\t');
         const cands = FUTURES.filter(f => f.mode === mode && p[0] >= f.bbox[0] && p[0] <= f.bbox[2] && p[1] >= f.bbox[1] && p[1] <= f.bbox[3]);
         const hit = cands.find(f => line && f.line.toLowerCase() === line.toLowerCase()) || (!line && cands.length === 1 ? cands[0] : null);
+        // Solo proyectos verificados en futures.js: en OSM quedan a veces estaciones ya abiertas marcadas «en obras».
+        if (!hit) { skippedFutures++; continue; }
         const oy = /^\d{4}/.test(od) ? +od.slice(0, 4) : 0; // una fecha ya pasada en OSM no se tiene en cuenta
         const open = oy >= new Date().getFullYear() ? String(oy) : hit ? hit.open : '';
         c[2] = [nm.slice(0, 60), line || (hit ? hit.line : ''), open, mode].join('\t');
@@ -351,7 +353,7 @@ function loadFibre(file) {
   const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
-  console.log('Estaciones en obras fuera de Île-de-France:', futureCount);
+  console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
   for (const l of [...new Set(futureLog)].sort()) console.log('  obra:', l);
   console.log(`Listo: ${total} puntos en ${tiles.size} teselas, ${(off / 1e6).toFixed(1)} MB`);
 })();
