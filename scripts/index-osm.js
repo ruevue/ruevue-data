@@ -14,6 +14,7 @@ const busLines = new Map(); // id de nodo de parada → Set de números de líne
 const communes = {};
 const GPE_TABLE = require('./gpe');
 const FUTURES = require('./futures');
+const STATS = {}; // recuentos por fuente, para validar el extracto antes de publicarlo
 let futureCount = 0, skippedFutures = 0; const futureLog = [];
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
@@ -161,6 +162,7 @@ function loadIdfm(file) {
   }
   for (const s of stations.values()) add(s.lat, s.lon, s.cat, 0, s.name + '\t' + [...s.lines].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · '));
   idfmLoaded = stations.size > 50;
+  STATS.idfm = stations.size;
   console.log('IDFM:', stations.size, 'estaciones metro/RER/tram');
   if (!idfmLoaded) console.warn('AVISO: el fichero IDFM no tiene el formato esperado; se usa OpenStreetMap para metro, RER y tram en Île-de-France.');
 }
@@ -180,6 +182,7 @@ function loadGpe(file) {
     add(g.coordinates[1], g.coordinates[0], 7, 0, String(display).slice(0, 60) + '\t' + hit.lines + '\t' + hit.open);
     ok++;
   }
+  STATS.gpe = ok;
   console.log('GPE:', ok, 'futuras estaciones; sin correspondencia:', missing.length ? missing.join(' | ') : 'ninguna');
 }
 
@@ -200,6 +203,7 @@ function loadSites(file) {
     if (!(ex & 24)) continue;
     add(la, lo, 8, ex, ''); n++;
   }
+  STATS.antennas = n;
   console.log('Antenas móviles:', n);
 }
 // Líneas de metro y tranvía fuera de Île-de-France (relaciones route=subway/tram/light_rail en OPL, con sus nodos):
@@ -233,6 +237,7 @@ function loadRailRoutes(file) {
       rels++;
     }
   }
+  STATS.railRoutes = rels;
   console.log('Líneas de metro y tranvía:', rels, 'relaciones,', railById.size, 'paradas');
 }
 function railLines(la, lo, cat, id) {
@@ -265,6 +270,7 @@ function loadBusRoutes(file) {
     }
     n++;
   }
+  STATS.busRoutes = n;
   console.log('Líneas de bus:', n, 'relaciones,', busLines.size, 'paradas');
 }
 // Fibra y cierre del cobre por commune (ANCT «Indicateur France Très Haut Débit», Licence Ouverte 2.0).
@@ -291,6 +297,7 @@ function loadFibre(file) {
     e.l = Math.round(e.l); e.f = Math.round(e.f); e.cs = start; e.ce = end; delete e.cu;
   }
   communes._q = quarter;
+  STATS.communes = Object.keys(communes).length - 1;
   console.log('Fibra:', Object.keys(communes).length - 1, 'communes,', quarter);
 }
 
@@ -350,10 +357,18 @@ function loadFibre(file) {
     const gz = zlib.gzipSync(buf, { level: 9 });
     index[k] = [off, gz.length, N]; off += gz.length; blobs.push(gz);
   }
-  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes }), 'utf8');
+  STATS.points = total; STATS.tiles = tiles.size;
+  // Control de calidad: si una fuente falla o llega casi vacía, no se publica nada y se conserva el extracto anterior.
+  const MIN = { points: 9.5e6, tiles: 300, idfm: 700, gpe: 50, communes: 34000, antennas: 100000, busRoutes: 20000, railRoutes: 250 };
+  const bad = Object.entries(MIN).filter(([k, v]) => !((STATS[k] || 0) >= v)).map(([k, v]) => `${k}=${STATS[k] || 0} (mínimo ${v})`);
+  console.log('Recuentos:', JSON.stringify(STATS));
+  if (process.env.STRICT && bad.length) { console.error('ERROR: extracto incompleto, no se publica. ' + bad.join(', ')); process.exit(1); }
+  const meta = { sitesQuarter: (process.env.SITES_Q || '').replace('_', ' ') || null, fibreQuarter: communes._q || null, stats: STATS };
+  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes, meta }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
   console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
   for (const l of [...new Set(futureLog)].sort()) console.log('  obra:', l);
+  fs.writeFileSync(OUT + '.stats.json', JSON.stringify({ built: new Date().toISOString(), ...meta }, null, 1));
   console.log(`Listo: ${total} puntos en ${tiles.size} teselas, ${(off / 1e6).toFixed(1)} MB`);
 })();

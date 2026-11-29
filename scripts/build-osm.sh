@@ -51,6 +51,6 @@ if [ -f railroutes.osm.pbf ]; then osmium cat railroutes.osm.pbf -f opl -o railr
 rm -f france.osm.pbf
 osmium export filtered.osm.pbf -f geojsonseq -a type,id -x print_record_separator=false -o filtered.geojsonseq --overwrite
 rm -f filtered.osm.pbf
-node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl
+SITES_Q="${SITES_FILE%%_sites*}" STRICT=1 node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl
 rm -f filtered.geojsonseq
 ls -lh ruevue-osm.bin

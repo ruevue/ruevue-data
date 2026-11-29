@@ -1,9 +1,11 @@
-# Cada día 1 del mes (y cuando lo lances a mano) genera el extracto OSM y lo publica como "Release".
+# Los días 1 y 15 de cada mes (y cuando lo lances a mano) genera el extracto y lo publica como "Release".
+# Si alguna fuente falla o llega incompleta, el paso de control detiene todo: se conserva el extracto anterior
+# y GitHub avisa por correo del fallo.
 name: Datos OSM para ruevue
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 3 1 * *'
+    - cron: '17 3 1,15 * *'
   # También se regenera solo cuando cambian los scripts o este archivo.
   push:
     branches: [main]
@@ -29,4 +31,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete osm --yes --cleanup-tag || true
-          gh release create osm ruevue-osm.bin --title "Extracto OSM $(date +%F)" --notes "© les contributeurs OpenStreetMap, base dérivée sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). Gares IDF : Île-de-France Mobilités (Licence Ouverte 2.0). Gares du Grand Paris Express : Société des grands projets (Licence Ouverte)."
+          gh release create osm ruevue-osm.bin --title "Extracto OSM $(date +%F)" --notes "© les contributeurs OpenStreetMap, base dérivée sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). Gares IDF : Île-de-France Mobilités (Licence Ouverte 2.0). Gares du Grand Paris Express : Société des grands projets (Licence Ouverte). Fibre et cuivre : ANCT (Licence Ouverte 2.0). Antennes mobiles : ARCEP (Licence Ouverte)."
+      # Deja constancia en el repositorio (fecha y recuentos). Además, GitHub desactiva las tareas programadas
+      # de un repositorio público sin actividad durante 60 días: este registro mantiene viva la programación.
+      - name: Registrar la actualización
+        run: |
+          {
+            echo "# Última actualización de los datos"
+            echo
+            echo "Generado el $(date -u +'%Y-%m-%d %H:%M') UTC."
+            echo
+            echo '```json'
+            cat ruevue-osm.bin.stats.json
+            echo
+            echo '```'
+          } > ESTADO.md
+          git config user.name "ruevue-bot"
+          git config user.email "ruevue@users.noreply.github.com"
+          git add ESTADO.md
+          git commit -m "Datos actualizados $(date -u +%F)" || exit 0
+          git pull --rebase origin main || true
+          git push origin HEAD:main || echo "AVISO: no se pudo registrar ESTADO.md"
