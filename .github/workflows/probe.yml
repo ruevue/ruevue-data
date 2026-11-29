@@ -1,0 +1,19 @@
+# Consulta temporal: lee las cabeceras de los ficheros ARCEP/ANCT. Se borrará después.
+name: Probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: IFTHD (ANCT)
+        run: |
+          curl -sL --fail -o ifthd.csv "https://www.data.gouv.fr/api/1/datasets/r/35dc0362-960f-4353-8a9b-0cdcf5a1a270" || echo FAIL
+          file ifthd.csv; wc -l ifthd.csv; head -c 1500 ifthd.csv | iconv -f utf-8 -t utf-8 -c; echo; echo ---; sed -n '2,4p' ifthd.csv | head -c 1500
+          echo; echo "--- Paris 75104 / Lyon 69385:"; grep -m3 -E "(^|[;,\"])(75104|69385)([;,\"]|$)" ifthd.csv | head -c 1500
+      - name: ARCEP mobile index
+        run: |
+          for u in https://data.arcep.fr/mobile/ https://data.arcep.fr/mobile/sites/ https://data.arcep.fr/mobile/sites/last/ ; do echo "== $u"; curl -sL "$u" | grep -oE 'href="[^"]+"' | head -40; done
+      - name: Mobile data.gouv CSVs
+        run: |
+          for id in c573db9e-4f7a-4799-9349-5f34810ca766 8c572168-c926-4221-879f-6873abdce11d 9d0fb965-bc40-4c4d-a4be-b45c974d60b3 90169d5d-6648-412f-9cb3-c007febed9a5 7b22e60b-2161-4b35-8d6e-9bfa02573f53; do echo "== $id"; curl -sL "https://www.data.gouv.fr/api/1/datasets/r/$id" | head -c 700; echo; done
