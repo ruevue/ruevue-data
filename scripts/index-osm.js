@@ -133,8 +133,9 @@ function loadGpe(file) {
 }
 
 (async () => {
-  if (IDFM && fs.existsSync(IDFM)) loadIdfm(IDFM);
-  if (GPE && fs.existsSync(GPE)) loadGpe(GPE);
+  // Las fuentes complementarias nunca bloquean la generación: si fallan, se avisa y se continúa.
+  if (IDFM && fs.existsSync(IDFM)) { try { loadIdfm(IDFM); } catch (e) { console.warn('AVISO IDFM:', e.message); } }
+  if (GPE && fs.existsSync(GPE)) { try { loadGpe(GPE); } catch (e) { console.warn('AVISO GPE:', e.message); } }
   let n = 0;
   const rl = readline.createInterface({ input: fs.createReadStream(IN), crlfDelay: Infinity });
   for await (let line of rl) {
