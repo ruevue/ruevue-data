@@ -1,7 +1,7 @@
 'use strict';
 // Convierte el extracto OSM (GeoJSON por líneas, salida de osmium) en el fichero compacto que lee ruevue.
 // Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson]
-// Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación,
+// Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación, 8 antena móvil,
 // 10-15 comercios y servicios, 20-24 vías. En los nombres de estaciones: "Nombre\tlíneas\tapertura".
 // Formato: "RVOSM1" + uint32 longitud de cabecera + cabecera JSON {built, tiles:{clave:[offset,len,n]}} + teselas gzip.
 // Cada tesela (0,5° x 0,5°): uint32 n, uint32 lenNombres, nombres JSON, relleno a 4, float32 lat[n], float32 lon[n], uint32 nombre[n], uint8 cat[n], uint8 extra[n].
@@ -9,7 +9,8 @@ const fs = require('fs');
 const readline = require('readline');
 const zlib = require('zlib');
 
-const [, , IN, OUT, IDFM, GPE] = process.argv;
+const [, , IN, OUT, IDFM, GPE, FIBRE, SITES] = process.argv;
+const communes = {};
 const GPE_TABLE = require('./gpe');
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
@@ -156,8 +157,56 @@ function loadGpe(file) {
   console.log('GPE:', ok, 'futuras estaciones; sin correspondencia:', missing.length ? missing.join(' | ') : 'ninguna');
 }
 
+// Antenas móviles (ARCEP «Mon réseau mobile», Licence Ouverte). extra: bits 0-2 operador, bit 3 4G, bit 4 5G, bit 5 5G 3,5 GHz.
+function loadSites(file) {
+  const OP = { orange: 1, sfr: 2, bouygues: 3, free: 4 };
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  const H = lines[0].split(';'), ix = n => H.indexOf(n);
+  const I = { op: ix('nom_op'), la: ix('latitude'), lo: ix('longitude'), g4: ix('site_4g'), g5: ix('site_5g'), g35: ix('site_5g_3500_m_hz') };
+  if (I.op < 0 || I.la < 0) throw new Error('cabeceras de antenas inesperadas: ' + lines[0].slice(0, 120));
+  let n = 0;
+  for (let k = 1; k < lines.length; k++) {
+    const c = lines[k].split(';'); if (c.length < H.length - 2) continue;
+    const op = OP[(c[I.op] || '').toLowerCase().split(' ')[0]]; if (!op) continue;
+    const la = parseFloat((c[I.la] || '').replace(',', '.')), lo = parseFloat((c[I.lo] || '').replace(',', '.'));
+    if (!(la > 41 && la < 52)) continue;
+    const ex = op | (c[I.g4] === '1' ? 8 : 0) | (c[I.g5] === '1' ? 16 : 0) | (c[I.g35] === '1' ? 32 : 0);
+    if (!(ex & 24)) continue;
+    add(la, lo, 8, ex, ''); n++;
+  }
+  console.log('Antenas móviles:', n);
+}
+// Fibra y cierre del cobre por commune (ANCT «Indicateur France Très Haut Débit», Licence Ouverte 2.0).
+function loadFibre(file) {
+  const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
+  const H = lines[0].split(','), ix = n => H.indexOf(n);
+  const I = { insee: ix('insee_com'), loc: ix('locaux_arcep'), ftth: ix('locaux_ftth'), tri: ix('trimestre') };
+  if (I.insee < 0 || I.loc < 0 || I.ftth < 0) throw new Error('cabeceras de fibra inesperadas: ' + lines[0].slice(0, 120));
+  const years = H.map((h, i) => [h, i]).filter(([h]) => /^ferm_cu\d\d$/.test(h)).map(([h, i]) => [2000 + +h.slice(7), i]);
+  let quarter = '';
+  for (let k = 1; k < lines.length; k++) {
+    if (!lines[k]) continue;
+    // El nombre de la commune puede llevar comas entre comillas.
+    const c = lines[k].match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(x => x.replace(/,$/, '').replace(/^"|"$/g, ''));
+    const insee = c[I.insee]; if (!/^[0-9][0-9AB][0-9]{3}$/.test(insee || '')) continue;
+    const e = communes[insee] ||= { l: 0, f: 0, cu: years.map(() => 0) };
+    e.l += +c[I.loc] || 0; e.f += +c[I.ftth] || 0;
+    years.forEach(([, i], j) => { e.cu[j] += +c[i] || 0; });
+    quarter = c[I.tri] || quarter;
+  }
+  for (const e of Object.values(communes)) {
+    const start = years.find((y, j) => e.cu[j] > 0.5)?.[0] || null;
+    const end = years.find((y, j) => e.l > 0 && e.cu[j] >= e.l * 0.98)?.[0] || null;
+    e.l = Math.round(e.l); e.f = Math.round(e.f); e.cs = start; e.ce = end; delete e.cu;
+  }
+  communes._q = quarter;
+  console.log('Fibra:', Object.keys(communes).length - 1, 'communes,', quarter);
+}
+
 (async () => {
   // Las fuentes complementarias nunca bloquean la generación: si fallan, se avisa y se continúa.
+  if (FIBRE && fs.existsSync(FIBRE)) { try { loadFibre(FIBRE); } catch (e) { console.warn('AVISO fibra:', e.message); } }
+  if (SITES && fs.existsSync(SITES)) { try { loadSites(SITES); } catch (e) { console.warn('AVISO antenas:', e.message); } }
   if (IDFM && fs.existsSync(IDFM)) { try { loadIdfm(IDFM); } catch (e) { console.warn('AVISO IDFM:', e.message); } }
   if (GPE && fs.existsSync(GPE)) { try { loadGpe(GPE); } catch (e) { console.warn('AVISO GPE:', e.message); } }
   let n = 0;
@@ -195,7 +244,7 @@ function loadGpe(file) {
     const gz = zlib.gzipSync(buf, { level: 9 });
     index[k] = [off, gz.length, N]; off += gz.length; blobs.push(gz);
   }
-  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index }), 'utf8');
+  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
   console.log(`Listo: ${total} puntos en ${tiles.size} teselas, ${(off / 1e6).toFixed(1)} MB`);

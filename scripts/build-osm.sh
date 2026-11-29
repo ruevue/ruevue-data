@@ -25,6 +25,10 @@ if [ -f gpe.zip ]; then
   SHP=$(find gpe -iname '*.shp' | head -1)
   if [ -n "$SHP" ]; then ogr2ogr -f GeoJSON -t_srs EPSG:4326 gares-gpe.geojson "$SHP"; fi
 fi
+# Conectividad: fibra por commune (ANCT/ARCEP) y antenas móviles (ARCEP). Licence Ouverte.
+curl -L --fail --retry 3 -o fibre.csv "https://www.data.gouv.fr/api/1/datasets/r/35dc0362-960f-4353-8a9b-0cdcf5a1a270" || echo "AVISO: no se pudo descargar la fibra"
+SITES_FILE=$(curl -sL https://data.arcep.fr/mobile/sites/last/ | grep -oE '[0-9]{4}_T[0-9]_sites_Metropole\.csv' | head -1 || true)
+if [ -n "$SITES_FILE" ]; then curl -sL --fail --retry 3 "https://data.arcep.fr/mobile/sites/last/$SITES_FILE" | iconv -f latin1 -t utf-8 > sites.csv || echo "AVISO: antenas"; fi
 osmium tags-filter france.osm.pbf \
   n/highway=bus_stop \
   nwr/railway=station,halt,subway_entrance,tram_stop \
@@ -38,6 +42,6 @@ osmium tags-filter france.osm.pbf \
 rm -f france.osm.pbf
 osmium export filtered.osm.pbf -f geojsonseq -x print_record_separator=false -o filtered.geojsonseq --overwrite
 rm -f filtered.osm.pbf
-node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson
+node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv
 rm -f filtered.geojsonseq
 ls -lh ruevue-osm.bin
