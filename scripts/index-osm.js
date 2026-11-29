@@ -16,12 +16,20 @@ if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq sali
 
 const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
 const WAS_MAJOR = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary']);
+const MINOR = new Set(['residential', 'unclassified', 'service', 'living_street', 'pedestrian']);
+const BUSWAY_KEYS = ['busway', 'busway:right', 'busway:left', 'busway:both'];
 // 25: voie réservée aux bus. 26: ancien axe principal transformé pour bus et vélos (ex. Rue de Rivoli).
 function roadCat(t) {
   if (ROAD[t.highway]) return ROAD[t.highway];
   if (t.highway === 'busway') return 25;
   const psv = /designated|yes/.test(t.bus || '') || /designated|yes/.test(t.psv || '');
   if (WAS_MAJOR.has(t['was:highway']) && (t.highway === 'cycleway' || psv)) return 26;
+  // Calles de barrio cerradas a los coches pero con bus y bici (ej. Rue de Rivoli en el 4e, Rue Saint-Antoine).
+  if (!t.name || t.service === 'parking_aisle' || t.service === 'driveway') return 0;
+  const lane = BUSWAY_KEYS.some(k => /^(lane|opposite_lane)$/.test(t[k] || ''));
+  const closed = ['access', 'vehicle', 'motor_vehicle', 'motorcar'].some(k => /no|destination|permit|private|delivery/.test(t[k] || ''));
+  if (MINOR.has(t.highway) && (lane || ((psv || t.bus === 'designated') && closed))) return 26;
+  if (t.highway === 'cycleway' && t.cycleway === 'on_street') return 26;
   return 0;
 }
 const FOOD = new Set(['supermarket', 'convenience', 'bakery', 'greengrocer', 'butcher', 'deli', 'cheese', 'seafood', 'pastry', 'frozen_food', 'organic']);

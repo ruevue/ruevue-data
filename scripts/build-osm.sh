@@ -38,6 +38,8 @@ osmium tags-filter france.osm.pbf \
   w/highway=motorway,trunk,primary,secondary,tertiary \
   w/highway=busway \
   w/was:highway=motorway,trunk,primary,secondary,tertiary \
+  w/psv=yes,designated w/bus=designated w/cycleway=on_street \
+  w/busway w/busway:right w/busway:left w/busway:both \
   -o filtered.osm.pbf --overwrite
 rm -f france.osm.pbf
 osmium export filtered.osm.pbf -f geojsonseq -x print_record_separator=false -o filtered.geojsonseq --overwrite
