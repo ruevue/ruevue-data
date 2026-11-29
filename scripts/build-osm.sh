@@ -31,6 +31,8 @@ osmium tags-filter france.osm.pbf \
   nwr/amenity=parking,bicycle_parking,bicycle_rental,pharmacy,doctors,clinic,dentist,hospital,restaurant,cafe,fast_food,school,kindergarten,post_office,bank,marketplace \
   nwr/shop \
   w/highway=motorway,trunk,primary,secondary,tertiary \
+  w/highway=busway \
+  w/was:highway=motorway,trunk,primary,secondary,tertiary \
   -o filtered.osm.pbf --overwrite
 rm -f france.osm.pbf
 osmium export filtered.osm.pbf -f geojsonseq -x print_record_separator=false -o filtered.geojsonseq --overwrite

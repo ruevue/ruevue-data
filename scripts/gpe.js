@@ -6,7 +6,7 @@
 // El orden importa: gana la primera coincidencia (por eso «aeroport» va antes que «rer» en Le Bourget).
 module.exports = [
   // Estaciones solo de la línea 14, ya en servicio: se ignoran.
-  { re: /rungis|thiais|chevilly|bicetre|kremlin|maison blanche|saint ouen|hay les roses/, skip: true },
+  { re: /rungis|thiais|chevilly|bicetre|kremlin|maison blanche|saint ouen|hay les roses|pont cardinet|porte de clichy/, skip: true },
   // Ligne 18
   { re: /massy palaiseau/, lines: '18', open: 'décembre 2026' },
   { re: /orsay|universite paris saclay/, lines: '18', open: 'décembre 2026' },

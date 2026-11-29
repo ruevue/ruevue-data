@@ -4,6 +4,14 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 3 1 * *'
+  # También se regenera solo cuando cambian los scripts o este archivo.
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/osm.yml']
+# Nunca dos generaciones a la vez: si llega otra, la anterior se cancela.
+concurrency:
+  group: osm
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -11,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Instalar osmium
         run: sudo apt-get update && sudo apt-get install -y osmium-tool gdal-bin unzip
       - name: Generar extracto

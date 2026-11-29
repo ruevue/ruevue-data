@@ -14,6 +14,15 @@ const GPE_TABLE = require('./gpe');
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
 const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
+const WAS_MAJOR = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary']);
+// 25: voie réservée aux bus. 26: ancien axe principal transformé pour bus et vélos (ex. Rue de Rivoli).
+function roadCat(t) {
+  if (ROAD[t.highway]) return ROAD[t.highway];
+  if (t.highway === 'busway') return 25;
+  const psv = /designated|yes/.test(t.bus || '') || /designated|yes/.test(t.psv || '');
+  if (WAS_MAJOR.has(t['was:highway']) && (t.highway === 'cycleway' || psv)) return 26;
+  return 0;
+}
 const FOOD = new Set(['supermarket', 'convenience', 'bakery', 'greengrocer', 'butcher', 'deli', 'cheese', 'seafood', 'pastry', 'frozen_food', 'organic']);
 const AMENITY = { pharmacy: 12, doctors: 12, clinic: 12, dentist: 12, hospital: 12, restaurant: 13, cafe: 13, fast_food: 13, school: 14, kindergarten: 14, post_office: 15, bank: 15, marketplace: 10 };
 const PRIVATE = /^(private|no|customers|permit|delivery|residents)$/;
@@ -73,11 +82,11 @@ function classify(t) {
   if (t.amenity === 'parking' && !priv) {
     const kind = { underground: 1, 'multi-storey': 2, street_side: 3, lane: 3, on_kerb: 3, half_on_kerb: 3 }[t.parking] || 0;
     const fee = { yes: 1, no: 2 }[t.fee] || 0;
-    return [4, kind | (fee << 2), ''];
+    return [4, kind | (fee << 2), (t.name || '').slice(0, 50)];
   }
   if (t.amenity === 'bicycle_parking' && !priv) return [5, parseInt(t.capacity, 10) || 0, ''];
   if (t.amenity === 'bicycle_rental') return [6, 0, name || t.network || t.operator || ''];
-  if (t.shop) return [FOOD.has(t.shop) ? 10 : 11, 0, ''];
+  if (t.shop && !/^(vacant|no|disused)$/.test(t.shop) && !t['disused:shop']) return [FOOD.has(t.shop) ? 10 : 11, 0, ''];
   if (AMENITY[t.amenity] != null) return [AMENITY[t.amenity], 0, ''];
   return null;
 }
@@ -143,8 +152,9 @@ function loadGpe(file) {
     if (!line) continue;
     let f; try { f = JSON.parse(line); } catch { continue; }
     const t = f.properties || {}, g = f.geometry; if (!g) continue;
-    if (ROAD[t.highway] && g.type !== 'Point') {
-      for (const l of rings(g)) sampleLine(l, ROAD[t.highway], parseInt(t.maxspeed, 10) || 0, t.name || t.ref || '');
+    const rc = roadCat(t);
+    if (rc && g.type !== 'Point') {
+      for (const l of rings(g)) sampleLine(l, rc, parseInt(t.maxspeed, 10) || 0, t.name || t.ref || '');
     } else {
       const c = classify(t); if (!c) continue;
       const p = centroid(g); if (!p) continue;
