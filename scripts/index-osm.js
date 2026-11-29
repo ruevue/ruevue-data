@@ -1,0 +1,176 @@
+'use strict';
+// Convierte el extracto OSM (GeoJSON por líneas, salida de osmium) en el fichero compacto que lee ruevue.
+// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson]
+// Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación,
+// 10-15 comercios y servicios, 20-24 vías. En los nombres de estaciones: "Nombre\tlíneas\tapertura".
+// Formato: "RVOSM1" + uint32 longitud de cabecera + cabecera JSON {built, tiles:{clave:[offset,len,n]}} + teselas gzip.
+// Cada tesela (0,5° x 0,5°): uint32 n, uint32 lenNombres, nombres JSON, relleno a 4, float32 lat[n], float32 lon[n], uint32 nombre[n], uint8 cat[n], uint8 extra[n].
+const fs = require('fs');
+const readline = require('readline');
+const zlib = require('zlib');
+
+const [, , IN, OUT, IDFM, GPE] = process.argv;
+const GPE_TABLE = require('./gpe');
+if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
+
+const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
+const FOOD = new Set(['supermarket', 'convenience', 'bakery', 'greengrocer', 'butcher', 'deli', 'cheese', 'seafood', 'pastry', 'frozen_food', 'organic']);
+const AMENITY = { pharmacy: 12, doctors: 12, clinic: 12, dentist: 12, hospital: 12, restaurant: 13, cafe: 13, fast_food: 13, school: 14, kindergarten: 14, post_office: 15, bank: 15, marketplace: 10 };
+const PRIVATE = /^(private|no|customers|permit|delivery|residents)$/;
+const tiles = new Map();
+
+function tile(lat, lon) {
+  const k = Math.floor(lat * 2) + '_' + Math.floor(lon * 2);
+  let t = tiles.get(k);
+  if (!t) { t = { lat: [], lon: [], cat: [], ex: [], nm: [], names: new Map([['', 0]]) }; tiles.set(k, t); }
+  return t;
+}
+function add(lat, lon, cat, ex, name) {
+  if (!(lat > -90 && lat < 90 && lon > -180 && lon < 180)) return;
+  const t = tile(lat, lon);
+  name = (name || '').slice(0, 80);
+  let i = t.names.get(name);
+  if (i === undefined) { i = t.names.size; t.names.set(name, i); }
+  t.lat.push(lat); t.lon.push(lon); t.cat.push(cat); t.ex.push(Math.max(0, Math.min(255, ex | 0))); t.nm.push(i);
+}
+function rings(g) {
+  switch (g.type) {
+    case 'Point': return [[g.coordinates]];
+    case 'LineString': return [g.coordinates];
+    case 'MultiLineString': return g.coordinates;
+    case 'Polygon': return [g.coordinates[0]];
+    case 'MultiPolygon': return g.coordinates.map(p => p[0]);
+    default: return [];
+  }
+}
+function centroid(g) {
+  const pts = rings(g)[0]; if (!pts || !pts.length) return null;
+  let x = 0, y = 0; for (const p of pts) { x += p[0]; y += p[1]; }
+  return [y / pts.length, x / pts.length];
+}
+const STEP = 60; // un punto cada 60 m a lo largo de las vías principales
+function sampleLine(line, cat, ex, name) {
+  if (!line.length) return;
+  add(line[0][1], line[0][0], cat, ex, name);
+  let since = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [x0, y0] = line[i - 1], [x1, y1] = line[i];
+    const d = Math.hypot((x1 - x0) * 111320 * Math.cos(y0 * Math.PI / 180), (y1 - y0) * 110540);
+    if (!d) continue;
+    let pos = STEP - since;
+    if (pos > d) { since += d; continue; }
+    while (pos <= d) { const f = pos / d; add(y0 + (y1 - y0) * f, x0 + (x1 - x0) * f, cat, ex, name); pos += STEP; }
+    since = d - (pos - STEP);
+  }
+}
+function classify(t) {
+  const name = t.name || '';
+  if (t.highway === 'bus_stop') return [0, 0, name];
+  if ((t.railway === 'station' && (t.station === 'subway' || t.subway === 'yes')) || (t.railway === 'subway_entrance' && name)) return [1, 0, name];
+  if ((t.railway === 'station' || t.railway === 'halt') && /\bRER\b/.test(t.network || '')) return [3, 0, name];
+  if (t.railway === 'tram_stop' || (t.railway === 'station' && t.station === 'light_rail')) return [2, 0, name];
+  const priv = PRIVATE.test(t.access || '');
+  if (t.amenity === 'parking' && !priv) {
+    const kind = { underground: 1, 'multi-storey': 2, street_side: 3, lane: 3, on_kerb: 3, half_on_kerb: 3 }[t.parking] || 0;
+    const fee = { yes: 1, no: 2 }[t.fee] || 0;
+    return [4, kind | (fee << 2), ''];
+  }
+  if (t.amenity === 'bicycle_parking' && !priv) return [5, parseInt(t.capacity, 10) || 0, ''];
+  if (t.amenity === 'bicycle_rental') return [6, 0, name || t.network || t.operator || ''];
+  if (t.shop) return [FOOD.has(t.shop) ? 10 : 11, 0, ''];
+  if (AMENITY[t.amenity] != null) return [AMENITY[t.amenity], 0, ''];
+  return null;
+}
+
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const inIdf = (lat, lon) => lat > 48.1 && lat < 49.25 && lon > 1.44 && lon < 3.56;
+let idfmLoaded = false;
+function readGeo(file) { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return Array.isArray(j) ? j : (j.features || []); }
+const pick = (p, keys) => { for (const k of keys) if (p[k] != null && p[k] !== '') return String(p[k]); return ''; };
+
+// Gares et stations du réseau ferré d'Île-de-France (Île-de-France Mobilités, Licence Ouverte 2.0)
+function loadIdfm(file) {
+  const stations = new Map();
+  for (const f of readGeo(file)) {
+    const p = f.properties || f.fields || f;
+    const g = f.geometry || p.geo_point_2d && { type: 'Point', coordinates: [p.geo_point_2d.lon, p.geo_point_2d.lat] };
+    if (!g || g.type !== 'Point') continue;
+    const [lon, lat] = g.coordinates;
+    const res = pick(p, ['res_com', 'ligne', 'line']).toUpperCase();
+    const mode = (pick(p, ['mode']) || res).toUpperCase();
+    const cat = /METRO/.test(mode) ? 1 : /RER/.test(mode) ? 3 : /TRAM/.test(mode) ? 2 : null;
+    if (cat == null) continue;
+    const name = pick(p, ['nom_gares', 'nom_long', 'nom_zdc', 'nom_iv', 'nom', 'name']);
+    const line = (pick(p, ['indice_lig', 'indice']) || res.replace(/^(METRO|RER|TRAMWAY|TRAM|T)\s*/i, '')).replace(/^T(?=\d)/, '').trim();
+    if (!name) continue;
+    const k = cat + '|' + norm(name);
+    const s = stations.get(k) || { cat, name, lat, lon, lines: new Set() };
+    if (line) s.lines.add(line);
+    stations.set(k, s);
+  }
+  for (const s of stations.values()) add(s.lat, s.lon, s.cat, 0, s.name + '\t' + [...s.lines].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · '));
+  idfmLoaded = stations.size > 50;
+  console.log('IDFM:', stations.size, 'estaciones metro/RER/tram');
+  if (!idfmLoaded) console.warn('AVISO: el fichero IDFM no tiene el formato esperado; se usa OpenStreetMap para metro, RER y tram en Île-de-France.');
+}
+
+// Futuras estaciones del Grand Paris Express (Société des grands projets, Licence Ouverte)
+function loadGpe(file) {
+  let ok = 0; const missing = [];
+  for (const f of readGeo(file)) {
+    const p = f.properties || {}, g = f.geometry;
+    if (!g || g.type !== 'Point') continue;
+    const nameKeys = Object.keys(p).filter(k => /nom|name|gare|libel/i.test(k) && typeof p[k] === 'string');
+    const text = norm((nameKeys.length ? nameKeys : Object.keys(p)).map(k => typeof p[k] === 'string' ? p[k] : '').join(' '));
+    const hit = GPE_TABLE.find(e => e.re.test(text));
+    if (!hit) { missing.push(text); continue; }
+    if (hit.skip) continue;
+    const display = p[nameKeys[0]] || text;
+    add(g.coordinates[1], g.coordinates[0], 7, 0, String(display).slice(0, 60) + '\t' + hit.lines + '\t' + hit.open);
+    ok++;
+  }
+  console.log('GPE:', ok, 'futuras estaciones; sin correspondencia:', missing.length ? missing.join(' | ') : 'ninguna');
+}
+
+(async () => {
+  if (IDFM && fs.existsSync(IDFM)) loadIdfm(IDFM);
+  if (GPE && fs.existsSync(GPE)) loadGpe(GPE);
+  let n = 0;
+  const rl = readline.createInterface({ input: fs.createReadStream(IN), crlfDelay: Infinity });
+  for await (let line of rl) {
+    line = line.replace(/^\x1e/, '').trim();
+    if (!line) continue;
+    let f; try { f = JSON.parse(line); } catch { continue; }
+    const t = f.properties || {}, g = f.geometry; if (!g) continue;
+    if (ROAD[t.highway] && g.type !== 'Point') {
+      for (const l of rings(g)) sampleLine(l, ROAD[t.highway], parseInt(t.maxspeed, 10) || 0, t.name || t.ref || '');
+    } else {
+      const c = classify(t); if (!c) continue;
+      const p = centroid(g); if (!p) continue;
+      if (idfmLoaded && (c[0] === 1 || c[0] === 2) && inIdf(p[0], p[1])) continue;
+      add(p[0], p[1], c[0], c[1], c[2]);
+    }
+    if (++n % 1e6 === 0) console.log(n, 'objetos');
+  }
+  const blobs = [], index = {}; let off = 0, total = 0;
+  for (const [k, t] of tiles) {
+    const N = t.lat.length; total += N;
+    const nb = Buffer.from(JSON.stringify([...t.names.keys()]), 'utf8');
+    let p = 8 + nb.length; p += (4 - (p % 4)) % 4;
+    const buf = Buffer.alloc(p + 14 * N);
+    buf.writeUInt32LE(N, 0); buf.writeUInt32LE(nb.length, 4); nb.copy(buf, 8);
+    for (let i = 0; i < N; i++) {
+      buf.writeFloatLE(t.lat[i], p + 4 * i);
+      buf.writeFloatLE(t.lon[i], p + 4 * N + 4 * i);
+      buf.writeUInt32LE(t.nm[i], p + 8 * N + 4 * i);
+      buf[p + 12 * N + i] = t.cat[i];
+      buf[p + 13 * N + i] = t.ex[i];
+    }
+    const gz = zlib.gzipSync(buf, { level: 9 });
+    index[k] = [off, gz.length, N]; off += gz.length; blobs.push(gz);
+  }
+  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index }), 'utf8');
+  const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
+  fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
+  console.log(`Listo: ${total} puntos en ${tiles.size} teselas, ${(off / 1e6).toFixed(1)} MB`);
+})();
