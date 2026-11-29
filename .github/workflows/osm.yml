@@ -1,0 +1,24 @@
+# Cada día 1 del mes (y cuando lo lances a mano) genera el extracto OSM y lo publica como "Release".
+name: Datos OSM para ruevue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 1 * *'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar osmium
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool gdal-bin unzip
+      - name: Generar extracto
+        run: bash scripts/build-osm.sh
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete osm --yes --cleanup-tag || true
+          gh release create osm ruevue-osm.bin --title "Extracto OSM $(date +%F)" --notes "© les contributeurs OpenStreetMap, base dérivée sous licence ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). Gares IDF : Île-de-France Mobilités (Licence Ouverte 2.0). Gares du Grand Paris Express : Société des grands projets (Licence Ouverte)."
