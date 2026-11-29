@@ -1,6 +1,6 @@
 'use strict';
 // Convierte el extracto OSM (GeoJSON por líneas, salida de osmium) en el fichero compacto que lee ruevue.
-// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl]
+// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl] [railroutes.opl]
 // Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación, 8 antena móvil,
 // 10-16 comercios y servicios, 20-26 vías. En los nombres de estaciones y paradas: "Nombre\tlíneas\tapertura".
 // Formato: "RVOSM1" + uint32 longitud de cabecera + cabecera JSON {built, tiles:{clave:[offset,len,n]}} + teselas gzip.
@@ -9,10 +9,12 @@ const fs = require('fs');
 const readline = require('readline');
 const zlib = require('zlib');
 
-const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES] = process.argv;
+const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES, RAILROUTES] = process.argv;
 const busLines = new Map(); // id de nodo de parada → Set de números de línea
 const communes = {};
 const GPE_TABLE = require('./gpe');
+const FUTURES = require('./futures');
+let futureCount = 0; const futureLog = [];
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
 const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
@@ -84,6 +86,16 @@ function sampleLine(line, cat, ex, name) {
 }
 function classify(t) {
   const name = t.name || '';
+  // Estaciones de metro o tranvía en obras: categoría 7 con «Nombre\tlínea\tapertura\tmodo».
+  const cr = t['construction:railway'] || (t.railway === 'construction' && t.construction) || '';
+  const cpt = t['construction:public_transport'] || '';
+  if (name && (/^(station|halt|tram_stop|stop)$/.test(cr) || /^(station|stop_position|platform)$/.test(cpt))) {
+    const tram = /tram/.test(cr) || t.tram === 'yes' || t['construction:tram'] === 'yes' || t.light_rail === 'yes';
+    const metro = !tram && (t.subway === 'yes' || t.station === 'subway' || t['construction:station'] === 'subway' || t['construction:subway'] === 'yes');
+    if (!tram && !metro) return null;
+    const line = String(t.line || t.route_ref || t['construction:route_ref'] || t.ref || '').split(/[;,]/)[0].trim().replace(/^(T|L|ligne )/i, '');
+    return [7, 0, [name, line, t.opening_date || '', tram ? 'tram' : 'metro'].join('\t'), true];
+  }
   if (t.highway === 'bus_stop') {
     const refs = new Set(busLines.get(+t['@id']) || []);
     for (const r of String(t.route_ref || t['route_ref:bus'] || '').split(/[;,]/)) { const x = r.trim(); if (x && x.length <= 6) refs.add(x); }
@@ -190,6 +202,49 @@ function loadSites(file) {
   }
   console.log('Antenas móviles:', n);
 }
+// Líneas de metro y tranvía fuera de Île-de-France (relaciones route=subway/tram/light_rail en OPL, con sus nodos):
+// cada estación toma los números de las líneas cuyas paradas están a pocos metros.
+const railStops = new Map(); // celda → [{la, lo, mode, ref}]
+const railById = new Map();  // id de nodo → Set de líneas (paradas que son miembros directos)
+const cellKey = (la, lo) => Math.floor(la * 100) + ',' + Math.floor(lo * 100);
+function loadRailRoutes(file) {
+  const dec = v => v.replace(/%([0-9a-fA-F]+)%/g, (m, h) => String.fromCodePoint(parseInt(h, 16)));
+  const nodes = new Map(); let rels = 0;
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    if (line[0] === 'n') {
+      const T = / T(\S+)/.exec(line); if (!T) continue; // solo nodos con etiquetas (paradas, andenes)
+      const x = / x(-?[\d.]+)/.exec(line), y = / y(-?[\d.]+)/.exec(line);
+      if (x && y) nodes.set(+line.slice(1, line.indexOf(' ')), [+y[1], +x[1]]);
+    } else if (line[0] === 'r') {
+      const T = / T([^ ]*)/.exec(line), M = / M([^ ]*)/.exec(line); if (!T || !M) continue;
+      const tags = {};
+      for (const kv of T[1].split(',')) { const i = kv.indexOf('='); if (i > 0) tags[dec(kv.slice(0, i))] = dec(kv.slice(i + 1)); }
+      const ref = (tags.ref || '').trim(), mode = tags.route === 'subway' ? 1 : (tags.route === 'tram' || tags.route === 'light_rail') ? 2 : 0;
+      if (!ref || ref.length > 5 || !mode || /^(disused|abandoned|proposed|construction)/.test(tags.state || '')) continue;
+      for (const m of M[1].split(',')) {
+        if (m[0] !== 'n') continue;
+        const id = +m.slice(1, m.indexOf('@')), c = nodes.get(id); if (!c) continue;
+        if (!railById.has(id)) railById.set(id, new Set());
+        railById.get(id).add(ref);
+        const k = cellKey(c[0], c[1]);
+        if (!railStops.has(k)) railStops.set(k, []);
+        railStops.get(k).push({ la: c[0], lo: c[1], mode, ref });
+      }
+      rels++;
+    }
+  }
+  console.log('Líneas de metro y tranvía:', rels, 'relaciones,', railById.size, 'paradas');
+}
+function railLines(la, lo, cat, id) {
+  const refs = new Set(railById.get(id) || []);
+  const R = cat === 1 ? 150 : 60, cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of railStops.get((cla + i) + ',' + (clo + j)) || []) {
+    if (s.mode !== cat) continue;
+    const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180);
+    if (dx * dx + dy * dy <= R * R) refs.add(s.ref);
+  }
+  return [...refs].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · ');
+}
 // Líneas de bus (relaciones route=bus de OpenStreetMap en formato OPL): «ref» de la línea y nodos miembros (paradas y andenes).
 function loadBusRoutes(file) {
   const dec = v => v.replace(/%([0-9a-fA-F]+)%/g, (m, h) => String.fromCodePoint(parseInt(h, 16)));
@@ -241,6 +296,7 @@ function loadFibre(file) {
 
 (async () => {
   // Las fuentes complementarias nunca bloquean la generación: si fallan, se avisa y se continúa.
+  if (RAILROUTES && fs.existsSync(RAILROUTES)) { try { loadRailRoutes(RAILROUTES); } catch (e) { console.warn('AVISO líneas de metro y tranvía:', e.message); } }
   if (BUSROUTES && fs.existsSync(BUSROUTES)) { try { loadBusRoutes(BUSROUTES); } catch (e) { console.warn('AVISO líneas de bus:', e.message); } }
   if (FIBRE && fs.existsSync(FIBRE)) { try { loadFibre(FIBRE); } catch (e) { console.warn('AVISO fibra:', e.message); } }
   if (SITES && fs.existsSync(SITES)) { try { loadSites(SITES); } catch (e) { console.warn('AVISO antenas:', e.message); } }
@@ -260,6 +316,17 @@ function loadFibre(file) {
       const c = classify(t); if (!c) continue;
       const p = centroid(g); if (!p) continue;
       if (idfmLoaded && (c[0] === 1 || c[0] === 2) && inIdf(p[0], p[1])) continue;
+      if (c[3]) { // estación en obras
+        if (inIdf(p[0], p[1])) continue;
+        const [nm, line, od, mode] = c[2].split('\t');
+        const cands = FUTURES.filter(f => f.mode === mode && p[0] >= f.bbox[0] && p[0] <= f.bbox[2] && p[1] >= f.bbox[1] && p[1] <= f.bbox[3]);
+        const hit = cands.find(f => line && f.line.toLowerCase() === line.toLowerCase()) || (!line && cands.length === 1 ? cands[0] : null);
+        const oy = /^\d{4}/.test(od) ? +od.slice(0, 4) : 0; // una fecha ya pasada en OSM no se tiene en cuenta
+        const open = oy >= new Date().getFullYear() ? String(oy) : hit ? hit.open : '';
+        c[2] = [nm.slice(0, 60), line || (hit ? hit.line : ''), open, mode].join('\t');
+        futureCount++; if (futureLog.length < 300) futureLog.push(`${p[0].toFixed(3)},${p[1].toFixed(3)} ${c[2].replace(/\t/g, ' | ')}`);
+      }
+      if ((c[0] === 1 || c[0] === 2) && railStops.size && !c[2].includes('\t')) { const L = railLines(p[0], p[1], c[0], +t['@id']); if (L) c[2] = (c[2] || (c[0] === 1 ? 'Station de métro' : 'Arrêt de tram')) + '\t' + L; }
       add(p[0], p[1], c[0], c[1], c[2]);
     }
     if (++n % 1e6 === 0) console.log(n, 'objetos');
@@ -284,5 +351,7 @@ function loadFibre(file) {
   const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
+  console.log('Estaciones en obras fuera de Île-de-France:', futureCount);
+  for (const l of [...new Set(futureLog)].sort()) console.log('  obra:', l);
   console.log(`Listo: ${total} puntos en ${tiles.size} teselas, ${(off / 1e6).toFixed(1)} MB`);
 })();

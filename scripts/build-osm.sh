@@ -40,13 +40,17 @@ osmium tags-filter france.osm.pbf \
   w/was:highway=motorway,trunk,primary,secondary,tertiary \
   w/psv=yes,designated w/bus=designated w/cycleway=on_street \
   w/busway w/busway:right w/busway:left w/busway:both \
+  n/construction:railway=station,halt,tram_stop,stop n/railway=construction n/construction:public_transport=station,stop_position,platform \
   -o filtered.osm.pbf --overwrite
 # Líneas de autobús: relaciones route=bus (solo la relación, sin sus miembros) en texto OPL, para saber qué líneas paran en cada parada.
 osmium tags-filter france.osm.pbf r/route=bus -R -o busroutes.osm.pbf --overwrite || echo "AVISO: líneas de bus"
 if [ -f busroutes.osm.pbf ]; then osmium cat busroutes.osm.pbf -f opl -o busroutes.opl --overwrite || true; rm -f busroutes.osm.pbf; fi
+# Líneas de metro y tranvía fuera de Île-de-France: relaciones con sus paradas (y coordenadas) en OPL.
+osmium tags-filter france.osm.pbf r/route=subway,tram,light_rail -o railroutes.osm.pbf --overwrite || echo "AVISO: líneas de metro y tranvía"
+if [ -f railroutes.osm.pbf ]; then osmium cat railroutes.osm.pbf -f opl -o railroutes.opl --overwrite || true; rm -f railroutes.osm.pbf; fi
 rm -f france.osm.pbf
 osmium export filtered.osm.pbf -f geojsonseq -a type,id -x print_record_separator=false -o filtered.geojsonseq --overwrite
 rm -f filtered.osm.pbf
-node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl
+node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl
 rm -f filtered.geojsonseq
 ls -lh ruevue-osm.bin
