@@ -30,6 +30,7 @@ osmium tags-filter france.osm.pbf \
   nwr/railway=station,halt,subway_entrance,tram_stop \
   nwr/amenity=parking,bicycle_parking,bicycle_rental,pharmacy,doctors,clinic,dentist,hospital,restaurant,cafe,fast_food,school,kindergarten,post_office,bank,marketplace \
   nwr/shop \
+  nwr/leisure=fitness_centre,sports_centre \
   w/highway=motorway,trunk,primary,secondary,tertiary \
   w/highway=busway \
   w/was:highway=motorway,trunk,primary,secondary,tertiary \

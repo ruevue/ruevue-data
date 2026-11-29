@@ -86,7 +86,22 @@ function classify(t) {
   }
   if (t.amenity === 'bicycle_parking' && !priv) return [5, parseInt(t.capacity, 10) || 0, ''];
   if (t.amenity === 'bicycle_rental') return [6, 0, name || t.network || t.operator || ''];
-  if (t.shop && !/^(vacant|no|disused)$/.test(t.shop) && !t['disused:shop']) return [FOOD.has(t.shop) ? 10 : 11, 0, ''];
+  // Lugares del día a día con nombre o marca (Carrefour, Lidl, pharmacie, collège…). El «extra» indica el tipo.
+  const label = (t.brand || t.name || '').slice(0, 60);
+  if (t.shop && !/^(vacant|no|disused)$/.test(t.shop) && !t['disused:shop']) {
+    const sub = { supermarket: 1, convenience: 2, bakery: 3 }[t.shop] || 0;
+    return [FOOD.has(t.shop) ? 10 : 11, sub, sub ? label : ''];
+  }
+  if (t.amenity === 'marketplace') return [10, 4, label];
+  const health = { pharmacy: 1, doctors: 2, clinic: 3, hospital: 3, dentist: 4 }[t.amenity];
+  if (health) return [12, health, label];
+  if (t.amenity === 'school' || t.amenity === 'kindergarten') {
+    const fr = (t['school:FR'] || '').toLowerCase();
+    const lvl = t.amenity === 'kindergarten' || /maternelle/.test(fr) ? 1 : /l[eé]mentaire|primaire/.test(fr) ? 2 : /coll[eè]ge/.test(fr) ? 3 : /lyc[eé]e/.test(fr) ? 4 : 5;
+    return [14, lvl, (t.name || '').slice(0, 60)];
+  }
+  if (t.leisure === 'fitness_centre') return [16, 1, label];
+  if (t.leisure === 'sports_centre' && !PRIVATE.test(t.access || '')) return [16, /swimming/.test(t.sport || '') ? 3 : 2, label];
   if (AMENITY[t.amenity] != null) return [AMENITY[t.amenity], 0, ''];
   return null;
 }
