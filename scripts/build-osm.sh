@@ -4,7 +4,7 @@
 #  - Gares et stations du réseau ferré d'Île-de-France (Île-de-France Mobilités, Licence Ouverte 2.0)
 #  - Gares du Grand Paris Express (Société des grands projets, Licence Ouverte)
 set -euo pipefail
-curl -L --fail --retry 3 -o france.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+curl -L --fail --retry 6 --retry-all-errors --retry-delay 30 -o france.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
 curl -L --fail --retry 3 --compressed -o gares-idf.raw "https://www.data.gouv.fr/api/1/datasets/r/e2679f65-0321-403a-8fe6-e51dbcbce309" || echo "AVISO: no se pudo descargar el fichero IDFM"
 # El fichero puede llegar como texto, comprimido en gzip o dentro de un zip: se normaliza a gares-idf.geojson.
 if [ -f gares-idf.raw ]; then
