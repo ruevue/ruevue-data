@@ -1,0 +1,52 @@
+# Consulta temporal (se borrará): obras de metro y tranvía en las grandes ciudades según OpenStreetMap.
+name: Probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > q.py <<'PY'
+          import json, sys, urllib.request, urllib.parse, collections, time
+          CITIES = {'Lyon': (45.65,4.75,45.85,5.05), 'Marseille': (43.20,5.30,43.42,5.56), 'Toulouse': (43.50,1.30,43.70,1.58), 'Lille': (50.55,2.95,50.78,3.25),
+                    'Bordeaux': (44.75,-0.72,44.95,-0.45), 'Nantes': (47.13,-1.68,47.32,-1.42), 'Strasbourg': (48.48,7.65,48.65,7.85), 'Montpellier': (43.55,3.78,43.68,3.98),
+                    'Nice': (43.63,7.10,43.78,7.35), 'Rennes': (48.05,-1.78,48.17,-1.58), 'Grenoble': (45.10,5.65,45.25,5.82)}
+          EPS = ['https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+          def run(q):
+              for ep in EPS:
+                  try:
+                      req = urllib.request.Request(ep, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': 'ruevue-data probe'})
+                      return json.load(urllib.request.urlopen(req, timeout=180))
+                  except Exception as e:
+                      print('  fallo', ep, e)
+              return {'elements': []}
+          for city, (s, w, n, e) in CITIES.items():
+              b = f'{s},{w},{n},{e}'
+              q = f'''[out:json][timeout:150];(
+                nwr["construction:railway"]({b}); nwr["railway"="construction"]({b}); nwr["construction:public_transport"]({b});
+                nwr["railway"~"station|tram_stop|halt"]["opening_date"]({b}); relation["route"~"subway|tram|light_rail|bus"]["state"~"construction|proposed"]({b});
+                relation["type"="route"]["route"~"subway|tram|light_rail"]["construction"]({b});
+              );out tags center;'''
+              d = run(q)
+              print('=====', city, len(d['elements']))
+              groups = collections.Counter()
+              for el in d['elements']:
+                  t = el.get('tags', {})
+                  key = (el['type'], t.get('railway'), t.get('construction'), t.get('construction:railway'), t.get('construction:public_transport'), t.get('route'), t.get('state'))
+                  groups[key] += 1
+              for k, v in groups.most_common(12): print('  ', v, k)
+              seen = set()
+              for el in d['elements']:
+                  t = el.get('tags', {})
+                  if el['type'] == 'way' and not t.get('name') : continue
+                  lab = (el['type'], t.get('name'), t.get('ref'), t.get('opening_date') or t.get('start_date') or '', t.get('construction') or t.get('construction:railway') or t.get('construction:public_transport') or t.get('railway'), t.get('line') or t.get('route_ref') or '')
+                  if lab in seen: continue
+                  seen.add(lab)
+                  if el['type'] == 'node' or el['type'] == 'relation' or len(seen) < 60: print('   ', lab)
+              time.sleep(5)
+          PY
+          python3 q.py
