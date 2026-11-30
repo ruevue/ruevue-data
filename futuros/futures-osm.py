@@ -11,15 +11,18 @@ STEP = 100  # un punto del trazado cada 100 m
 
 def overpass(q):
     last = None
-    for attempt in range(3):
+    for attempt in range(2):
         for url in SERVERS:
+            t0 = time.time()
             try:
                 req = urllib.request.Request(url, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': 'ruevue-futures (+https://ruevue.fr)'})
-                return json.loads(urllib.request.urlopen(req, timeout=300).read())['elements']
+                els = json.loads(urllib.request.urlopen(req, timeout=150).read())['elements']
+                print(f'  {url} respondió en {time.time() - t0:.0f} s', flush=True)
+                return els
             except Exception as ex:
                 last = ex
-                print('  aviso', url, ex, file=sys.stderr)
-                time.sleep(15)
+                print(f'  aviso {url} ({time.time() - t0:.0f} s): {ex}', flush=True)
+                time.sleep(5)
     raise RuntimeError(f'Overpass no responde: {last}')
 
 
@@ -55,7 +58,7 @@ for p in PROJECTS:
 for city, projects in by_city.items():
     s, w, n, e = projects[0]['bbox']
     b = f'{s},{w},{n},{e}'
-    q = f'''[out:json][timeout:240];
+    q = f'''[out:json][timeout:120];
 (
   way["railway"~"^(construction|proposed)$"]["construction"~"tram|subway|light_rail"]({b});
   way["railway"~"^(construction|proposed)$"]["proposed"~"tram|subway|light_rail"]({b});
@@ -77,15 +80,13 @@ way(r.r)->.rw;
   node["construction:railway"~"station|tram_stop|halt|stop"]["name"]({b});
   node["railway"="construction"]["construction"~"station|tram_stop|halt|stop"]["name"]({b});
   node["construction:public_transport"~"station|stop_position|platform"]["name"]({b});
-  node["proposed:railway"~"station|tram_stop|halt|stop"]["name"]({b});
-  node["railway"="proposed"]["proposed"~"station|tram_stop|halt|stop"]["name"]({b});
 );
 out tags;'''
     els = overpass(q)
     nodes = {x['id']: x for x in els if x['type'] == 'node'}
     ways = {x['id']: x for x in els if x['type'] == 'way' and x.get('geometry')}
     rels = [x for x in els if x['type'] == 'relation']
-    print(f'== {city}: {len(ways)} tramos, {len(rels)} relaciones, {len(nodes)} nodos')
+    print(f'== {city}: {len(ways)} tramos, {len(rels)} relaciones, {len(nodes)} nodos', flush=True)
     for p in projects:
         rx = re.compile(p['osm'], re.I)
         mode_rx = re.compile(MODE_RE[p['mode']])

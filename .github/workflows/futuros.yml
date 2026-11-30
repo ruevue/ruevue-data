@@ -16,11 +16,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - name: Consultar OpenStreetMap
-        run: python3 futuros/futures-osm.py
+        run: python3 -u futuros/futures-osm.py
       - name: Guardar
         run: |
           git config user.name "ruevue-bot"
