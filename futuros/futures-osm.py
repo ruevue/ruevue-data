@@ -5,13 +5,13 @@
 import json, math, re, subprocess, sys, time, urllib.parse, urllib.request
 
 PROJECTS = json.loads(subprocess.check_output(['node', '-e', 'process.stdout.write(JSON.stringify(require("./scripts/futures.js")))']))
-SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+SERVERS = ['https://overpass-api.de/api/interpreter']  # los espejos probados no respondían a tiempo
 STEP = 100  # un punto del trazado cada 100 m
 
 
 def overpass(q):
     last = None
-    for attempt in range(2):
+    for attempt in range(6):
         for url in SERVERS:
             t0 = time.time()
             try:
@@ -22,7 +22,7 @@ def overpass(q):
             except Exception as ex:
                 last = ex
                 print(f'  aviso {url} ({time.time() - t0:.0f} s): {ex}', flush=True)
-                time.sleep(5)
+                time.sleep(20 + 10 * attempt)
     raise RuntimeError(f'Overpass no responde: {last}')
 
 
@@ -51,6 +51,11 @@ def sample(coords):
 
 MODE_RE = {'tram': 'tram|light_rail', 'metro': 'subway|light_rail'}
 result = []
+try:
+    with open('futuros/futures-osm.json', encoding='utf-8') as f:
+        previous = {(x['city'], x['mode'], x['line']): x for x in json.load(f)['projects']}
+except Exception:
+    previous = {}
 by_city = {}
 for p in PROJECTS:
     by_city.setdefault(p['city'], []).append(p)
@@ -82,7 +87,14 @@ way(r.r)->.rw;
   node["construction:public_transport"~"station|stop_position|platform"]["name"]({b});
 );
 out tags;'''
-    els = overpass(q)
+    try:
+        els = overpass(q)
+    except Exception as ex:
+        print(f'== {city}: sin respuesta ({ex}); se conservan los datos anteriores', flush=True)
+        for p in projects:
+            old = previous.get((p['city'], p['mode'], p['line']))
+            result.append({**(old or {'stations': [], 'trace': []}), 'city': p['city'], 'mode': p['mode'], 'line': p['line'], 'open': p['open']})
+        continue
     nodes = {x['id']: x for x in els if x['type'] == 'node'}
     ways = {x['id']: x for x in els if x['type'] == 'way' and x.get('geometry')}
     rels = [x for x in els if x['type'] == 'relation']
