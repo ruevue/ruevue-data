@@ -15,7 +15,7 @@ const communes = {};
 const GPE_TABLE = require('./gpe');
 const FUTURES = require('./futures');
 const STATS = {}; // recuentos por fuente, para validar el extracto antes de publicarlo
-let futureCount = 0, skippedFutures = 0; const futureLog = [];
+let futureCount = 0, skippedFutures = 0; const futureLog = [], skippedLog = [], futureCities = {};
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
 const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
@@ -91,11 +91,13 @@ function classify(t) {
   const cr = t['construction:railway'] || (t.railway === 'construction' && t.construction) || '';
   const cpt = t['construction:public_transport'] || '';
   if (name && (/^(station|halt|tram_stop|stop)$/.test(cr) || /^(station|stop_position|platform)$/.test(cpt))) {
-    const tram = /tram/.test(cr) || t.tram === 'yes' || t['construction:tram'] === 'yes' || t.light_rail === 'yes';
+    const tram = /tram/.test(cr) || t.tram === 'yes' || t['construction:tram'] === 'yes' || t.light_rail === 'yes' || t.station === 'light_rail' || t['construction:station'] === 'light_rail';
     const metro = !tram && (t.subway === 'yes' || t.station === 'subway' || t['construction:station'] === 'subway' || t['construction:subway'] === 'yes');
-    if (!tram && !metro) return null;
-    const line = String(t.line || t.route_ref || t['construction:route_ref'] || t.ref || '').split(/[;,]/)[0].trim().replace(/^(T|L|ligne )/i, '');
-    return [7, 0, [name, line, t.opening_date || '', tram ? 'tram' : 'metro'].join('\t'), true];
+    // Si la etiqueta no dice si es metro o tranvía, el modo se deduce después del proyecto de futures.js.
+    const mode = tram ? 'tram' : metro ? 'metro' : '';
+    const line = ['line', 'construction:line', 'route_ref', 'construction:route_ref', 'route_ref:tram', 'route_ref:subway']
+      .map(k => String(t[k] || '').split(/[;,]/)[0].trim()).find(Boolean) || '';
+    return [7, 0, [name, line.replace(/^(T|L|ligne )/i, ''), t.opening_date || '', mode].join('\t'), true];
   }
   if (t.highway === 'bus_stop') {
     const refs = new Set(busLines.get(+t['@id']) || []);
@@ -210,7 +212,23 @@ function loadSites(file) {
 // cada estación toma los números de las líneas cuyas paradas están a pocos metros.
 const railStops = new Map(); // celda → [{la, lo, mode, ref}]
 const railById = new Map();  // id de nodo → Set de líneas (paradas que son miembros directos)
+// Líneas en obras (relaciones con state=construction): sirven para saber a qué línea pertenece cada futura estación.
+const futById = new Map();   // id de nodo → Set de líneas en obras
+const futStops = new Map();  // celda → [{la, lo, mode, ref}]
 const cellKey = (la, lo) => Math.floor(la * 100) + ',' + Math.floor(lo * 100);
+let futRels = 0;
+// Línea en obras de una futura estación: por pertenencia directa a la relación o por la parada en obras más cercana (≤ 150 m).
+function futureLines(la, lo, id) {
+  const refs = new Set(futById.get(id) || []);
+  if (!refs.size) {
+    const cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of futStops.get((cla + i) + ',' + (clo + j)) || []) {
+      const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180);
+      if (dx * dx + dy * dy <= 150 * 150) refs.add(s.ref);
+    }
+  }
+  return [...refs].map(r => r.replace(/^(T|L|ligne )/i, ''));
+}
 function loadRailRoutes(file) {
   const dec = v => v.replace(/%([0-9a-fA-F]+)%/g, (m, h) => String.fromCodePoint(parseInt(h, 16)));
   const nodes = new Map(); let rels = 0;
@@ -224,21 +242,23 @@ function loadRailRoutes(file) {
       const tags = {};
       for (const kv of T[1].split(',')) { const i = kv.indexOf('='); if (i > 0) tags[dec(kv.slice(0, i))] = dec(kv.slice(i + 1)); }
       const ref = (tags.ref || '').trim(), mode = tags.route === 'subway' ? 1 : (tags.route === 'tram' || tags.route === 'light_rail') ? 2 : 0;
-      if (!ref || ref.length > 5 || !mode || /^(disused|abandoned|proposed|construction)/.test(tags.state || '')) continue;
+      if (!ref || ref.length > 5 || !mode || /^(disused|abandoned|proposed)/.test(tags.state || '')) continue;
+      const building = /^construction/.test(tags.state || '');
+      const byId = building ? futById : railById, byCell = building ? futStops : railStops;
       for (const m of M[1].split(',')) {
         if (m[0] !== 'n') continue;
         const id = +m.slice(1, m.indexOf('@')), c = nodes.get(id); if (!c) continue;
-        if (!railById.has(id)) railById.set(id, new Set());
-        railById.get(id).add(ref);
+        if (!byId.has(id)) byId.set(id, new Set());
+        byId.get(id).add(ref);
         const k = cellKey(c[0], c[1]);
-        if (!railStops.has(k)) railStops.set(k, []);
-        railStops.get(k).push({ la: c[0], lo: c[1], mode, ref });
+        if (!byCell.has(k)) byCell.set(k, []);
+        byCell.get(k).push({ la: c[0], lo: c[1], mode, ref });
       }
-      rels++;
+      if (building) futRels++; else rels++;
     }
   }
   STATS.railRoutes = rels;
-  console.log('Líneas de metro y tranvía:', rels, 'relaciones,', railById.size, 'paradas');
+  console.log('Líneas de metro y tranvía:', rels, 'relaciones,', railById.size, 'paradas; en obras:', futRels, 'relaciones,', futById.size, 'paradas');
 }
 function railLines(la, lo, cat, id) {
   const refs = new Set(railById.get(id) || []);
@@ -325,15 +345,23 @@ function loadFibre(file) {
       if (idfmLoaded && (c[0] === 1 || c[0] === 2) && inIdf(p[0], p[1])) continue;
       if (c[3]) { // estación en obras
         if (inIdf(p[0], p[1])) continue;
-        const [nm, line, od, mode] = c[2].split('\t');
-        const cands = FUTURES.filter(f => f.mode === mode && p[0] >= f.bbox[0] && p[0] <= f.bbox[2] && p[1] >= f.bbox[1] && p[1] <= f.bbox[3]);
-        const hit = cands.find(f => line && f.line.toLowerCase() === line.toLowerCase()) || (!line && cands.length === 1 ? cands[0] : null);
+        let [nm, line, od, mode] = c[2].split('\t');
+        const inBox = FUTURES.filter(f => p[0] >= f.bbox[0] && p[0] <= f.bbox[2] && p[1] >= f.bbox[1] && p[1] <= f.bbox[3]);
+        const cands = mode ? inBox.filter(f => f.mode === mode) : inBox;
+        const lines = line ? [line] : futureLines(p[0], p[1], t['@type'] === 'node' ? +t['@id'] : -1);
+        const hit = cands.find(f => lines.some(l => l.toLowerCase() === f.line.toLowerCase())) || (!lines.length && cands.length === 1 ? cands[0] : null);
         // Solo proyectos verificados en futures.js: en OSM quedan a veces estaciones ya abiertas marcadas «en obras».
-        if (!hit) { skippedFutures++; continue; }
+        if (!hit) {
+          skippedFutures++;
+          if (inBox.length && skippedLog.length < 400) skippedLog.push(`${p[0].toFixed(4)},${p[1].toFixed(4)} ${inBox[0].city} · «${nm}» modo=${mode || '?'} línea=${lines.join('/') || '?'} · ${Object.entries(t).filter(([k]) => /railway|public_transport|line|route|station|subway|tram|construction|ref|operator|network/.test(k)).map(([k, v]) => k + '=' + v).join(' ').slice(0, 300)}`);
+          continue;
+        }
+        mode = hit.mode;
         const oy = /^\d{4}/.test(od) ? +od.slice(0, 4) : 0; // una fecha ya pasada en OSM no se tiene en cuenta
-        const open = oy >= new Date().getFullYear() ? String(oy) : hit ? hit.open : '';
-        c[2] = [nm.slice(0, 60), line || (hit ? hit.line : ''), open, mode].join('\t');
-        futureCount++; if (futureLog.length < 300) futureLog.push(`${p[0].toFixed(3)},${p[1].toFixed(3)} ${c[2].replace(/\t/g, ' | ')}`);
+        const open = oy >= new Date().getFullYear() ? String(oy) : hit.open;
+        c[2] = [nm.slice(0, 60), hit.line, open, mode].join('\t');
+        futureCount++; futureCities[hit.city + ' ' + hit.mode + ' ' + hit.line] = (futureCities[hit.city + ' ' + hit.mode + ' ' + hit.line] || 0) + 1;
+        if (futureLog.length < 300) futureLog.push(`${p[0].toFixed(3)},${p[1].toFixed(3)} ${c[2].replace(/\t/g, ' | ')}`);
       }
       if ((c[0] === 1 || c[0] === 2) && railStops.size && !c[2].includes('\t')) { const L = railLines(p[0], p[1], c[0], +t['@id']); if (L) c[2] = (c[2] || (c[0] === 1 ? 'Station de métro' : 'Arrêt de tram')) + '\t' + L; }
       add(p[0], p[1], c[0], c[1], c[2]);
@@ -357,7 +385,7 @@ function loadFibre(file) {
     const gz = zlib.gzipSync(buf, { level: 9 });
     index[k] = [off, gz.length, N]; off += gz.length; blobs.push(gz);
   }
-  STATS.points = total; STATS.tiles = tiles.size;
+  STATS.points = total; STATS.tiles = tiles.size; STATS.futures = futureCount;
   // Control de calidad: si una fuente falla o llega casi vacía, no se publica nada y se conserva el extracto anterior.
   const MIN = { points: 9.5e6, tiles: 300, idfm: 700, gpe: 50, communes: 34000, antennas: 100000, busRoutes: 20000, railRoutes: 250 };
   const bad = Object.entries(MIN).filter(([k, v]) => !((STATS[k] || 0) >= v)).map(([k, v]) => `${k}=${STATS[k] || 0} (mínimo ${v})`);
@@ -369,6 +397,9 @@ function loadFibre(file) {
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
   console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
   for (const l of [...new Set(futureLog)].sort()) console.log('  obra:', l);
+  console.log('Estaciones en obras por proyecto:', JSON.stringify(futureCities));
+  // Descartadas dentro de una ciudad con proyecto: sirven para ajustar futures.js si una línea no aparece.
+  for (const l of [...new Set(skippedLog)].sort()) console.log('  descartada:', l);
   fs.writeFileSync(OUT + '.stats.json', JSON.stringify({ built: new Date().toISOString(), ...meta }, null, 1));
   console.log(`Listo: ${total} puntos en ${tiles.size} teselas, ${(off / 1e6).toFixed(1)} MB`);
 })();

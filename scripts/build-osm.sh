@@ -40,7 +40,7 @@ osmium tags-filter france.osm.pbf \
   w/was:highway=motorway,trunk,primary,secondary,tertiary \
   w/psv=yes,designated w/bus=designated w/cycleway=on_street \
   w/busway w/busway:right w/busway:left w/busway:both \
-  n/construction:railway=station,halt,tram_stop,stop n/railway=construction n/construction:public_transport=station,stop_position,platform \
+  nwr/construction:railway=station,halt,tram_stop,stop n/railway=construction nwr/construction:public_transport=station,stop_position,platform \
   -o filtered.osm.pbf --overwrite
 # Líneas de autobús: relaciones route=bus (solo la relación, sin sus miembros) en texto OPL, para saber qué líneas paran en cada parada.
 osmium tags-filter france.osm.pbf r/route=bus -R -o busroutes.osm.pbf --overwrite || echo "AVISO: líneas de bus"
