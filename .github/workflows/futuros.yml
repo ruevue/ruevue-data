@@ -1,0 +1,31 @@
+# Futuras líneas de metro y tranvía fuera de Île-de-France: trazado y estaciones desde OpenStreetMap.
+# Se lanza a mano (Actions → «Futuras líneas» → Run workflow) y el día 2 de cada mes. Guarda futuros/futures-osm.json.
+name: Futuras líneas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 2 * *'
+  push:
+    branches: [main]
+    paths: ['futuros/futures-osm.py', 'scripts/futures.js', '.github/workflows/futuros.yml']
+concurrency:
+  group: futuros
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Consultar OpenStreetMap
+        run: python3 futuros/futures-osm.py
+      - name: Guardar
+        run: |
+          git config user.name "ruevue-bot"
+          git config user.email "ruevue@users.noreply.github.com"
+          git add futuros/futures-osm.json
+          git commit -m "Futuras líneas actualizadas $(date -u +%F)" || exit 0
+          git pull --rebase origin main || true
+          git push origin HEAD:main
