@@ -2,7 +2,7 @@
 # Para cada proyecto busca en OpenStreetMap (Overpass) el trazado en obras o proyectado y las estaciones que tenga,
 # y escribe futuros/futures-osm.json, que usa la web de ruevue. Datos © les contributeurs OpenStreetMap (ODbL 1.0).
 # Uso: python3 futuros/futures-osm.py   (necesita node para leer scripts/futures.js)
-import json, math, re, subprocess, sys, time, urllib.parse, urllib.request
+import json, math, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 PROJECTS = json.loads(subprocess.check_output(['node', '-e', 'process.stdout.write(JSON.stringify(require("./scripts/futures.js")))']))
 SERVERS = ['https://overpass-api.de/api/interpreter']  # los espejos probados no respondían a tiempo
@@ -24,6 +24,46 @@ def overpass(q):
                 print(f'  aviso {url} ({time.time() - t0:.0f} s): {ex}', flush=True)
                 time.sleep(20 + 10 * attempt)
     raise RuntimeError(f'Overpass no responde: {last}')
+
+
+WD_UA = {'User-Agent': 'ruevue-futures/1.0 (+https://ruevue.fr; contact@ruevue.fr)', 'Accept': 'application/sparql-results+json'}
+
+
+def wikidata_stations(qid):
+    # Estaciones de la línea (P81) con coordenadas, estado (P5817) y fecha de apertura (P1619). Licencia CC0.
+    q = f'''SELECT ?st ?stLabel ?coord ?stateLabel ?open WHERE {{
+  ?st wdt:P81 wd:{qid} ; wdt:P625 ?coord .
+  OPTIONAL {{ ?st wdt:P5817 ?state }} OPTIONAL {{ ?st wdt:P1619 ?open }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "fr,en". }} }}'''
+    url = 'https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q)
+    for attempt in range(6):
+        try:
+            rows = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=WD_UA), timeout=60).read())['results']['bindings']
+            break
+        except urllib.error.HTTPError as ex:
+            wait = int(ex.headers.get('Retry-After') or 0) or 15 * (attempt + 1)
+            print(f'  aviso Wikidata {qid}: {ex.code}, espera {wait} s', flush=True)
+            time.sleep(min(wait, 90))
+        except Exception as ex:
+            print(f'  aviso Wikidata {qid}: {ex}', flush=True)
+            time.sleep(15 * (attempt + 1))
+    else:
+        return None
+    today = time.strftime('%Y-%m-%d')
+    out = {}
+    for r in rows:
+        state = r.get('stateLabel', {}).get('value', '').lower()
+        opened = r.get('open', {}).get('value', '')[:10]
+        if re.search(r'fonctionnement|service|ferm|désaffect|démoli|abandon|in use|closed', state) or (opened and opened <= today):
+            continue
+        if not state and not opened:
+            continue  # sin estado ni fecha no se puede saber si ya está abierta
+        m = re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', r['coord']['value'])
+        if not m:
+            continue
+        name = re.sub(r'\s*\(.*?\)\s*$', '', r['stLabel']['value']).strip()
+        out[r['st']['value']] = {'name': name[:60], 'lat': round(float(m.group(2)), 6), 'lon': round(float(m.group(1)), 6), 'src': 'wikidata'}
+    return list(out.values())
 
 
 def dist(a, b):
@@ -85,6 +125,9 @@ way(r.r)->.rw;
   node["construction:railway"~"station|tram_stop|halt|stop"]["name"]({b});
   node["railway"="construction"]["construction"~"station|tram_stop|halt|stop"]["name"]({b});
   node["construction:public_transport"~"station|stop_position|platform"]["name"]({b});
+  node["railway"~"^(stop|station|halt|tram_stop|proposed)$"]["proposed"~"station|stop|tram_stop|halt"]["name"]({b});
+  node["proposed:railway"~"station|tram_stop|halt|stop"]["name"]({b});
+  node["railway"~"^(stop|station|halt|tram_stop)$"]["construction"~"station|stop|tram_stop|halt|yes"]["name"]({b});
 );
 out tags;'''
     try:
@@ -112,20 +155,45 @@ out tags;'''
         for wy in my_ways:
             trace += sample([(g['lat'], g['lon']) for g in wy['geometry']])
         # Estaciones: miembros con nombre de las relaciones del proyecto y nodos «en obras» con nombre junto al trazado (≤ 150 m).
-        stations, seen = [], set()
-        def add_station(nd):
-            t = nd.get('tags', {})
-            name = (t.get('name') or '').strip()
-            if not name or name.lower() in seen or 'lat' not in nd:
+        stations = []
+        def add_station(la, lo, name, src):
+            name = (name or '').strip()
+            if not name:
                 return
-            seen.add(name.lower())
-            stations.append({'name': name[:60], 'lat': round(nd['lat'], 6), 'lon': round(nd['lon'], 6)})
+            key = re.sub(r'[^a-z0-9]', '', name.lower())
+            for st in stations:  # misma estación: mismo nombre o a menos de 120 m
+                if re.sub(r'[^a-z0-9]', '', st['name'].lower()) == key or dist((st['lat'], st['lon']), (la, lo)) < 120:
+                    return
+            stations.append({'name': name[:60], 'lat': round(la, 6), 'lon': round(lo, 6), 'src': src})
+        def node_mode(t):
+            v = ' '.join(str(t.get(k, '')) for k in ('station', 'construction', 'proposed', 'construction:station', 'railway'))
+            if t.get('subway') == 'yes' or 'subway' in v:
+                return 'metro'
+            if t.get('tram') == 'yes' or t.get('light_rail') == 'yes' or 'tram' in v or 'light_rail' in v:
+                return 'tram'
+            return None
+        stext = lambda t: ' '.join(str(t.get(k, '')) for k in ('network', 'line', 'route_ref', 'construction:route_ref', 'ref')).lower()
+        # Wikidata primero: estaciones de la línea marcadas «en construction» o «en projet», con su posición.
+        if p.get('wd'):
+            wd = wikidata_stations(p['wd'])
+            if wd is None:
+                old = previous.get((p['city'], p['mode'], p['line'])) or {}
+                wd = [x for x in old.get('stations', []) if x.get('src') == 'wikidata']
+                print(f"   {p['city']} {p['line']}: Wikidata no responde, se conservan {len(wd)} estaciones anteriores")
+            for x in wd:
+                add_station(x['lat'], x['lon'], x['name'], 'wikidata')
+            time.sleep(3)
+        # OpenStreetMap: miembros de la relación de la línea, nodos cuya red o línea es la del proyecto, o junto al trazado (≤ 150 m).
         for nid in member_nodes:
-            if nid in nodes:
-                add_station(nodes[nid])
+            nd = nodes.get(nid)
+            if nd and 'lat' in nd:
+                add_station(nd['lat'], nd['lon'], nd.get('tags', {}).get('name'), 'osm')
         for nd in nodes.values():
-            if trace and 'lat' in nd and min(dist((nd['lat'], nd['lon']), pt) for pt in trace) <= 150:
-                add_station(nd)
+            t = nd.get('tags', {})
+            if 'lat' not in nd or node_mode(t) not in (None, p['mode']):
+                continue
+            if rx.search(stext(t)) or (trace and min(dist((nd['lat'], nd['lon']), pt) for pt in trace) <= 150):
+                add_station(nd['lat'], nd['lon'], t.get('name'), 'osm')
         # Trazado reducido a 5 decimales y sin puntos repetidos.
         seen_pts, pts = set(), []
         for la, lo in trace:
