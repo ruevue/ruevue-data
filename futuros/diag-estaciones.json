@@ -1,0 +1,6705 @@
+{
+"osm": {
+"Toulouse": [
+{
+"t": "n2342958397",
+"c": {
+"lat": 43.5893727,
+"lon": 1.431786
+},
+"tags": {
+"construction": "tram_stop",
+"name": "Avenue de Muret-Marcel Cavaillé",
+"network": "Tisséo",
+"network:wikidata": "Q3529461",
+"operator": "Tisséo",
+"public_transport": "stop_position",
+"railway": "tram_stop",
+"tram": "yes",
+"wheelchair": "limited"
+}
+},
+{
+"t": "n2342958398",
+"c": {
+"lat": 43.5896483,
+"lon": 1.4216813
+},
+"tags": {
+"construction": "tram_stop",
+"name": "Déodat de Séverac",
+"operator": "Tisséo",
+"public_transport": "stop_position",
+"railway": "tram_stop",
+"tram": "yes",
+"wheelchair": "limited"
+}
+},
+{
+"t": "n2422408178",
+"c": {
+"lat": 43.5893601,
+"lon": 1.4318859
+},
+"tags": {
+"construction": "tram_stop",
+"name": "Avenue de Muret-Marcel Cavaillé",
+"operator": "Tisséo",
+"public_transport": "stop_position",
+"railway": "tram_stop",
+"tram": "yes",
+"wheelchair": "limited"
+}
+},
+{
+"t": "n3721889348",
+"c": {
+"lat": 43.5896256,
+"lon": 1.4216528
+},
+"tags": {
+"construction": "tram_stop",
+"name": "Déodat de Séverac",
+"operator": "Tisséo",
+"public_transport": "stop_position",
+"railway": "tram_stop",
+"tram": "yes",
+"wheelchair": "limited"
+}
+},
+{
+"t": "n8832628130",
+"c": {
+"lat": 43.5512599,
+"lon": 1.5053925
+},
+"tags": {
+"name": "Labège Madron",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n8832628132",
+"c": {
+"lat": 43.544148,
+"lon": 1.5096804
+},
+"tags": {
+"name": "Diagora",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n8832628137",
+"c": {
+"lat": 43.5389702,
+"lon": 1.5206345
+},
+"tags": {
+"name": "Labège Gare",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n10890417169",
+"c": {
+"lat": 43.5512612,
+"lon": 1.4887434
+},
+"tags": {
+"name": "Parc du Canal",
+"opening_date": "2027",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n10890417177",
+"c": {
+"lat": 43.563518,
+"lon": 1.4923987
+},
+"tags": {
+"name": "Aérospace Campus",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n11071166323",
+"c": {
+"lat": 43.5790776,
+"lon": 1.4833759
+},
+"tags": {
+"name": "Ormeau",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"ref": "Ormeau",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n11166818784",
+"c": {
+"lat": 43.5510956,
+"lon": 1.5052217
+},
+"tags": {
+"name": "Labège Madron",
+"opening_date": "2027",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n13878419274",
+"c": {
+"lat": 43.5389421,
+"lon": 1.5206669
+},
+"tags": {
+"name": "Labège Gare",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n13878575603",
+"c": {
+"lat": 43.5441601,
+"lon": 1.5096314
+},
+"tags": {
+"name": "Diagora",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n13878575617",
+"c": {
+"lat": 43.5512369,
+"lon": 1.5053482
+},
+"tags": {
+"name": "Labège Madron",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n13878575666",
+"c": {
+"lat": 43.5634875,
+"lon": 1.4923686
+},
+"tags": {
+"name": "Aérospace Campus",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n13878575904",
+"c": {
+"lat": 43.579082,
+"lon": 1.483323
+},
+"tags": {
+"name": "Ormeau",
+"network": "Ligne C",
+"operator": "Tisséo",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"ref": "Ormeau",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "n13878575931",
+"c": {
+"lat": 43.5512421,
+"lon": 1.4887243
+},
+"tags": {
+"name": "Parc du Canal",
+"opening_date": "2027",
+"proposed": "station",
+"public_transport": "stop_position",
+"railway": "stop",
+"start_date": "2028",
+"subway": "yes"
+}
+},
+{
+"t": "w242911660",
+"c": {
+"lat": 43.6217571,
+"lon": 1.3955835
+},
+"tags": {
+"construction": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "10",
+"name": "Tram T2",
+"operator": "Tisséo Voyageurs",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w954304511",
+"c": {
+"lat": 43.610576,
+"lon": 1.3221484
+},
+"tags": {
+"name": "Projet d'amélioration de la desert ligne Toulouse Auch",
+"railway": "proposed",
+"start_date": "2028"
+}
+},
+{
+"t": "w954320817",
+"c": {
+"lat": 43.6025074,
+"lon": 1.4100586
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "-1",
+"name": "Ligne C",
+"opening_date": "2029",
+"railway": "construction",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1117160826",
+"c": {
+"lat": 43.5521009,
+"lon": 1.4939339
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1162851428",
+"c": {
+"lat": 43.7518766,
+"lon": 1.362555
+},
+"tags": {
+"check_date": "2025-10-01",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1162851429",
+"c": {
+"lat": 43.7518884,
+"lon": 1.3625997
+},
+"tags": {
+"check_date": "2025-10-01",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1172129795",
+"c": {
+"lat": 43.555481,
+"lon": 1.4800653
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "-1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1172129796",
+"c": {
+"lat": 43.5522351,
+"lon": 1.5044777
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Ligne C",
+"opening_date": "2028",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1413247009",
+"c": {
+"lat": 43.5545309,
+"lon": 1.4824074
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"cutting": "yes",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1430502643",
+"c": {
+"lat": 43.6217806,
+"lon": 1.3955298
+},
+"tags": {
+"construction": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "10",
+"name": "Tram T2",
+"operator": "Tisséo Voyageurs",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1431662796",
+"c": {
+"lat": 43.5673569,
+"lon": 1.4853979
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"cutting": "yes",
+"name": "Ligne C",
+"opening_date": "2028",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1432094092",
+"c": {
+"lat": 43.6282925,
+"lon": 1.4139588
+},
+"tags": {
+"check_date": "2025-09-22",
+"construction": "railway",
+"landuse": "construction",
+"name": "Chantier métro ligne C - Centre de maintenance Daturas",
+"opening_date": "2028",
+"operator": "Tisséo",
+"railway": "depot"
+}
+},
+{
+"t": "w1434601186",
+"c": {
+"lat": 43.7553666,
+"lon": 1.3617212
+},
+"tags": {
+"check_date": "2025-10-01",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1434601187",
+"c": {
+"lat": 43.7553604,
+"lon": 1.3616743
+},
+"tags": {
+"check_date": "2025-10-01",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139533",
+"c": {
+"lat": 43.7255639,
+"lon": 1.3770505
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139534",
+"c": {
+"lat": 43.7368458,
+"lon": 1.3715151
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139535",
+"c": {
+"lat": 43.7189494,
+"lon": 1.3824992
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139536",
+"c": {
+"lat": 43.7085018,
+"lon": 1.3876195
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139537",
+"c": {
+"lat": 43.7081503,
+"lon": 1.3878153
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "crossover",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139538",
+"c": {
+"lat": 43.7073442,
+"lon": 1.3883205
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "spur",
+"start_date": "2031"
+}
+},
+{
+"t": "w1442139539",
+"c": {
+"lat": 43.7259319,
+"lon": 1.3788666
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "crossover",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139540",
+"c": {
+"lat": 43.7144003,
+"lon": 1.3846125
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139541",
+"c": {
+"lat": 43.7182557,
+"lon": 1.3825947
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "crossover",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139542",
+"c": {
+"lat": 43.7225605,
+"lon": 1.3805899
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "crossover",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139543",
+"c": {
+"lat": 43.7212176,
+"lon": 1.3813001
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "crossover",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1442139544",
+"c": {
+"lat": 43.7214121,
+"lon": 1.3813952
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "siding",
+"start_date": "2031"
+}
+},
+{
+"t": "w1442139545",
+"c": {
+"lat": 43.7192256,
+"lon": 1.3823917
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "siding",
+"start_date": "2031"
+}
+},
+{
+"t": "w1442139546",
+"c": {
+"lat": 43.7186461,
+"lon": 1.3827643
+},
+"tags": {
+"check_date": "2025-10-14",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"service": "crossover",
+"start_date": "2031"
+}
+},
+{
+"t": "w1443691182",
+"c": {
+"lat": 43.6978953,
+"lon": 1.3934332
+},
+"tags": {
+"check_date": "2025-10-21",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1443691183",
+"c": {
+"lat": 43.697898,
+"lon": 1.3934821
+},
+"tags": {
+"check_date": "2025-10-21",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1443691184",
+"c": {
+"lat": 43.6827543,
+"lon": 1.4020875
+},
+"tags": {
+"check_date": "2025-10-21",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1443691185",
+"c": {
+"lat": 43.6827374,
+"lon": 1.4020224
+},
+"tags": {
+"check_date": "2025-10-21",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1447432760",
+"c": {
+"lat": 43.6695473,
+"lon": 1.4098613
+},
+"tags": {
+"check_date": "2025-11-04",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1447432761",
+"c": {
+"lat": 43.6671918,
+"lon": 1.4112413
+},
+"tags": {
+"check_date": "2025-11-04",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1447432762",
+"c": {
+"lat": 43.6671996,
+"lon": 1.4114223
+},
+"tags": {
+"check_date": "2025-11-04",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1447432763",
+"c": {
+"lat": 43.6614221,
+"lon": 1.4163845
+},
+"tags": {
+"check_date": "2025-11-04",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1449644874",
+"c": {
+"lat": 43.6484578,
+"lon": 1.4268301
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1449644875",
+"c": {
+"lat": 43.6464551,
+"lon": 1.4281843
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1449644876",
+"c": {
+"lat": 43.6464159,
+"lon": 1.4281485
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1449644877",
+"c": {
+"lat": 43.6465517,
+"lon": 1.4279744
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1449644878",
+"c": {
+"lat": 43.6370706,
+"lon": 1.4370038
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "rail",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1449644879",
+"c": {
+"lat": 43.633091,
+"lon": 1.4403394
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1521846402",
+"c": {
+"lat": 43.5522062,
+"lon": 1.5044781
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Ligne C",
+"opening_date": "2028",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1521846403",
+"c": {
+"lat": 43.5673365,
+"lon": 1.485364
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"cutting": "yes",
+"name": "Ligne C",
+"opening_date": "2028",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1521846404",
+"c": {
+"lat": 43.6024808,
+"lon": 1.4100397
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "-1",
+"name": "Ligne C",
+"opening_date": "2029",
+"railway": "construction",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1521846405",
+"c": {
+"lat": 43.5520724,
+"lon": 1.4889241
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1521846406",
+"c": {
+"lat": 43.5554614,
+"lon": 1.4800476
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "-1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1521846407",
+"c": {
+"lat": 43.5545045,
+"lon": 1.4823811
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"cutting": "yes",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1521846408",
+"c": {
+"lat": 43.5509363,
+"lon": 1.4895418
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1521913895",
+"c": {
+"lat": 43.6041476,
+"lon": 1.3343583
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "-1",
+"name": "Ligne C",
+"opening_date": "2028",
+"railway": "construction",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1521913896",
+"c": {
+"lat": 43.6041872,
+"lon": 1.3343373
+},
+"tags": {
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "-1",
+"name": "Ligne C",
+"opening_date": "2028",
+"railway": "construction",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1560580012",
+"c": {
+"lat": 43.550641,
+"lon": 1.5055858
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1560580013",
+"c": {
+"lat": 43.5511577,
+"lon": 1.5051655
+},
+"tags": {
+"bridge": "yes",
+"construction": "subway",
+"construction:frequency": "0",
+"construction:gauge": "1620",
+"construction:maxspeed": "80",
+"construction:railway": "subway",
+"construction:voltage": "750",
+"layer": "1",
+"name": "Connexion Ligne B",
+"opening_date": "2027",
+"operator": "Tisséo Voyageurs",
+"railway": "construction"
+}
+},
+{
+"t": "w1561672465",
+"c": {
+"lat": 43.6217658,
+"lon": 1.3951142
+},
+"tags": {
+"construction": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "10",
+"name": "Tram T2",
+"operator": "Tisséo Voyageurs",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1561672466",
+"c": {
+"lat": 43.6217652,
+"lon": 1.3951166
+},
+"tags": {
+"construction": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "10",
+"name": "Tram T2",
+"operator": "Tisséo Voyageurs",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1571426373",
+"c": {
+"lat": 43.6396072,
+"lon": 1.4342716
+},
+"tags": {
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"name": "AFNT",
+"railway": "construction",
+"start_date": "2031",
+"usage": "main"
+}
+},
+{
+"t": "w1571426375",
+"c": {
+"lat": 43.6356318,
+"lon": 1.438441
+},
+"tags": {
+"bridge": "yes",
+"check_date": "2025-11-11",
+"construction": "rail",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:loading_gauge": "TSI_GB1",
+"construction:maxspeed": "160",
+"construction:railway": "rail",
+"construction:railway:kvb": "yes",
+"construction:voltage": "1500",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"importance": "national",
+"layer": "1",
+"loading_gauge": "TSI_GB1",
+"maxspeed": "150",
+"name": "Ligne de Bordeaux-Saint-Jean à Sète-Ville",
+"operator": "SNCF Réseau",
+"railway": "rail",
+"railway:kvb": "yes",
+"railway:radio": "gsm-r",
+"railway:track_class": "D4",
+"railway:track_ref": "1",
+"ref": "640000",
+"ref:FR:SNCF_Reseau": "640000,1,V1,0.000,406.117",
+"start_date": "2031",
+"usage": "main",
+"voltage": "1500"
+}
+}
+],
+"Lyon": [
+{
+"t": "n1079971563",
+"c": {
+"lat": 45.761853,
+"lon": 5.0761768
+},
+"tags": {
+"light_rail": "yes",
+"name": "Pusignan",
+"proposed": "station",
+"proposed:railway": "station",
+"railway": "proposed",
+"station": "light_rail"
+}
+},
+{
+"t": "n11916423620",
+"c": {
+"lat": 45.7398589,
+"lon": 4.8183673
+},
+"tags": {
+"name": "TEOL (Tramway Express de l'Ouest Lyonnais)",
+"proposed": "tram",
+"proposed:electrified": "yes",
+"proposed:gauge": "1435",
+"proposed:voltage": "750",
+"railway": "proposed"
+}
+},
+{
+"t": "w93159046",
+"c": {
+"lat": 45.7606591,
+"lon": 5.0821046
+},
+"tags": {
+"name": "Chemin de Fer de l'Est de Lyon",
+"proposed": "light_rail",
+"proposed:electrified": "contact_line",
+"proposed:gauge": "1435",
+"proposed:railway": "light_rail",
+"railway": "disused"
+}
+},
+{
+"t": "w93159047",
+"c": {
+"lat": 45.7591448,
+"lon": 5.0895982
+},
+"tags": {
+"layer": "-1",
+"name": "Chemin de Fer de l'Est de Lyon",
+"proposed": "light_rail",
+"proposed:electrified": "contact_line",
+"proposed:gauge": "1435",
+"proposed:railway": "light_rail",
+"railway": "disused",
+"tunnel": "yes"
+}
+},
+{
+"t": "w224485285",
+"c": {
+"lat": 45.6814357,
+"lon": 5.0909915
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, c'est pas en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"usage": "main"
+}
+},
+{
+"t": "w224485286",
+"c": {
+"lat": 45.7190631,
+"lon": 5.0888416
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w224737499",
+"c": {
+"lat": 45.8492263,
+"lon": 5.0941857
+},
+"tags": {
+"construction": "rail",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise (En Projet)",
+"note": "On ne taggue pas pour le rendu. C'est en projet, c'est pas en construction.",
+"railway": "proposed"
+}
+},
+{
+"t": "w224737500",
+"c": {
+"lat": 45.7496937,
+"lon": 5.090222
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w224737501",
+"c": {
+"lat": 45.8362869,
+"lon": 5.0262589
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w224737502",
+"c": {
+"lat": 45.735946,
+"lon": 5.0843821
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w757910702",
+"c": {
+"lat": 45.7630018,
+"lon": 5.0687828
+},
+"tags": {
+"bicycle": "designated",
+"est_width": "1",
+"foot": "designated",
+"highway": "path",
+"motor_vehicle": "no",
+"name": "Voie Verte de l'Ancien Chemin de Fer de l'Est de Lyon",
+"proposed": "light_rail",
+"proposed:electrified": "contact_line",
+"proposed:gauge": "1435",
+"proposed:railway": "light_rail",
+"segregated": "no",
+"surface": "gravel",
+"traffic_sign": "FR:C115"
+}
+},
+{
+"t": "w828071314",
+"c": {
+"lat": 45.7558664,
+"lon": 5.1189605
+},
+"tags": {
+"disused:railway": "rail",
+"name": "Chemin de Fer de l'Est de Lyon",
+"proposed": "light_rail",
+"proposed:electrified": "contact_line",
+"proposed:gauge": "1435",
+"proposed:railway": "light_rail",
+"railway": "disused"
+}
+},
+{
+"t": "w1003086385",
+"c": {
+"lat": 45.7639988,
+"lon": 5.0616591
+},
+"tags": {
+"bicycle": "designated",
+"foot": "designated",
+"highway": "path",
+"motor_vehicle": "no",
+"name": "Voie Verte de l'Ancien Chemin de Fer de l'Est de Lyon",
+"proposed": "light_rail",
+"proposed:electrified": "contact_line",
+"proposed:gauge": "1435",
+"proposed:railway": "light_rail",
+"railway": "razed",
+"segregated": "no",
+"traffic_sign": "FR:C115"
+}
+},
+{
+"t": "w1091639452",
+"c": {
+"lat": 45.6631594,
+"lon": 5.0376298
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356562",
+"c": {
+"lat": 45.8557628,
+"lon": 5.1086468
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356563",
+"c": {
+"lat": 45.852121,
+"lon": 5.0960334
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1137356564",
+"c": {
+"lat": 45.8481867,
+"lon": 5.0841571
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356565",
+"c": {
+"lat": 45.8444202,
+"lon": 5.0728614
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356566",
+"c": {
+"lat": 45.8430297,
+"lon": 5.0663686
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356567",
+"c": {
+"lat": 45.8416682,
+"lon": 5.059969
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356568",
+"c": {
+"lat": 45.8386376,
+"lon": 5.0510595
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356569",
+"c": {
+"lat": 45.8356787,
+"lon": 5.0423282
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356570",
+"c": {
+"lat": 45.8362242,
+"lon": 5.0452093
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356571",
+"c": {
+"lat": 45.8372332,
+"lon": 5.0432577
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356572",
+"c": {
+"lat": 45.8353827,
+"lon": 5.0345147
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356573",
+"c": {
+"lat": 45.8359998,
+"lon": 5.0185827
+},
+"tags": {
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356574",
+"c": {
+"lat": 45.833149,
+"lon": 5.0503516
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356575",
+"c": {
+"lat": 45.8244044,
+"lon": 5.0418696
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356576",
+"c": {
+"lat": 45.8211663,
+"lon": 5.044891
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356577",
+"c": {
+"lat": 45.8181389,
+"lon": 5.0479168
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356578",
+"c": {
+"lat": 45.8175042,
+"lon": 5.0492273
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356579",
+"c": {
+"lat": 45.8167164,
+"lon": 5.050854
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356580",
+"c": {
+"lat": 45.8160573,
+"lon": 5.0522146
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356581",
+"c": {
+"lat": 45.8155255,
+"lon": 5.0533125
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356582",
+"c": {
+"lat": 45.8148497,
+"lon": 5.0547078
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356583",
+"c": {
+"lat": 45.8141746,
+"lon": 5.0560874
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356584",
+"c": {
+"lat": 45.813435,
+"lon": 5.0573791
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356585",
+"c": {
+"lat": 45.8124513,
+"lon": 5.0590786
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356586",
+"c": {
+"lat": 45.81138,
+"lon": 5.0608775
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356587",
+"c": {
+"lat": 45.8089938,
+"lon": 5.0642591
+},
+"tags": {
+"bridge": "viaduct",
+"bridge:name": "Viaduc du Rhône",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356588",
+"c": {
+"lat": 45.802401,
+"lon": 5.0710057
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356589",
+"c": {
+"lat": 45.7973794,
+"lon": 5.0756451
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356590",
+"c": {
+"lat": 45.7956839,
+"lon": 5.0766509
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356591",
+"c": {
+"lat": 45.7939604,
+"lon": 5.0776733
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356592",
+"c": {
+"lat": 45.7855841,
+"lon": 5.0803144
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356593",
+"c": {
+"lat": 45.7771916,
+"lon": 5.0829196
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356594",
+"c": {
+"lat": 45.7741902,
+"lon": 5.0836233
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356595",
+"c": {
+"lat": 45.7711712,
+"lon": 5.0843576
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356596",
+"c": {
+"lat": 45.7690437,
+"lon": 5.0852314
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356597",
+"c": {
+"lat": 45.766394,
+"lon": 5.0864477
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1137356598",
+"c": {
+"lat": 45.7303689,
+"lon": 5.0780316
+},
+"tags": {
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356599",
+"c": {
+"lat": 45.7564272,
+"lon": 5.0919826
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356600",
+"c": {
+"lat": 45.753476,
+"lon": 5.0928903
+},
+"tags": {
+"bridge": "yes",
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356601",
+"c": {
+"lat": 45.7468994,
+"lon": 5.096243
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356602",
+"c": {
+"lat": 45.7486022,
+"lon": 5.094769
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1137356603",
+"c": {
+"lat": 45.672162,
+"lon": 5.0872813
+},
+"tags": {
+"highspeed": "yes",
+"layer": "4",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356604",
+"c": {
+"lat": 45.6696453,
+"lon": 5.0700297
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1137356605",
+"c": {
+"lat": 45.6662909,
+"lon": 5.0616977
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1137356606",
+"c": {
+"lat": 45.6651637,
+"lon": 5.0601038
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1155194610",
+"c": {
+"lat": 45.6977884,
+"lon": 4.8069211
+},
+"tags": {
+"check_date": "2023-03-18",
+"layer": "-2",
+"loading_gauge:maxheight": "3500",
+"loading_gauge:maxwidth": "2900",
+"name": "Prolongement Métro B aux Hôpitaux sud",
+"opening_date": "2023-06",
+"operator": "RATP Dev",
+"railway": "subway",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1157896708",
+"c": {
+"lat": 45.6852146,
+"lon": 5.1074188
+},
+"tags": {
+"highspeed": "yes",
+"layer": "4",
+"name": "Ligne Nouvelle Lyon - Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1157896709",
+"c": {
+"lat": 45.6697791,
+"lon": 5.0681631
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1157896710",
+"c": {
+"lat": 45.6799727,
+"lon": 5.0818938
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, et non en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1157896711",
+"c": {
+"lat": 45.6712913,
+"lon": 5.0989869
+},
+"tags": {
+"highspeed": "yes",
+"layer": "4",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1157896712",
+"c": {
+"lat": 45.677548,
+"lon": 5.0916559
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, c'est pas en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"usage": "main"
+}
+},
+{
+"t": "w1157896713",
+"c": {
+"lat": 45.6700698,
+"lon": 5.1075562
+},
+"tags": {
+"layer": "4",
+"name": "Contournement Ferroviaire de l'Agglomération Lyonnaise",
+"note": "On ne taggue pas pour le rendu. C'est en projet, c'est pas en construction.",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"usage": "main"
+}
+},
+{
+"t": "w1157923943",
+"c": {
+"lat": 45.6651534,
+"lon": 5.1762165
+},
+"tags": {
+"highspeed": "yes",
+"layer": "4",
+"name": "Ligne Nouvelle Lyon - Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1182205896",
+"c": {
+"lat": 45.6631234,
+"lon": 5.0398064
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon - Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1182205897",
+"c": {
+"lat": 45.6664605,
+"lon": 5.0599441
+},
+"tags": {
+"highspeed": "yes",
+"layer": "4",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"usage": "main"
+}
+},
+{
+"t": "w1182205898",
+"c": {
+"lat": 45.665591,
+"lon": 5.0587168
+},
+"tags": {
+"highspeed": "yes",
+"name": "Ligne Nouvelle Lyon − Turin",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "50",
+"proposed:gauge": "1435",
+"proposed:railway": "rail",
+"proposed:railway:etcs": "2",
+"proposed:railway:kvb": "yes",
+"proposed:railway:tvm": "430",
+"proposed:voltage": "25000",
+"railway": "proposed",
+"railway:traffic_mode": "mixed",
+"tunnel": "yes",
+"usage": "main"
+}
+},
+{
+"t": "w1301799381",
+"c": {
+"lat": 45.731386,
+"lon": 4.8238854
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "tram"
+}
+},
+{
+"t": "w1301799382",
+"c": {
+"lat": 45.7314001,
+"lon": 4.8239088
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "tram"
+}
+},
+{
+"t": "w1301802714",
+"c": {
+"lat": 45.7039958,
+"lon": 4.8810003
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "construction"
+}
+},
+{
+"t": "w1301803863",
+"c": {
+"lat": 45.7025589,
+"lon": 4.8852964
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "construction",
+"service": "crossover"
+}
+},
+{
+"t": "w1301803866",
+"c": {
+"lat": 45.7089496,
+"lon": 4.8536386
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "construction"
+}
+},
+{
+"t": "w1301803867",
+"c": {
+"lat": 45.707197,
+"lon": 4.8704776
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "construction"
+}
+},
+{
+"t": "w1301807201",
+"c": {
+"lat": 45.707865,
+"lon": 4.8636625
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "construction"
+}
+},
+{
+"t": "w1301807202",
+"c": {
+"lat": 45.7057229,
+"lon": 4.8688075
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T10",
+"railway": "construction"
+}
+},
+{
+"t": "w1324859309",
+"c": {
+"lat": 45.7486575,
+"lon": 4.9201086
+},
+"tags": {
+"name": "Projet Tram T8",
+"note": "ouverture horizon 2030",
+"proposed": "tram",
+"proposed:electrified": "yes",
+"proposed:frequency": "0",
+"proposed:gauge": "1435",
+"proposed:railway": "tram",
+"proposed:voltage": "750",
+"railway": "proposed"
+}
+},
+{
+"t": "w1339058144",
+"c": {
+"lat": 45.7697674,
+"lon": 4.8629659
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "T9 Terminus Charpennes",
+"note": "Terminus excentré pour retournement des rames T9",
+"opening_date": "2026",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "yard"
+}
+},
+{
+"t": "w1339058145",
+"c": {
+"lat": 45.7697706,
+"lon": 4.8630092
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "T9 Terminus Charpennes",
+"note": "Terminus excentré pour retournement des rames T9",
+"opening_date": "2026",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "yard"
+}
+},
+{
+"t": "w1339058146",
+"c": {
+"lat": 45.770054,
+"lon": 4.8629558
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "T9 Terminus Charpennes",
+"note": "Terminus excentré pour retournement des rames T9",
+"opening_date": "2026",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "yard"
+}
+},
+{
+"t": "w1339058147",
+"c": {
+"lat": 45.7700552,
+"lon": 4.8629556
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "T9 Terminus Charpennes",
+"note": "Terminus excentré pour retournement des rames T9",
+"opening_date": "2026",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "yard"
+}
+},
+{
+"t": "w1339058903",
+"c": {
+"lat": 45.7703769,
+"lon": 4.8629723
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "T9 Terminus Charpennes",
+"note": "Terminus excentré pour retournement des rames T9",
+"opening_date": "2026",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "yard"
+}
+},
+{
+"t": "w1339058904",
+"c": {
+"lat": 45.7703961,
+"lon": 4.8629345
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "T9 Terminus Charpennes",
+"note": "Terminus excentré pour retournement des rames T9",
+"opening_date": "2026",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "yard"
+}
+},
+{
+"t": "w1339061472",
+"c": {
+"lat": 45.7846084,
+"lon": 4.8896291
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1339061475",
+"c": {
+"lat": 45.7647037,
+"lon": 4.9330595
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1339061476",
+"c": {
+"lat": 45.7837935,
+"lon": 4.8885231
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1339061477",
+"c": {
+"lat": 45.777314,
+"lon": 4.9253338
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1339061478",
+"c": {
+"lat": 45.7590637,
+"lon": 4.9233018
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1339061479",
+"c": {
+"lat": 45.7838246,
+"lon": 4.8885072
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1339061480",
+"c": {
+"lat": 45.7590654,
+"lon": 4.9232834
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1343428150",
+"c": {
+"lat": 45.7612164,
+"lon": 4.9274753
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1343428151",
+"c": {
+"lat": 45.7612065,
+"lon": 4.9271128
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"railway": "construction"
+}
+},
+{
+"t": "w1442859656",
+"c": {
+"lat": 45.7255064,
+"lon": 4.8279585
+},
+"tags": {
+"amenity": "bus_station",
+"bus": "yes",
+"name": "Gare routière internationale Lyon Gerland",
+"opening_date": "2026-01-12",
+"operator": "Kisio",
+"public_transport": "station",
+"wheelchair": "yes"
+}
+},
+{
+"t": "w1458128107",
+"c": {
+"lat": 45.7838189,
+"lon": 4.8836837
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"oneway": "yes",
+"railway": "tram"
+}
+},
+{
+"t": "w1458128108",
+"c": {
+"lat": 45.7837709,
+"lon": 4.8837067
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:gauge": "1435",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"name": "Tram T9",
+"oneway": "yes",
+"railway": "tram"
+}
+},
+{
+"t": "w1478648165",
+"c": {
+"lat": 45.7559631,
+"lon": 4.8913535
+},
+"tags": {
+"construction:railway": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Liaison T6/T3",
+"oneway": "no",
+"operator": "RATP Dev",
+"railway": "tram",
+"service": "siding",
+"voltage": "750"
+}
+}
+],
+"Nantes": [
+{
+"t": "w156559221",
+"c": {
+"lat": 47.2108476,
+"lon": -1.6080992
+},
+"tags": {
+"construction": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"name": "Raccordement Jamet - Romanet",
+"railway": "construction",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w156559222",
+"c": {
+"lat": 47.2108543,
+"lon": -1.6080738
+},
+"tags": {
+"construction": "tram",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"name": "Raccordement Jamet - Romanet",
+"railway": "construction",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1347416776",
+"c": {
+"lat": 47.1999689,
+"lon": -1.5679071
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1461616641",
+"c": {
+"lat": 47.1925364,
+"lon": -1.5729466
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1461616642",
+"c": {
+"lat": 47.192742,
+"lon": -1.5719283
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1461616643",
+"c": {
+"lat": 47.2002386,
+"lon": -1.5665713
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544795036",
+"c": {
+"lat": 47.2088514,
+"lon": -1.5671286
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544795037",
+"c": {
+"lat": 47.2088792,
+"lon": -1.5671029
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544795039",
+"c": {
+"lat": 47.2090525,
+"lon": -1.5664627
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544866069",
+"c": {
+"lat": 47.2082985,
+"lon": -1.5660965
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544866070",
+"c": {
+"lat": 47.208288,
+"lon": -1.5661419
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544866071",
+"c": {
+"lat": 47.2087107,
+"lon": -1.5665992
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544866072",
+"c": {
+"lat": 47.2086891,
+"lon": -1.5666421
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+},
+{
+"t": "w1544866074",
+"c": {
+"lat": 47.209059,
+"lon": -1.5665133
+},
+"tags": {
+"construction": "tram",
+"electrified": "yes",
+"frequency": "0",
+"gauge": "1435",
+"name": "Ligne 6 - Ligne 7",
+"opening_date": "2026",
+"railway": "construction",
+"voltage": "750"
+}
+}
+],
+"Strasbourg": [
+{
+"t": "w4771149",
+"c": {
+"lat": 48.5861319,
+"lon": 7.7544433
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "grass",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w15722629",
+"c": {
+"lat": 48.5863691,
+"lon": 7.7536062
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w15804420",
+"c": {
+"lat": 48.5863569,
+"lon": 7.7528751
+},
+"tags": {
+"bridge": "yes",
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "25",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w20653475",
+"c": {
+"lat": 48.5845625,
+"lon": 7.7473686
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "20",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w121071845",
+"c": {
+"lat": 48.5844443,
+"lon": 7.747032
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "20",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w121071847",
+"c": {
+"lat": 48.5863759,
+"lon": 7.7538376
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2026-08-29",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w121071850",
+"c": {
+"lat": 48.5863697,
+"lon": 7.752829
+},
+"tags": {
+"bridge": "yes",
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "15",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w121071851",
+"c": {
+"lat": 48.5861504,
+"lon": 7.7544724
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "grass",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w124712305",
+"c": {
+"lat": 48.5834469,
+"lon": 7.7450911
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes A & D",
+"oneway": "yes",
+"opening_date": "1994-11-25",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "1994-11-25",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w124712306",
+"c": {
+"lat": 48.5834563,
+"lon": 7.7451265
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes A & D",
+"oneway": "yes",
+"opening_date": "1994-11-25",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "1994-11-25",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w560508672",
+"c": {
+"lat": 48.5862365,
+"lon": 7.7525923
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "asphalt",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w560508673",
+"c": {
+"lat": 48.5862493,
+"lon": 7.7525458
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "asphalt",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750157",
+"c": {
+"lat": 48.586493,
+"lon": 7.7532758
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750158",
+"c": {
+"lat": 48.5859261,
+"lon": 7.7519639
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750160",
+"c": {
+"lat": 48.5858132,
+"lon": 7.751633
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750161",
+"c": {
+"lat": 48.5849995,
+"lon": 7.7498639
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "35",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750162",
+"c": {
+"lat": 48.5852506,
+"lon": 7.7505116
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "35",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750163",
+"c": {
+"lat": 48.5843558,
+"lon": 7.7446715
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1092750164",
+"c": {
+"lat": 48.5843285,
+"lon": 7.7446691
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "15",
+"name": "Lignes B, C & F",
+"oneway": "yes",
+"opening_date": "2000-09-01",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "2000-09-01",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1317101742",
+"c": {
+"lat": 48.5875588,
+"lon": 7.7388764
+},
+"tags": {
+"name": "Tram Nord de Strasbourg",
+"proposed": "tram",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:gauge": "1435",
+"proposed:railway": "tram",
+"proposed:voltage": "750",
+"railway": "proposed"
+}
+},
+{
+"t": "w1545953123",
+"c": {
+"lat": 48.5613426,
+"lon": 7.7513495
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Voie de la Fédération",
+"oneway": "yes",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953124",
+"c": {
+"lat": 48.5612821,
+"lon": 7.7512506
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Voie de la Fédération",
+"oneway": "yes",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953125",
+"c": {
+"lat": 48.5624531,
+"lon": 7.7497752
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953126",
+"c": {
+"lat": 48.5624302,
+"lon": 7.7499678
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953127",
+"c": {
+"lat": 48.5624278,
+"lon": 7.7498738
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953128",
+"c": {
+"lat": 48.5623636,
+"lon": 7.7499128
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953129",
+"c": {
+"lat": 48.562429,
+"lon": 7.7499208
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953130",
+"c": {
+"lat": 48.561913,
+"lon": 7.7502381
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953132",
+"c": {
+"lat": 48.5620193,
+"lon": 7.7499944
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953133",
+"c": {
+"lat": 48.5620056,
+"lon": 7.7500592
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1545953134",
+"c": {
+"lat": 48.5619918,
+"lon": 7.750124
+},
+"tags": {
+"electrified": "contact_line",
+"gauge": "1435",
+"name": "Remisage rue de la Fédération",
+"opening_date": "12/09/2026",
+"operator": "Compagnie des Transports Strasbourgeois",
+"railway": "tram",
+"service": "yard",
+"voltage": "750"
+}
+},
+{
+"t": "w1546779831",
+"c": {
+"lat": 48.5818313,
+"lon": 7.7461191
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes A & D",
+"oneway": "yes",
+"opening_date": "1994-11-25",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "1994-11-25",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+},
+{
+"t": "w1546779832",
+"c": {
+"lat": 48.5818225,
+"lon": 7.7460829
+},
+"tags": {
+"driving_side": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "25",
+"name": "Lignes A & D",
+"oneway": "yes",
+"opening_date": "1994-11-25",
+"operator": "Compagnie des Transports Strasbourgeois",
+"operator:short": "CTS",
+"operator:wikidata": "Q2990068",
+"operator:wikipedia": "fr:Compagnie des transports strasbourgeois",
+"railway": "tram",
+"start_date": "1994-11-25",
+"surface": "paving_stones",
+"usage": "main",
+"voltage": "750"
+}
+}
+],
+"Marseille": [
+{
+"t": "n13758194042",
+"c": {
+"lat": 43.4171163,
+"lon": 5.3685366
+},
+"tags": {
+"construction": "station",
+"construction:railway": "station",
+"name": "Plan de Campagne",
+"operator": "SNCF Gares et Connexions",
+"railway": "construction",
+"train": "yes"
+}
+},
+{
+"t": "n14219219712",
+"c": {
+"lat": 43.4172849,
+"lon": 5.3698054
+},
+"tags": {
+"construction:public_transport": "stop_position",
+"name": "Plan de Campagne",
+"train": "yes"
+}
+},
+{
+"t": "n14219219713",
+"c": {
+"lat": 43.41732,
+"lon": 5.3697944
+},
+"tags": {
+"construction:public_transport": "stop_position",
+"name": "Plan de Campagne",
+"train": "yes"
+}
+},
+{
+"t": "w176833816",
+"c": {
+"lat": 43.3259552,
+"lon": 5.5938518
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w420028863",
+"c": {
+"lat": 43.3125784,
+"lon": 5.3760346
+},
+"tags": {
+"bridge": "yes",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w420028864",
+"c": {
+"lat": 43.3122355,
+"lon": 5.3752994
+},
+"tags": {
+"cutting": "yes",
+"gauge": "1435",
+"layer": "-1",
+"level": "-1",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w420028865",
+"c": {
+"lat": 43.3124732,
+"lon": 5.3758071
+},
+"tags": {
+"cutting": "yes",
+"gauge": "1435",
+"layer": "-1",
+"level": "-1",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w420028866",
+"c": {
+"lat": 43.3129642,
+"lon": 5.3791034
+},
+"tags": {
+"gauge": "1435",
+"importance": "regional",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w420069974",
+"c": {
+"lat": 43.312643,
+"lon": 5.3821467
+},
+"tags": {
+"bridge": "yes",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w420069975",
+"c": {
+"lat": 43.3124967,
+"lon": 5.3824386
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w737412669",
+"c": {
+"lat": 43.32523,
+"lon": 5.5921915
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w737412673",
+"c": {
+"lat": 43.3266787,
+"lon": 5.5946057
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"layer": "-1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction",
+"tunnel": "yes",
+"tunnel:name": "Tunnel de la voie ferré à côté de l'anciène gare de Pont de l'étoile 13"
+}
+},
+{
+"t": "w737412674",
+"c": {
+"lat": 43.3261273,
+"lon": 5.5940974
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"cutting": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738054286",
+"c": {
+"lat": 43.3214902,
+"lon": 5.5857593
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"opening_date": "2026",
+"owner": "Métropole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738054293",
+"c": {
+"lat": 43.3239624,
+"lon": 5.5896422
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910877",
+"c": {
+"lat": 43.3382956,
+"lon": 5.5953387
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910878",
+"c": {
+"lat": 43.3329382,
+"lon": 5.5951184
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910885",
+"c": {
+"lat": 43.3427129,
+"lon": 5.597341
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910886",
+"c": {
+"lat": 43.3405068,
+"lon": 5.5963052
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910887",
+"c": {
+"lat": 43.3443786,
+"lon": 5.5976432
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910888",
+"c": {
+"lat": 43.3460532,
+"lon": 5.5978888
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w738910890",
+"c": {
+"lat": 43.3489851,
+"lon": 5.599817
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1102375863",
+"c": {
+"lat": 43.2990799,
+"lon": 5.5751874
+},
+"tags": {
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"embankment": "yes",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1102375866",
+"c": {
+"lat": 43.3939174,
+"lon": 5.5973029
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1118948700",
+"c": {
+"lat": 43.3154586,
+"lon": 5.3659504
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "rail",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948701",
+"c": {
+"lat": 43.3117544,
+"lon": 5.3706307
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed",
+"tunnel": "yes"
+}
+},
+{
+"t": "w1118948702",
+"c": {
+"lat": 43.3116927,
+"lon": 5.3740464
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948703",
+"c": {
+"lat": 43.312388,
+"lon": 5.3756239
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948704",
+"c": {
+"lat": 43.3118132,
+"lon": 5.3832975
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948705",
+"c": {
+"lat": 43.3111665,
+"lon": 5.3840332
+},
+"tags": {
+"bridge": "yes",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948706",
+"c": {
+"lat": 43.3107416,
+"lon": 5.3843756
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948707",
+"c": {
+"lat": 43.3102887,
+"lon": 5.3847438
+},
+"tags": {
+"bridge": "yes",
+"gauge": "1435",
+"layer": "1",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1118948708",
+"c": {
+"lat": 43.3086301,
+"lon": 5.3854743
+},
+"tags": {
+"gauge": "1435",
+"name": "Ligne L'Estaque - Marseille",
+"proposed": "railway",
+"proposed:electrified": "contact_line",
+"proposed:frequency": "0",
+"proposed:railway": "rail",
+"proposed:railway:kvb": "yes",
+"proposed:voltage": "1500",
+"railway": "proposed"
+}
+},
+{
+"t": "w1486539565",
+"c": {
+"lat": 43.3046406,
+"lon": 5.5729856
+},
+"tags": {
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"cutting": "right",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486539566",
+"c": {
+"lat": 43.3044253,
+"lon": 5.5730242
+},
+"tags": {
+"bridge": "yes",
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"layer": "-1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486539567",
+"c": {
+"lat": 43.3035601,
+"lon": 5.5736143
+},
+"tags": {
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486539569",
+"c": {
+"lat": 43.3022589,
+"lon": 5.5747095
+},
+"tags": {
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"embankment": "yes",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486539570",
+"c": {
+"lat": 43.3027161,
+"lon": 5.5742313
+},
+"tags": {
+"bridge": "yes",
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486539571",
+"c": {
+"lat": 43.3009202,
+"lon": 5.5754226
+},
+"tags": {
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"embankment": "yes",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486539572",
+"c": {
+"lat": 43.2999708,
+"lon": 5.5756857
+},
+"tags": {
+"bridge": "yes",
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"frequency": "0",
+"gauge": "1435",
+"layer": "1",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+},
+{
+"t": "w1486712751",
+"c": {
+"lat": 43.3172148,
+"lon": 5.5793118
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"opening_date": "2026",
+"owner": "Métropole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486712752",
+"c": {
+"lat": 43.3182174,
+"lon": 5.5805199
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"cutting": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"opening_date": "2026",
+"owner": "Métropole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486712753",
+"c": {
+"lat": 43.3185644,
+"lon": 5.5810538
+},
+"tags": {
+"bridge": "yes",
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"opening_date": "2026",
+"owner": "Métropole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486712754",
+"c": {
+"lat": 43.3191827,
+"lon": 5.5820858
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"cutting": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"opening_date": "2026",
+"owner": "Métropole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486712755",
+"c": {
+"lat": 43.3235684,
+"lon": 5.5890188
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"embankment": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"opening_date": "2026",
+"owner": "Métropole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486712758",
+"c": {
+"lat": 43.3240863,
+"lon": 5.5898568
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"embankment": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486712759",
+"c": {
+"lat": 43.3245578,
+"lon": 5.5907476
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"embankment": "left",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486713658",
+"c": {
+"lat": 43.3257208,
+"lon": 5.5933481
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"embankment": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1486713659",
+"c": {
+"lat": 43.3273563,
+"lon": 5.5950296
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"cutting": "yes",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1495816240",
+"c": {
+"lat": 43.3249173,
+"lon": 5.5915793
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1495816241",
+"c": {
+"lat": 43.3321678,
+"lon": 5.5951155
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1495816242",
+"c": {
+"lat": 43.3490568,
+"lon": 5.5991414
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1495816245",
+"c": {
+"lat": 43.3933835,
+"lon": 5.5934625
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1495816246",
+"c": {
+"lat": 43.3932858,
+"lon": 5.5931335
+},
+"tags": {
+"construction": "tram",
+"construction:electrified": "contact_line",
+"construction:frequency": "0",
+"construction:railway": "tram",
+"construction:voltage": "750",
+"construction_start": "2023-11",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:construction_end": "2026",
+"planned:opening_date": "2027",
+"planned:operator": "TPE",
+"railway": "construction"
+}
+},
+{
+"t": "w1495816247",
+"c": {
+"lat": 43.3012885,
+"lon": 5.5753125
+},
+"tags": {
+"construction_end": "2026-01",
+"construction_start": "2023-11",
+"electrified": "contact_line",
+"embankment": "yes",
+"frequency": "0",
+"gauge": "1435",
+"maxspeed": "70",
+"name": "Val'Tram La Bouilladisse à Aubagne",
+"network": "Lignes de l'Agglo",
+"network:wikidata": "Q3537052",
+"old_ref": "948000",
+"old_ref:FR:SNCF_Reseau": "948000,1,UNIQUE,0.304,16.613",
+"opening_date": "2025",
+"owner": "Métopole d'Aix-Marseille-Provence",
+"owner:source": "https://deliberations.ampmetropole.fr/documents/metropole/deliberations/2017/12/14/DELIBERATION/D049F.pdf",
+"planned:opening_date": "07-2026",
+"planned:operator": "TPE",
+"railway": "tram",
+"voltage": "750"
+}
+}
+],
+"Nice": [
+{
+"t": "n8093626699",
+"c": {
+"lat": 43.6503103,
+"lon": 7.1426354
+},
+"tags": {
+"construction:railway": "station",
+"name": "Hippodrome de la Côte d’Azur"
+}
+},
+{
+"t": "w1134641708",
+"c": {
+"lat": 43.7431799,
+"lon": 7.3030798
+},
+"tags": {
+"name": "Projet T5 - Nice-La Trinité-Drap",
+"proposed:electrified": "ground-level_power_supply",
+"proposed:gauge": "1435",
+"proposed:operator": "Régie Ligne d'Azur",
+"proposed:railway": "tram",
+"railway": "proposed"
+}
+},
+{
+"t": "w1443522614",
+"c": {
+"lat": 43.6635569,
+"lon": 7.1803914
+},
+"tags": {
+"name": "Projet Tramway 4 : Nice - Saint-Laurent-du-Var - Cagnes-sur-Mer",
+"proposed:gauge": "1435",
+"proposed:operator": "Régie Ligne d'Azur",
+"proposed:railway": "tram",
+"railway": "proposed"
+}
+},
+{
+"t": "w1443522615",
+"c": {
+"lat": 43.6635861,
+"lon": 7.1803846
+},
+"tags": {
+"name": "Projet Tramway 4 : Nice - Saint-Laurent-du-Var - Cagnes-sur-Mer",
+"proposed:gauge": "1435",
+"proposed:operator": "Régie Ligne d'Azur",
+"proposed:railway": "tram",
+"railway": "proposed"
+}
+}
+]
+},
+"wikidata": {
+"ligne C du métro de Toulouse": {
+"candidates": [
+[
+"Q110876443",
+"Toulouse Metro Line C",
+"metro line in Toulouse, France"
+]
+],
+"stations": {
+"Q110876443": "HTTP Error 429: Too Many Requests"
+}
+},
+"troisième ligne de métro de Toulouse": {
+"candidates": [],
+"stations": {}
+},
+"ligne 9 du tramway de Lyon": {
+"candidates": [
+[
+"Q116487249",
+"Tram line 9 (Lyon)",
+"Tramway in Lyon, France"
+]
+],
+"stations": {
+"Q116487249": [
+{
+"st": "http://www.wikidata.org/entity/Q135928968",
+"coord": "Point(4.929302 45.758827)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Brunel Cavellini",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928969",
+"coord": "Point(4.933607 45.761207)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Catupolan",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928970",
+"coord": "Point(4.932486 45.767538)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "La Balme",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928971",
+"coord": "Point(4.932067 45.775187)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Stade Francisque Jomard",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928972",
+"coord": "Point(4.925842 45.777479)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Carmellino",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928973",
+"coord": "Point(4.920185 45.777161)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Vaulx Hôtel de Ville - Campus",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928974",
+"coord": "Point(4.913641 45.78085)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Lesire",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928975",
+"coord": "Point(4.909381 45.783042)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Mas du Taureau",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928976",
+"coord": "Point(4.900766 45.780075)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Saint-Jean Centre",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928977",
+"coord": "Point(4.897901 45.783432)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Puces du Canal",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928978",
+"coord": "Point(4.890359 45.783315)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Buers Salengro",
+"stateLabel": "en construction"
+}
+]
+}
+},
+"ligne 10 du tramway de Lyon": {
+"candidates": [
+[
+"Q116706191",
+"Tram line 10 (Lyon)",
+"Tramway in Lyon, France"
+]
+],
+"stations": {
+"Q116706191": [
+{
+"st": "http://www.wikidata.org/entity/Q135928979",
+"coord": "Point(4.8454073 45.722229)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Saint-Jean-de-Dieu",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928980",
+"coord": "Point(4.8431919 45.7257839)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Jules Carteret",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928981",
+"coord": "Point(4.836544 45.7263044)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Port Édouard-Herriot",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928982",
+"coord": "Point(4.8308772 45.726676)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Stade de Gerland – Le LOU",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928983",
+"coord": "Point(4.8246795 45.7273588)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Cité Scolaire Internationale",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928984",
+"coord": "Point(4.8615975 45.7079789)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Théâtre Jean Marais",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928985",
+"coord": "Point(4.8545754 45.7086372)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "4 Chemins",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928986",
+"coord": "Point(4.8467383 45.7150861)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Sampaix Nord",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928987",
+"coord": "Point(4.8865815 45.7029738)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Émile Zola",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928988",
+"coord": "Point(4.8809228 45.702095)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Jean Jaurès",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928989",
+"coord": "Point(4.8777631 45.705471)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Les Marronniers",
+"stateLabel": "en construction"
+},
+{
+"st": "http://www.wikidata.org/entity/Q135928990",
+"coord": "Point(4.8698325 45.7072539)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "République",
+"stateLabel": "en construction"
+}
+]
+}
+},
+"ligne 6 du tramway de Nantes": {
+"candidates": [
+[
+"Q65129114",
+"ligne 6 du tramway de Nantes",
+null
+]
+],
+"stations": {
+"Q65129114": []
+}
+},
+"ligne 7 du tramway de Nantes": {
+"candidates": [
+[
+"Q65129096",
+"ligne 7 du tramway de Nantes",
+null
+]
+],
+"stations": {
+"Q65129096": []
+}
+},
+"ligne C du tramway de Strasbourg": {
+"candidates": [
+[
+"Q2321331",
+"Strasbourg tram line C",
+"tram route in the city of Strasbourg, France"
+]
+],
+"stations": {
+"Q2321331": [
+{
+"st": "http://www.wikidata.org/entity/Q3095498",
+"coord": "Point(7.73525 48.584861111)",
+"open": "1994-11-25T00:00:00Z",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Gare Centrale",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q3095498",
+"coord": "Point(7.73525 48.584861111)",
+"open": "1994-11-25T00:00:00Z",
+"inst": "http://www.wikidata.org/entity/Q22808403",
+"stLabel": "Gare Centrale",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q3095498",
+"coord": "Point(7.73525 48.584861111)",
+"open": "1994-11-25T00:00:00Z",
+"inst": "http://www.wikidata.org/entity/Q22808404",
+"stLabel": "Gare Centrale",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q3139758",
+"coord": "Point(7.744722222 48.584277777)",
+"open": "1994-11-25T00:00:00Z",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Homme de Fer",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q3139758",
+"coord": "Point(7.744722222 48.584277777)",
+"open": "1994-11-25T00:00:00Z",
+"inst": "http://www.wikidata.org/entity/Q22808404",
+"stLabel": "Homme de Fer",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q16674366",
+"coord": "Point(7.754027777 48.586333333)",
+"open": "2000-11-27T00:00:00Z",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "République",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963855",
+"coord": "Point(7.749305555 48.58475)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Broglie",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963869",
+"coord": "Point(7.769444444 48.578333333)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Esplanade",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963873",
+"coord": "Point(7.740305555 48.585444444)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Faubourg de Saverne",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963876",
+"coord": "Point(7.758361111 48.584388888)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Gallia",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963879",
+"coord": "Point(7.764388888 48.561388888)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Gravière",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963889",
+"coord": "Point(7.772083333 48.56725)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Jean Jaurès",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963892",
+"coord": "Point(7.767222222 48.555)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Kibitzenau",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963895",
+"coord": "Point(7.763527777 48.569527777)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Landsberg",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963908",
+"coord": "Point(7.7695 48.564444444)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "lycée Jean Monnet",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963917",
+"coord": "Point(7.769027777 48.581388888)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Observatoire",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963934",
+"coord": "Point(7.766666666 48.54625)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Neuhof Rodolphe Reuss",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963936",
+"coord": "Point(7.766361111 48.551111111)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Saint-Christophe",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963939",
+"coord": "Point(7.763916666 48.582777777)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Université",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q106963942",
+"coord": "Point(7.76675 48.573777777)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Winston Churchill",
+"stateLabel": "en fonctionnement"
+}
+]
+}
+},
+"ligne 3 du tramway de Marseille": {
+"candidates": [
+[
+"Q3238910",
+"Marseille tramway line 3",
+"tram line in Marseille, France"
+]
+],
+"stations": {
+"Q3238910": [
+{
+"st": "http://www.wikidata.org/entity/Q110589254",
+"coord": "Point(5.368094 43.313391)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Arenc - Euroméditerranée",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589257",
+"coord": "Point(5.368158 43.308657)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Euroméditerranée-Le Silo",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589258",
+"coord": "Point(5.367269 43.30489)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Joliette",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589259",
+"coord": "Point(5.369188 43.302319)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "République Dames",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589260",
+"coord": "Point(5.371198 43.299845)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Sadi Carnot",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589261",
+"coord": "Point(5.376603 43.298557)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Belsunce Alcazar",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589966",
+"coord": "Point(5.384664066 43.285421381)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Castellane",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589980",
+"coord": "Point(5.38199 43.28905)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Rome Dragon",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589985",
+"coord": "Point(5.38069 43.29135)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Place de Rome",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589993",
+"coord": "Point(5.37943 43.29356)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Rome Davso",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589999",
+"coord": "Point(5.378 43.2961)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Cours Saint-Louis",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137671843",
+"coord": "Point(5.369053074 43.317017137)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Salengro Bachas",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-07T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137671856",
+"coord": "Point(5.367651943 43.321601537)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Salengro Cougit",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-07T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137671863",
+"coord": "Point(5.366317821 43.327072484)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Capitaine Gèze",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-07T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137671863",
+"coord": "Point(5.366317821 43.327072484)",
+"inst": "http://www.wikidata.org/entity/Q20202072",
+"stLabel": "Capitaine Gèze",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-07T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673451",
+"coord": "Point(5.390267996 43.282354673)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Parc du 26ème Centenaire",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673458",
+"coord": "Point(5.394895225 43.279865678)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Cantini Rouet",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673461",
+"coord": "Point(5.399270409 43.276995791)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Place Ferrié",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673466",
+"coord": "Point(5.403207071 43.26605251)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Aubert Ganay",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673476",
+"coord": "Point(5.404753722 43.261854426)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Parc Sévigné",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673493",
+"coord": "Point(5.408809323 43.259432299)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Hôpital Sainte-Marguerite",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673497",
+"coord": "Point(5.411152619 43.256516095)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "La Gaye",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673497",
+"coord": "Point(5.411152619 43.256516095)",
+"inst": "http://www.wikidata.org/entity/Q20202072",
+"stLabel": "La Gaye",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+},
+{
+"st": "http://www.wikidata.org/entity/Q137673624",
+"coord": "Point(5.40209609 43.271139955)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Sainte-Marguerite Dromel",
+"stateLabel": "en fonctionnement",
+"open": "2026-01-10T00:00:00Z"
+}
+]
+}
+},
+"ligne 2 du tramway de Marseille": {
+"candidates": [
+[
+"Q3238811",
+"Marseille tramway line 2",
+"tram line in Marseille, France"
+]
+],
+"stations": {
+"Q3238811": [
+{
+"st": "http://www.wikidata.org/entity/Q110589254",
+"coord": "Point(5.368094 43.313391)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Arenc - Euroméditerranée",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589255",
+"coord": "Point(5.405517 43.296617)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "La Blancarde",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589257",
+"coord": "Point(5.368158 43.308657)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Euroméditerranée-Le Silo",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589258",
+"coord": "Point(5.367269 43.30489)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Joliette",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589259",
+"coord": "Point(5.369188 43.302319)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "République Dames",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589260",
+"coord": "Point(5.371198 43.299845)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Sadi Carnot",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589261",
+"coord": "Point(5.376603 43.298557)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Belsunce Alcazar",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589263",
+"coord": "Point(5.378970499 43.296873927)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Canebière-Capucins",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589264",
+"coord": "Point(5.381582 43.297781)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Noailles",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589266",
+"coord": "Point(5.385737 43.300123)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Réformés-Canebière",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589267",
+"coord": "Point(5.388443 43.301449)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Longchamp National",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589268",
+"coord": "Point(5.39246 43.303312)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Palais Longchamp",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589269",
+"coord": "Point(5.397054 43.302341)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Cinq-Avenues",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589270",
+"coord": "Point(5.399948 43.300403)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Foch-Sakakini",
+"stateLabel": "en fonctionnement"
+},
+{
+"st": "http://www.wikidata.org/entity/Q110589271",
+"coord": "Point(5.40351 43.297983)",
+"inst": "http://www.wikidata.org/entity/Q2175765",
+"stLabel": "Foch-Boisson",
+"stateLabel": "en fonctionnement"
+}
+]
+}
+},
+"ligne 4 du tramway de Nice": {
+"candidates": [
+[
+"Q114863245",
+"Nice tram line 4",
+null
+]
+],
+"stations": {
+"Q114863245": []
+}
+},
+"ligne 5 du tramway de Nice": {
+"candidates": [],
+"stations": {}
+}
+}
+}
