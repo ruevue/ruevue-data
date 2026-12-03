@@ -4,7 +4,23 @@
 #  - Gares et stations du réseau ferré d'Île-de-France (Île-de-France Mobilités, Licence Ouverte 2.0)
 #  - Gares du Grand Paris Express (Société des grands projets, Licence Ouverte)
 set -euo pipefail
-curl -L --fail --retry 6 --retry-all-errors --retry-delay 30 -o france.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+# Extracto de Francia (OpenStreetMap, ODbL). Desde el 01/12/2026 Geofabrik entrega a solo ~550 KB/s a los servidores de GitHub
+# (2 h 30 solo para descargar): si una fuente baja de 2 MB/s durante 2 minutos, se prueba la siguiente.
+download_france() {
+  for url in \
+    https://download.geofabrik.de/europe/france-latest.osm.pbf \
+    https://download.openstreetmap.fr/extracts/europe/france-latest.osm.pbf \
+    https://download.openstreetmap.fr/extracts/merge/france_metro_dom_com_nc-latest.osm.pbf; do
+    echo "Descargando $url"
+    if curl -L --fail --retry 3 --retry-delay 20 --speed-limit 2000000 --speed-time 120 -s -S -o france.osm.pbf "$url"; then
+      echo "Extracto descargado desde $url ($(du -h france.osm.pbf | cut -f1))"; return 0
+    fi
+    echo "AVISO: descarga lenta o fallida desde $url; se prueba otra fuente"
+  done
+  echo "AVISO: todas las fuentes van lentas; se descarga de Geofabrik sin límite de velocidad"
+  curl -L --fail --retry 6 --retry-all-errors --retry-delay 30 -s -S -o france.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+}
+download_france
 curl -L --fail --retry 3 --compressed -o gares-idf.raw "https://www.data.gouv.fr/api/1/datasets/r/e2679f65-0321-403a-8fe6-e51dbcbce309" || echo "AVISO: no se pudo descargar el fichero IDFM"
 # El fichero puede llegar como texto, comprimido en gzip o dentro de un zip: se normaliza a gares-idf.geojson.
 if [ -f gares-idf.raw ]; then

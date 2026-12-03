@@ -20,7 +20,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    # 5 h: margen por si la descarga del extracto vuelve a ir lenta (el límite de GitHub es 6 h).
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
       - name: Instalar osmium
