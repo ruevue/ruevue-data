@@ -1,0 +1,44 @@
+# Diagnóstico temporal (rama diag-gaspar): qué trae el archivo GASPAR de data.gouv (ficheros, columnas, riesgos).
+name: Diagnóstico GASPAR
+on:
+  push:
+    branches: [diag-gaspar]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          curl -fsSL --retry 3 -o gaspar.zip "https://www.data.gouv.fr/api/1/datasets/r/d6fb9e18-b66b-499c-8284-46a3595579cc"
+          ls -l gaspar.zip; file gaspar.zip
+          unzip -l gaspar.zip
+          mkdir g && unzip -q gaspar.zip -d g
+          for f in $(find g -type f); do echo "=== $f ($(wc -l < "$f") líneas)"; file "$f"; head -c 600 "$f" | iconv -f utf-8 -t utf-8 -c; echo; done
+          R=$(find g -type f -iname '*risq*' | head -1); echo "RISQ=$R"
+          python3 - "$R" <<'PY'
+          import csv, sys, collections, io
+          raw = open(sys.argv[1], 'rb').read()
+          for enc in ('utf-8-sig', 'cp1252'):
+              try: txt = raw.decode(enc); print('encoding', enc); break
+              except UnicodeDecodeError: pass
+          sep = ';' if txt.split('\n')[0].count(';') >= txt.split('\n')[0].count(',') else ','
+          rows = list(csv.reader(io.StringIO(txt), delimiter=sep))
+          print('sep', repr(sep), 'header', rows[0], 'filas', len(rows) - 1)
+          h = [c.strip().lower() for c in rows[0]]
+          for r in rows[1:4]: print(r)
+          ci = next(i for i, c in enumerate(h) if 'commune' in c and ('cod' in c or 'insee' in c))
+          li = [i for i, c in enumerate(h) if 'lib' in c and 'risq' in c]
+          ni = [i for i, c in enumerate(h) if 'num' in c and 'risq' in c]
+          print('col commune', h[ci], 'lib', [h[i] for i in li], 'num', [h[i] for i in ni])
+          cnt = collections.Counter(); per = collections.defaultdict(set)
+          for r in rows[1:]:
+              if len(r) <= max([ci] + li + ni): continue
+              key = (r[ni[0]] if ni else '', r[li[0]] if li else '')
+              cnt[key] += 1; per[r[ci]].add(key)
+          print('communes', len(per))
+          for (n, l), c in sorted(cnt.items(), key=lambda x: -x[1]): print(f'{c:6d}  {n:8s}  {l}')
+          for k in ('75056', '75104', '69123', '69381', '13055', '13201', '33063', '31555', '06088', '38185'):
+              print(k, sorted(per.get(k, set())))
+          PY
