@@ -1,7 +1,7 @@
 'use strict';
 // Gares desservies par des trains régionaux (TER) en semaine, d'après les horaires théoriques SNCF
 // (GTFS national « Horaires SNCF », licence ODbL). Compte les trains qui s'y arrêtent un jour ouvrable
-// (maximum sur plusieurs mardis/jeudis à venir, pour ne pas tomber sur un jour de travaux).
+// (maximum sur les mardis et jeudis des deux mois à venir, pour ne pas tomber sur une période de travaux).
 // Uso: node scripts/ter-gtfs.js <dossier gtfs dézippé> [--diag] > ter-gares.tsv
 // Sortie: une ligne par gare ferroviaire SNCF (au moins un arrêt de train, quel qu'il soit):
 // uic \t lat \t lon \t trains régionaux par jour ouvrable (0 si aucun) \t autres trains (TGV, Intercités…) \t nom
@@ -44,9 +44,10 @@ async function main() {
   const trips = new Map(); // trip_id → {service, route}
   await readCsv(path.join(dir, 'trips.txt'), g => trips.set(g('trip_id'), { service: g('service_id'), route: g('route_id') }));
 
-  // Jours de référence: mardis et jeudis des semaines 2 à 5 à venir.
+  // Jours de référence: mardis et jeudis sur deux mois (de J+8 à J+70). On garde le jour le mieux desservi:
+  // des travaux de quelques semaines (souvent pendant les vacances, avec des cars) ne font pas disparaître une gare.
   const days = [], now = new Date();
-  for (let k = 8; k <= 36 && days.length < 8; k++) { const d = new Date(now.getTime() + k * 864e5); if (d.getUTCDay() === 2 || d.getUTCDay() === 4) days.push(ymd(d)); }
+  for (let k = 8; k <= 70; k++) { const d = new Date(now.getTime() + k * 864e5); if (d.getUTCDay() === 2 || d.getUTCDay() === 4) days.push(ymd(d)); }
   const active = new Map(days.map(d => [d, new Set()]));
   const WD = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
   await readCsv(path.join(dir, 'calendar.txt'), g => {
