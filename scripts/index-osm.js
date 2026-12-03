@@ -360,7 +360,7 @@ function trainLabel(la, lo, id) {
 // Una estación de OpenStreetMap a menos de 400 m de una estación SNCF (o a menos de 1,5 km con el mismo nombre) la decide
 // la SNCF; las demás (Corse, Nice–Digne, que no son de la SNCF) siguen la regla de las líneas de OpenStreetMap.
 const TER_MIN = 4; // trenes regionales por día laborable (unos 2 por sentido): por debajo no sirve para ir a trabajar
-const sncfCells = new Map(), sncfList = [];
+const sncfCells = new Map(), sncfList = [], sncfNoServiceLog = [];
 let sncfLoaded = false;
 function loadSncf(file) {
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
@@ -452,6 +452,13 @@ function loadFibre(file) {
           if (norm(c[2]) === norm(m.s.name) && m.d < m.s.osmD) { m.s.osmName = c[2]; m.s.osmD = m.d; }
           STATS.trainFromSncf = (STATS.trainFromSncf || 0) + 1; continue;
         }
+        // Estación de la SNCF sin ningún tren en su horario (línea solo de verano, como Auray–Quiberon, o sin servicio):
+        // no tiene trenes de todos los días aunque OpenStreetMap le ponga una línea TER.
+        if (/sncf/i.test(t.operator || '')) {
+          STATS.sncfNoService = (STATS.sncfNoService || 0) + 1;
+          if (sncfNoServiceLog.length < 200) sncfNoServiceLog.push(c[2]);
+          continue;
+        }
       }
       if (c[0] === 9) { // estación de tren: solo si tiene una línea de todos los días
         const L = trainStops.size || trainStopById.size ? trainLabel(p[0], p[1], t['@type'] === 'node' ? +t['@id'] : -1) : null;
@@ -526,6 +533,7 @@ function loadFibre(file) {
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
   console.log('Estaciones de tren guardadas fuera de Île-de-France:', STATS.trainStations || 0, `(SNCF ${STATS.trainSncf || 0}, OpenStreetMap ${(STATS.trainStations || 0) - (STATS.trainSncf || 0)})`, '· OpenStreetMap descartadas (sin línea de todos los días):', trainDropped);
   console.log(`  SNCF con menos de ${TER_MIN} trenes regionales al día (no se guardan):`, sncfFewLog.join(' | '));
+  console.log('  SNCF según OpenStreetMap pero sin trenes en el horario (no se guardan):', sncfNoServiceLog.join(' | '));
   console.log('  ejemplos guardadas:', trainKeptLog.join(' | '));
   for (const l of trainDroppedLog) console.log('  tren descartada:', l);
   console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
