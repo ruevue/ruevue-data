@@ -1,0 +1,33 @@
+# Consulta temporal (se borrará): respuesta real de Géorisques para varias direcciones.
+name: Probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > q.py <<'PY'
+          import json, urllib.request
+          P = {'Tolbiac metro 13e': (48.8262, 2.3570), 'Rue de Tolbiac pres Seine': (48.8301, 2.3765), 'Quai 7e Gros Caillou': (48.8590, 2.3010),
+               'Montmartre': (48.8867, 2.3431), 'Bercy 12e bord Seine': (48.8355, 2.3830), 'Lyon Bellecour': (45.7578, 4.8320),
+               'Toulouse pavillon Balma': (43.6110, 1.5000), 'Nimes centre': (43.8367, 4.3601), 'Villeneuve-Saint-Georges bord Seine': (48.7330, 2.4480)}
+          for n, (la, lo) in P.items():
+              try:
+                  j = json.load(urllib.request.urlopen(urllib.request.Request(f'https://georisques.gouv.fr/api/v1/resultats_rapport_risque?latlon={lo},{la}', headers={'User-Agent': 'ruevue probe'}), timeout=60))
+              except Exception as e:
+                  print('=====', n, 'ERROR', e); continue
+              print('=====', n, '| claves:', list(j.keys()))
+              def walk(o, path=''):
+                  if isinstance(o, dict):
+                      if 'libelle' in o and 'present' in o:
+                          print('  ', path, json.dumps({k: v for k, v in o.items() if not isinstance(v, (dict, list))}, ensure_ascii=False)[:400])
+                      for k, v in o.items(): walk(v, path + '/' + k)
+                  elif isinstance(o, list):
+                      for i, v in enumerate(o): walk(v, path + f'[{i}]')
+              walk(j)
+          PY
+          python3 q.py || true
