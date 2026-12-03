@@ -3,7 +3,8 @@
 // (GTFS national « Horaires SNCF », licence ODbL). Compte les trains qui s'y arrêtent un jour ouvrable
 // (maximum sur plusieurs mardis/jeudis à venir, pour ne pas tomber sur un jour de travaux).
 // Uso: node scripts/ter-gtfs.js <dossier gtfs dézippé> [--diag] > ter-gares.tsv
-// Sortie: uic \t lat \t lon \t trains_par_jour \t autres(TGV/IC) \t nom
+// Sortie: une ligne par gare ferroviaire SNCF (au moins un arrêt de train, quel qu'il soit):
+// uic \t lat \t lon \t trains régionaux par jour ouvrable (0 si aucun) \t autres trains (TGV, Intercités…) \t nom
 const fs = require('fs'), path = require('path'), readline = require('readline');
 
 function splitCsv(s) {
@@ -29,7 +30,9 @@ async function readCsv(file, onRow) {
 // Mode commercial d'après l'identifiant d'arrêt SNCF: « StopPoint:OCETrain TER-87xxxxxx » → « Train TER ».
 const modeOf = id => (/^StopPoint:OCE(.*?)-\d+$/.exec(id) || [])[1] || '';
 const uicOf = id => (/(\d{7,9})$/.exec(id) || [])[1] || '';
-const REGIONAL = /^(Train TER|Tram-train TER|TramTrain TER|Tram train TER|TER|Train|Léman Express|LEX)$/i;
+// Trains régionaux: TER et tram-train. Tout le reste (TGV INOUI, OUIGO, Intercités, ICE, Lyria…) n'est pas compté.
+const REGIONAL = /^(Train TER|TramTrain|Tram-train|Tram train|TramTrain TER|Tram-train TER|Train)$/i;
+const ROAD = /car|bus|navette|autocar|taxi/i;
 const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
 
 async function main() {
@@ -68,23 +71,30 @@ async function main() {
     const rt = routes.get(trips.get(g('trip_id')).route)?.type || '?';
     modes.set(m + ' · route_type ' + rt, (modes.get(m + ' · route_type ' + rt) || 0) + 1);
     if (g('pickup_type') === '1' && g('drop_off_type') === '1') return;
-    if (rt === '3' || /car|bus|autocar/i.test(m)) return;           // cars TER: non
+    if (rt === '3' || ROAD.test(m)) return;           // cars TER et navettes: non
     if (REGIONAL.test(m)) for (const d of ds) { const c = count.get(d); c.set(uic, (c.get(uic) || 0) + 1); }
     else other.set(uic, (other.get(uic) || 0) + 1);
   });
   // Gare: position et nom de la zone d'arrêt (parent) quand elle existe.
-  const where = new Map();
+  const where = new Map(), rail = new Set(), stopModes = new Map();
   for (const [id, s] of stops) {
-    const uic = uicOf(id); if (!uic || where.has(uic) && !/StopArea/.test(id)) continue;
+    const uic = uicOf(id); if (!uic) continue;
+    if (/^StopPoint/.test(id)) { const m = modeOf(id); stopModes.set(m, (stopModes.get(m) || 0) + 1); if (m && !ROAD.test(m)) rail.add(uic); }
+    if (where.has(uic) && !/StopArea/.test(id)) continue;
     where.set(uic, s);
   }
   const best = new Map();
   for (const c of count.values()) for (const [u, n] of c) best.set(u, Math.max(best.get(u) || 0, n));
-  let n = 0;
-  for (const [u, k] of best) { const s = where.get(u); if (!s || !s.la) continue; n++; process.stdout.write(`${u}\t${s.la.toFixed(6)}\t${s.lo.toFixed(6)}\t${k}\t${other.get(u) || 0}\t${s.name}\n`); }
+  let n = 0, nTer = 0;
+  for (const u of new Set([...rail, ...best.keys()])) {
+    const s = where.get(u), k = best.get(u) || 0; if (!s || !s.la) continue;
+    n++; if (k) nTer++;
+    process.stdout.write(`${u}\t${s.la.toFixed(6)}\t${s.lo.toFixed(6)}\t${k}\t${other.get(u) || 0}\t${s.name.replace(/\s+/g, ' ').trim()}\n`);
+  }
   const per = days.map(d => d + ':' + active.get(d).size + ' services/' + count.get(d).size + ' gares').join(' ');
-  console.error(`TER GTFS: ${stops.size} arrêts, ${routes.size} lignes, ${trips.size} trajets · jours ${per} · ${n} gares avec trains régionaux`);
+  console.error(`TER GTFS: ${stops.size} arrêts, ${routes.size} lignes, ${trips.size} trajets · jours ${per} · ${n} gares ferroviaires, dont ${nTer} avec trains régionaux`);
   if (diag) {
+    console.error('Modes (stops.txt):', JSON.stringify(Object.fromEntries(stopModes)));
     console.error('Modes (stop_times à venir):'); for (const [m, k] of [...modes].sort((a, b) => b[1] - a[1])) console.error('  ' + k + '\t' + m);
     const h = [0, 1, 2, 4, 6, 8, 10, 15, 20, 30, 50, 100, 1e9]; const hist = h.slice(0, -1).map(() => 0);
     for (const k of best.values()) for (let i = 0; i < h.length - 1; i++) if (k >= h[i] && k < h[i + 1]) hist[i]++;
