@@ -15,8 +15,8 @@ jobs:
         run: |
           curl -fsSL --retry 3 -A 'ruevue-data (+https://ruevue.fr)' -o sncf.zip https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip
           ls -la sncf.zip; mkdir gtfs && unzip -q sncf.zip -d gtfs && ls -la gtfs
-          for f in agency routes stops trips stop_times calendar calendar_dates; do echo "--- $f"; head -3 gtfs/$f.txt 2>/dev/null; done
-          cut -d, -f1 gtfs/agency.txt | sort | uniq -c | head; awk -F, 'NR>1{print $NF}' gtfs/routes.txt | sort | uniq -c | head
+          for f in agency routes stops trips stop_times calendar calendar_dates; do echo "--- $f"; head -3 gtfs/$f.txt 2>/dev/null || true; done
+          cut -d, -f1 gtfs/agency.txt | sort | uniq -c | head; awk -F, 'NR>1{print $6}' gtfs/routes.txt | sort | uniq -c | head || true
       - name: Comptage
         env:
           CHECK: "43.2975,6.1864 Carnoules|47.2275,4.9990 Gevrey-Chambertin|46.9486,1.9855 Issoudun|44.8972,-0.3169 Vayres|48.7025,0.2832 Le Merlerault|47.3430,-1.5303 Sucé-sur-Erdre|47.1306,4.9562 Nuits-Saint-Georges|48.2959,4.0646 Troyes|43.5135,6.9368 Théoule-sur-Mer|48.4979,3.4940 Nogent-sur-Seine|47.2747,5.9948 École-Valentin|50.6227,3.1153 Hellemmes|47.2069,-1.5110 Saint-Sébastien Pas Enchantés|48.8595,2.9059 Crécy-la-Chapelle|49.5043,4.3697 Rethel|50.6228,3.1471 Annappes|48.447617,1.481923 Chartres|45.760597,4.858748 Lyon Part-Dieu|45.836441,4.617721 L'Arbresle|49.859097,2.831133 Haute-Picardie TGV|44.464788,1.670060 Saint-Cirq-Lapopie|43.611467,1.444616 Toulouse Matabiau|47.114251,-2.098201 Pornic|48.527569,2.651197 Melun|48.874605,2.325350 Paris Saint-Lazare|43.2965,5.3802 Marseille Saint-Charles|43.1240,5.9300 Toulon|46.2003,6.1427 Genève Cornavin"
