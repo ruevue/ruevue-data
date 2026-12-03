@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: diag-trenes
       - run: |
           curl -fsSL --retry 3 -o sncf.zip https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip
-          mkdir g && unzip -q sncf.zip -d g && node scripts/ter-gtfs.js g > gares.tsv
-          for n in Bagnols Villeneuve-l Saint-Denis-de-Pile "Saint-Denis de Pile" Chinon Azay Ballan "Le Teil" Saint-Sever Bolbec Sierck Couiza "Alet" Espéraza Bellac "Le Dorat" Nantiat Lathus Dives Houlgate Vervins Crissé Louverné Chasseneuil "La Rochefoucauld" Ossun Lestelle "Labarthe" Garchizy Corbigny Druye; do
+          mkdir g && unzip -q sncf.zip -d g && node scripts/ter-gtfs.js g > gares.tsv; awk -F"\t" "\$4>=4" gares.tsv | wc -l
+          for n in Bagnols-sur Saint-Denis-de-Pile Chinon Azay-le Ballan "Le Teil" Sierck Garchizy Druye Troyes Carnoules; do
             echo "== $n"; grep -i "$n" g/stops.txt | grep StopPoint | cut -d, -f1,2 | head -4; grep -i "$n" gares.tsv | head -3
           done
