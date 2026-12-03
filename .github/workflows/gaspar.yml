@@ -1,0 +1,34 @@
+# Riesgos por municipio (base GASPAR de Géorisques, Licence Ouverte): la reserva del informe cuando Géorisques
+# no responde para la dirección exacta. Se lanza a mano (Actions → «Riesgos por municipio» → Run workflow),
+# el día 3 de cada mes y cuando cambian estos ficheros. Guarda risques/gaspar.json.
+name: Riesgos por municipio
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 3 * *'
+  push:
+    branches: [main]
+    paths: ['risques/gaspar.py', '.github/workflows/gaspar.yml']
+concurrency:
+  group: gaspar
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Descargar GASPAR (data.gouv.fr)
+        run: curl -fsSL --retry 3 -o gaspar.zip "https://www.data.gouv.fr/api/1/datasets/r/d6fb9e18-b66b-499c-8284-46a3595579cc"
+      - name: Riesgos por municipio
+        run: python3 -u risques/gaspar.py gaspar.zip
+      - name: Guardar
+        run: |
+          git config user.name "ruevue-bot"
+          git config user.email "ruevue@users.noreply.github.com"
+          git add risques/gaspar.json
+          git commit -m "Riesgos por municipio actualizados $(date -u +%F)" || exit 0
+          git pull --rebase origin main || true
+          git push origin HEAD:main
