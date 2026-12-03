@@ -1,32 +1,33 @@
 # Última actualización de los datos
 
-Generado el 2026-12-03 19:50 UTC.
+Generado el 2026-12-03 21:18 UTC.
 
 ```json
 {
- "built": "2026-12-03T19:50:14.595Z",
+ "built": "2026-12-03T21:18:18.863Z",
  "sitesQuarter": "2026 T2",
  "fibreQuarter": "2026 T2",
  "stats": {
-  "railRoutes": 355,
-  "trainRels": 1178,
-  "trainStopsWithCoords": 5914,
-  "sncfRail": 2521,
-  "sncfTer": 2406,
-  "busRoutes": 26438,
+  "railRoutes": 319,
+  "trainRels": 1087,
+  "trainStopsWithCoords": 5688,
+  "sncfRail": 2522,
+  "sncfTer": 2410,
+  "busRoutes": 25278,
   "communes": 34879,
   "antennas": 125486,
   "idfm": 1111,
   "idfmTrain": 269,
   "gpe": 60,
-  "trainFromSncf": 2547,
-  "trainStations": 2613,
+  "trainFromSncf": 2499,
+  "trainStations": 2499,
   "trainFromIdfm": 291,
-  "trainOsmInIdfBox": 3,
-  "trainSncf": 2351,
-  "sncfFew": 75,
+  "sncfNoService": 123,
+  "trainOsmInIdfBox": 2,
+  "trainSncf": 2355,
+  "sncfFew": 73,
   "sncfNearIdfm": 55,
-  "points": 10997233,
+  "points": 10854525,
   "tiles": 328,
   "futures": 0
  }
