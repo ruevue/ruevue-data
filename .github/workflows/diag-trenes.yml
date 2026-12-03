@@ -1,0 +1,14 @@
+# Diagnóstico temporal (rama diag-trenes): se borra al terminar.
+name: Diagnóstico trenes
+on:
+  push:
+    branches: [diag-trenes]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/diag-trains.js
