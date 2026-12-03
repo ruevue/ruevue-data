@@ -1,4 +1,4 @@
-# Diagnóstico temporal (rama diag-trenes): direcciones reales junto a estaciones de prueba (geocodificación inversa IGN).
+# Diagnóstico temporal (rama diag-trenes): ¿tienen trenes en el horario SNCF estas estaciones?
 name: Diagnóstico trenes
 on:
   push:
@@ -8,25 +8,14 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Direcciones
-        run: |
-          while IFS='|' read -r name lat lon; do
-            r=$(curl -fsS "https://data.geopf.fr/geocodage/reverse?lon=$lon&lat=$lat&limit=3&index=address" | jq -c '[.features[] | {l:.properties.label, t:.properties.type, c:.properties.citycode, x:.geometry.coordinates, d:.properties.distance}]')
-            echo "$name|$lat|$lon|$r"
-            sleep 0.3
-          done <<'LIST'
-          Troyes|48.2959|4.0646
-          Gevrey-Chambertin|47.2275|4.9990
-          Carnoules|43.2975|6.1864
-          Sucé-sur-Erdre|47.3430|-1.5303
-          Hellemmes|50.6227|3.1153
-          Nogent-sur-Seine|48.4979|3.4940
-          Annappes|50.6228|3.1471
-          Digne-les-Bains CFP|44.0925|6.2286
-          Ajaccio CFC|41.9268|8.7366
-          Paris Bercy|48.8395|2.3826
-          Le Merlerault|48.7025|0.2832
-          Issoudun|46.9486|1.9855
-          LIST
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: |
+          curl -fsSL --retry 3 -o sncf.zip https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip
+          mkdir g && unzip -q sncf.zip -d g && node scripts/ter-gtfs.js g > gares.tsv
+          for n in Bagnols Villeneuve-l Saint-Denis-de-Pile "Saint-Denis de Pile" Chinon Azay Ballan "Le Teil" Saint-Sever Bolbec Sierck Couiza "Alet" Espéraza Bellac "Le Dorat" Nantiat Lathus Dives Houlgate Vervins Crissé Louverné Chasseneuil "La Rochefoucauld" Ossun Lestelle "Labarthe" Garchizy Corbigny Druye; do
+            echo "== $n"; grep -i "$n" g/stops.txt | grep StopPoint | cut -d, -f1,2 | head -4; grep -i "$n" gares.tsv | head -3
+          done
