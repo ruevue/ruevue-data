@@ -48,9 +48,23 @@ if [ -f busroutes.osm.pbf ]; then osmium cat busroutes.osm.pbf -f opl -o busrout
 # Líneas de metro y tranvía fuera de Île-de-France: relaciones con sus paradas (y coordenadas) en OPL.
 osmium tags-filter france.osm.pbf r/route=subway,tram,light_rail -o railroutes.osm.pbf --overwrite || echo "AVISO: líneas de metro y tranvía"
 if [ -f railroutes.osm.pbf ]; then osmium cat railroutes.osm.pbf -f opl -o railroutes.opl --overwrite || true; rm -f railroutes.osm.pbf; fi
+# Trenes de todos los días (TER, cercanías, tram-train; nunca solo TGV o Intercités): relaciones route=train sin sus miembros,
+# las paradas de las líneas regionales (scripts/trains.js) y después solo esos nodos, con sus coordenadas.
+osmium tags-filter france.osm.pbf r/route=train -R -o trainrels.osm.pbf --overwrite || echo "AVISO: líneas de tren"
+if [ -f trainrels.osm.pbf ]; then
+  osmium cat trainrels.osm.pbf -f opl -o trainrels.opl --overwrite || true
+  rm -f trainrels.osm.pbf
+  node scripts/trains.js trainrels.opl > trainstop-ids.txt || echo "AVISO: paradas de tren"
+  if [ -s trainstop-ids.txt ]; then
+    # getid termina con código 1 si falta algún nodo (líneas que salen de Francia): no es un error.
+    osmium getid france.osm.pbf -i trainstop-ids.txt -o trainstops.osm.pbf --overwrite || true
+    if [ -f trainstops.osm.pbf ]; then osmium cat trainstops.osm.pbf -f opl -o trainstops.opl --overwrite || echo "AVISO: coordenadas de las paradas de tren"; fi
+    rm -f trainstops.osm.pbf
+  fi
+fi
 rm -f france.osm.pbf
 osmium export filtered.osm.pbf -f geojsonseq -a type,id -x print_record_separator=false -o filtered.geojsonseq --overwrite
 rm -f filtered.osm.pbf
-SITES_Q="${SITES_FILE%%_sites*}" STRICT=1 node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl
+SITES_Q="${SITES_FILE%%_sites*}" STRICT=1 node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl trainrels.opl trainstops.opl
 rm -f filtered.geojsonseq
 ls -lh ruevue-osm.bin

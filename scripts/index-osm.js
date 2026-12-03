@@ -1,7 +1,8 @@
 'use strict';
 // Convierte el extracto OSM (GeoJSON por líneas, salida de osmium) en el fichero compacto que lee ruevue.
-// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl] [railroutes.opl]
+// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl] [railroutes.opl] [trainrels.opl] [trainstops.opl]
 // Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación, 8 antena móvil,
+// 9 estación de tren de todos los días (Transilien en Île-de-France; TER y cercanías en el resto, nunca solo TGV o Intercités),
 // 10-16 comercios y servicios, 20-26 vías. En los nombres de estaciones y paradas: "Nombre\tlíneas\tapertura".
 // Formato: "RVOSM1" + uint32 longitud de cabecera + cabecera JSON {built, tiles:{clave:[offset,len,n]}} + teselas gzip.
 // Cada tesela (0,5° x 0,5°): uint32 n, uint32 lenNombres, nombres JSON, relleno a 4, float32 lat[n], float32 lon[n], uint32 nombre[n], uint8 cat[n], uint8 extra[n].
@@ -9,7 +10,8 @@ const fs = require('fs');
 const readline = require('readline');
 const zlib = require('zlib');
 
-const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES, RAILROUTES] = process.argv;
+const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES, RAILROUTES, TRAINRELS, TRAINSTOPS] = process.argv;
+const TRAINS = require('./trains');
 const busLines = new Map(); // id de nodo de parada → Set de números de línea
 const communes = {};
 const GPE_TABLE = require('./gpe');
@@ -108,6 +110,9 @@ function classify(t) {
   if ((t.railway === 'station' && (t.station === 'subway' || t.subway === 'yes')) || (t.railway === 'subway_entrance' && name)) return [1, 0, name];
   if ((t.railway === 'station' || t.railway === 'halt') && /\bRER\b/.test(t.network || '')) return [3, 0, name];
   if (t.railway === 'tram_stop' || (t.railway === 'station' && t.station === 'light_rail')) return [2, 0, name];
+  // Estaciones de tren: candidatas. En el bucle principal solo se guardan las que tienen una línea de todos los días cerca.
+  if ((t.railway === 'station' || t.railway === 'halt') && name && !/^(subway|light_rail|monorail|funicular|miniature)$/.test(t.station || '')
+    && t.usage !== 'tourism' && t['railway:preserved'] !== 'yes' && t.tram !== 'yes') return [9, 0, name];
   const priv = PRIVATE.test(t.access || '');
   if (t.amenity === 'parking' && !priv) {
     const kind = { underground: 1, 'multi-storey': 2, street_side: 3, lane: 3, on_kerb: 3, half_on_kerb: 3 }[t.parking] || 0;
@@ -139,12 +144,23 @@ function classify(t) {
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const inIdf = (lat, lon) => lat > 48.1 && lat < 49.25 && lon > 1.44 && lon < 3.56;
 let idfmLoaded = false;
+// Estaciones de RER y tren de IDFM, por celdas de 0,01°: una estación de tren de OpenStreetMap a menos de 400 m de una de ellas
+// ya viene de IDFM y se descarta. No se usa un rectángulo de Île-de-France: dejaría fuera Chartres, Dreux o Château-Thierry.
+const idfmRail = new Map();
+function nearIdfmRail(la, lo) {
+  const cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of idfmRail.get((cla + i) + ',' + (clo + j)) || []) {
+    const dy = (s.lat - la) * 111320, dx = (s.lon - lo) * 111320 * Math.cos(la * Math.PI / 180);
+    if (dx * dx + dy * dy <= 400 * 400) return true;
+  }
+  return false;
+}
 function readGeo(file) { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return Array.isArray(j) ? j : (j.features || []); }
 const pick = (p, keys) => { for (const k of keys) if (p[k] != null && p[k] !== '') return String(p[k]); return ''; };
 
 // Gares et stations du réseau ferré d'Île-de-France (Île-de-France Mobilités, Licence Ouverte 2.0)
 function loadIdfm(file) {
-  const stations = new Map();
+  const stations = new Map(), modes = {};
   for (const f of readGeo(file)) {
     const p = f.properties || f.fields || f;
     const g = f.geometry || p.geo_point_2d && { type: 'Point', coordinates: [p.geo_point_2d.lon, p.geo_point_2d.lat] };
@@ -152,20 +168,28 @@ function loadIdfm(file) {
     const [lon, lat] = g.coordinates;
     const res = pick(p, ['res_com', 'ligne', 'line']).toUpperCase();
     const mode = (pick(p, ['mode']) || res).toUpperCase();
-    const cat = /METRO/.test(mode) ? 1 : /RER/.test(mode) ? 3 : /TRAM/.test(mode) ? 2 : null;
+    const cat = /METRO/.test(mode) ? 1 : /RER/.test(mode) ? 3 : /TRAM/.test(mode) ? 2 : /TRAIN|^TER\b/.test(mode) ? 9 : null;
+    modes[mode] = (modes[mode] || 0) + 1;
     if (cat == null) continue;
     const name = pick(p, ['nom_gares', 'nom_long', 'nom_zdc', 'nom_iv', 'nom', 'name']);
-    const line = (pick(p, ['indice_lig', 'indice']) || res.replace(/^(METRO|RER|TRAMWAY|TRAM|T)\s*/i, '')).replace(/^T(?=\d)/, '').trim();
+    const line = (pick(p, ['indice_lig', 'indice']) || res.replace(/^(METRO|RER|TRAMWAY|TRAM|TRAIN|TER|T)\s*/i, '')).replace(/^T(?=\d)/, '').trim();
     if (!name) continue;
     const k = cat + '|' + norm(name);
     const s = stations.get(k) || { cat, name, lat, lon, lines: new Set() };
     if (line) s.lines.add(line);
     stations.set(k, s);
   }
+  for (const s of stations.values()) if (s.cat === 3 || s.cat === 9) {
+    const k = Math.floor(s.lat * 100) + ',' + Math.floor(s.lon * 100);
+    if (!idfmRail.has(k)) idfmRail.set(k, []);
+    idfmRail.get(k).push(s);
+  }
   for (const s of stations.values()) add(s.lat, s.lon, s.cat, 0, s.name + '\t' + [...s.lines].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · '));
   idfmLoaded = stations.size > 50;
   STATS.idfm = stations.size;
-  console.log('IDFM:', stations.size, 'estaciones metro/RER/tram');
+  STATS.idfmTrain = [...stations.values()].filter(s => s.cat === 9).length;
+  console.log('IDFM:', stations.size, 'estaciones metro/RER/tram/tren; de ellas tren (Transilien):', STATS.idfmTrain, '· modos en el fichero:', JSON.stringify(modes));
+  console.log('IDFM, ejemplos de tren:', [...stations.values()].filter(s => s.cat === 9).slice(0, 8).map(s => s.name + ' [' + [...s.lines].join(' · ') + ']').join(' | '));
   if (!idfmLoaded) console.warn('AVISO: el fichero IDFM no tiene el formato esperado; se usa OpenStreetMap para metro, RER y tram en Île-de-France.');
 }
 
@@ -293,6 +317,43 @@ function loadBusRoutes(file) {
   STATS.busRoutes = n;
   console.log('Líneas de bus:', n, 'relaciones,', busLines.size, 'paradas');
 }
+// Trenes de todos los días (ver scripts/trains.js): paradas de las líneas regionales con sus coordenadas.
+// Una estación se guarda si es miembro de una de esas líneas o si tiene una de sus paradas a menos de 400 m
+// (las paradas suelen estar en el andén, a unos metros del punto de la estación).
+const trainStopById = new Map(); // id de nodo → true si alguna línea es TER de la SNCF
+const trainStops = new Map();    // celda → [{la, lo, ter}]
+let trainDropped = 0; const trainDroppedLog = [], trainKeptLog = [];
+function loadTrains(relsFile, stopsFile) {
+  const rels = TRAINS.parseRelations(fs.readFileSync(relsFile, 'utf8'));
+  const ids = TRAINS.regionalStopIds(rels);
+  for (const [id, ter] of ids) trainStopById.set(id, ter);
+  let n = 0;
+  if (stopsFile && fs.existsSync(stopsFile)) {
+    for (const line of fs.readFileSync(stopsFile, 'utf8').split('\n')) {
+      if (line[0] !== 'n') continue;
+      const id = +line.slice(1, line.indexOf(' ')), x = / x(-?[\d.]+)/.exec(line), y = / y(-?[\d.]+)/.exec(line);
+      if (!x || !y || !ids.has(id)) continue;
+      const la = +y[1], lo = +x[1], k = cellKey(la, lo);
+      if (!trainStops.has(k)) trainStops.set(k, []);
+      trainStops.get(k).push({ la, lo, ter: ids.get(id) });
+      n++;
+    }
+  }
+  STATS.trainRels = rels.filter(r => TRAINS.isRegional(r.tags)).length;
+  STATS.trainStopsWithCoords = n;
+  console.log('Trenes de todos los días:', rels.length, 'relaciones route=train,', STATS.trainRels, 'regionales,', ids.size, 'paradas,', n, 'con coordenadas');
+}
+// null = ninguna línea de todos los días cerca (estación solo TGV, Intercités, turística o cerrada).
+function trainLabel(la, lo, id) {
+  if (trainStopById.has(id)) return trainStopById.get(id) ? 'TER' : '';
+  const cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
+  let found = false, ter = false;
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of trainStops.get((cla + i) + ',' + (clo + j)) || []) {
+    const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180);
+    if (dx * dx + dy * dy <= 400 * 400) { found = true; ter = ter || s.ter; }
+  }
+  return found ? (ter ? 'TER' : '') : null;
+}
 // Fibra y cierre del cobre por commune (ANCT «Indicateur France Très Haut Débit», Licence Ouverte 2.0).
 function loadFibre(file) {
   const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
@@ -324,6 +385,7 @@ function loadFibre(file) {
 (async () => {
   // Las fuentes complementarias nunca bloquean la generación: si fallan, se avisa y se continúa.
   if (RAILROUTES && fs.existsSync(RAILROUTES)) { try { loadRailRoutes(RAILROUTES); } catch (e) { console.warn('AVISO líneas de metro y tranvía:', e.message); } }
+  if (TRAINRELS && fs.existsSync(TRAINRELS)) { try { loadTrains(TRAINRELS, TRAINSTOPS); } catch (e) { console.warn('AVISO trenes:', e.message); } }
   if (BUSROUTES && fs.existsSync(BUSROUTES)) { try { loadBusRoutes(BUSROUTES); } catch (e) { console.warn('AVISO líneas de bus:', e.message); } }
   if (FIBRE && fs.existsSync(FIBRE)) { try { loadFibre(FIBRE); } catch (e) { console.warn('AVISO fibra:', e.message); } }
   if (SITES && fs.existsSync(SITES)) { try { loadSites(SITES); } catch (e) { console.warn('AVISO antenas:', e.message); } }
@@ -343,6 +405,15 @@ function loadFibre(file) {
       const c = classify(t); if (!c) continue;
       const p = centroid(g); if (!p) continue;
       if (idfmLoaded && (c[0] === 1 || c[0] === 2) && inIdf(p[0], p[1])) continue;
+      if (c[0] === 9 && idfmLoaded && nearIdfmRail(p[0], p[1])) { STATS.trainFromIdfm = (STATS.trainFromIdfm || 0) + 1; continue; }
+      if (c[0] === 9) { // estación de tren: solo si tiene una línea de todos los días
+        const L = trainStops.size || trainStopById.size ? trainLabel(p[0], p[1], t['@type'] === 'node' ? +t['@id'] : -1) : null;
+        if (L === null) { trainDropped++; if (trainDroppedLog.length < 300) trainDroppedLog.push(`${p[0].toFixed(4)},${p[1].toFixed(4)} ${c[2]}`); continue; }
+        c[2] = L ? c[2] + '\t' + L : c[2];
+        STATS.trainStations = (STATS.trainStations || 0) + 1;
+        if (inIdf(p[0], p[1])) STATS.trainOsmInIdfBox = (STATS.trainOsmInIdfBox || 0) + 1; // control: deberían ser pocas (Chartres, Dreux…)
+        if (trainKeptLog.length < 60) trainKeptLog.push(`${c[2].replace('\t', ' [')}${L ? ']' : ''}`);
+      }
       if (c[3]) { // estación en obras
         if (inIdf(p[0], p[1])) continue;
         let [nm, line, od, mode] = c[2].split('\t');
@@ -395,6 +466,9 @@ function loadFibre(file) {
   const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes, meta }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
+  console.log('Estaciones de tren guardadas fuera de Île-de-France:', STATS.trainStations || 0, '· descartadas (sin línea de todos los días):', trainDropped);
+  console.log('  ejemplos guardadas:', trainKeptLog.join(' | '));
+  for (const l of trainDroppedLog) console.log('  tren descartada:', l);
   console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
   for (const l of [...new Set(futureLog)].sort()) console.log('  obra:', l);
   console.log('Estaciones en obras por proyecto:', JSON.stringify(futureCities));
