@@ -3,6 +3,7 @@
 #  - OpenStreetMap (extracto de Francia de Geofabrik, ODbL)
 #  - Gares et stations du réseau ferré d'Île-de-France (Île-de-France Mobilités, Licence Ouverte 2.0)
 #  - Gares du Grand Paris Express (Société des grands projets, Licence Ouverte)
+#  - Horaires SNCF (SNCF Voyageurs, ODbL): gares avec des trains régionaux tous les jours ouvrables
 set -euo pipefail
 # Extracto de Francia (OpenStreetMap, ODbL). Desde el 01/12/2026 Geofabrik entrega a solo ~550 KB/s a los servidores de GitHub
 # (2 h 30 solo para descargar): si una fuente baja de 2 MB/s durante 2 minutos, se prueba la siguiente.
@@ -79,8 +80,17 @@ if [ -f trainrels.osm.pbf ]; then
   fi
 fi
 rm -f france.osm.pbf
+# Horarios teóricos SNCF (TER, Intercités, TGV; « Horaires SNCF », SNCF Voyageurs, ODbL): qué estaciones tienen trenes regionales
+# cada día laborable y cuántos (scripts/ter-gtfs.js). Si falla, se sigue solo con OpenStreetMap.
+if curl -L --fail --retry 3 --retry-delay 20 -s -S -A 'ruevue-data (+https://ruevue.fr)' -o sncf-gtfs.zip https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip; then
+  rm -rf sncf-gtfs && mkdir sncf-gtfs && unzip -o -q sncf-gtfs.zip -d sncf-gtfs \
+    && node scripts/ter-gtfs.js sncf-gtfs > gares-sncf.tsv || { echo "AVISO: horarios SNCF ilegibles"; rm -f gares-sncf.tsv; }
+  rm -rf sncf-gtfs sncf-gtfs.zip
+else
+  echo "AVISO: no se pudieron descargar los horarios SNCF"
+fi
 osmium export filtered.osm.pbf -f geojsonseq -a type,id -x print_record_separator=false -o filtered.geojsonseq --overwrite
 rm -f filtered.osm.pbf
-SITES_Q="${SITES_FILE%%_sites*}" STRICT=1 node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl trainrels.opl trainstops.opl
+SITES_Q="${SITES_FILE%%_sites*}" STRICT=1 node --max-old-space-size=12000 scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin gares-idf.geojson gares-gpe.geojson fibre.csv sites.csv busroutes.opl railroutes.opl trainrels.opl trainstops.opl gares-sncf.tsv
 rm -f filtered.geojsonseq
 ls -lh ruevue-osm.bin

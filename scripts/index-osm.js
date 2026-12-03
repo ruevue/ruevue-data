@@ -1,6 +1,6 @@
 'use strict';
 // Convierte el extracto OSM (GeoJSON por líneas, salida de osmium) en el fichero compacto que lee ruevue.
-// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl] [railroutes.opl] [trainrels.opl] [trainstops.opl]
+// Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl] [railroutes.opl] [trainrels.opl] [trainstops.opl] [gares-sncf.tsv]
 // Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación, 8 antena móvil,
 // 9 estación de tren de todos los días (Transilien en Île-de-France; TER y cercanías en el resto, nunca solo TGV o Intercités),
 // 10-16 comercios y servicios, 20-26 vías. En los nombres de estaciones y paradas: "Nombre\tlíneas\tapertura".
@@ -10,7 +10,7 @@ const fs = require('fs');
 const readline = require('readline');
 const zlib = require('zlib');
 
-const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES, RAILROUTES, TRAINRELS, TRAINSTOPS] = process.argv;
+const [, , IN, OUT, IDFM, GPE, FIBRE, SITES, BUSROUTES, RAILROUTES, TRAINRELS, TRAINSTOPS, SNCF] = process.argv;
 const TRAINS = require('./trains');
 const busLines = new Map(); // id de nodo de parada → Set de números de línea
 const communes = {};
@@ -147,11 +147,11 @@ let idfmLoaded = false;
 // Estaciones de RER y tren de IDFM, por celdas de 0,01°: una estación de tren de OpenStreetMap a menos de 400 m de una de ellas
 // ya viene de IDFM y se descarta. No se usa un rectángulo de Île-de-France: dejaría fuera Chartres, Dreux o Château-Thierry.
 const idfmRail = new Map();
-function nearIdfmRail(la, lo) {
-  const cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
-  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of idfmRail.get((cla + i) + ',' + (clo + j)) || []) {
+function nearIdfmRail(la, lo, r = 400) {
+  const cla = Math.floor(la * 100), clo = Math.floor(lo * 100), R = Math.ceil(r / 700);
+  for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) for (const s of idfmRail.get((cla + i) + ',' + (clo + j)) || []) {
     const dy = (s.lat - la) * 111320, dx = (s.lon - lo) * 111320 * Math.cos(la * Math.PI / 180);
-    if (dx * dx + dy * dy <= 400 * 400) return true;
+    if (dx * dx + dy * dy <= r * r) return true;
   }
   return false;
 }
@@ -354,6 +354,45 @@ function trainLabel(la, lo, id) {
   }
   return found ? (ter ? 'TER' : '') : null;
 }
+// Gares SNCF (« Horaires SNCF », SNCF Voyageurs, ODbL; ver scripts/ter-gtfs.js): fuente principal de los trenes de todos
+// los días fuera de Île-de-France. OpenStreetMap no tiene las líneas TER de muchas estaciones (Troyes, Carnoules, Gevrey…);
+// el horario oficial dice cuántos trenes regionales paran cada día laborable.
+// Una estación de OpenStreetMap a menos de 400 m de una estación SNCF (o a menos de 1,5 km con el mismo nombre) la decide
+// la SNCF; las demás (Corse, Nice–Digne, que no son de la SNCF) siguen la regla de las líneas de OpenStreetMap.
+const TER_MIN = 4; // trenes regionales por día laborable (unos 2 por sentido): por debajo no sirve para ir a trabajar
+const sncfCells = new Map(), sncfList = [];
+let sncfLoaded = false;
+function loadSncf(file) {
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const [uic, la, lo, n, other, name] = line.split('\t');
+    if (!name || !(+la > -90 && +la < 90 && +lo > -180 && +lo < 180)) continue;
+    const s = { uic, la: +la, lo: +lo, n: +n || 0, other: +other || 0, name, osmName: null, osmD: Infinity };
+    // Sin ningún tren SNCF (solo autocar): no decide nada; la línea puede ser de otra compañía (Digne, Chemins de fer de Provence).
+    if (!s.n && !s.other) continue;
+    sncfList.push(s);
+    const k = cellKey(s.la, s.lo);
+    if (!sncfCells.has(k)) sncfCells.set(k, []);
+    sncfCells.get(k).push(s);
+  }
+  const ter = sncfList.filter(s => s.n >= TER_MIN).length;
+  sncfLoaded = ter > (+process.env.SNCF_MIN || 1500); // unas 2400 en diciembre de 2026: si llega casi vacío, se usa solo OpenStreetMap
+  STATS.sncfRail = sncfList.length; STATS.sncfTer = ter;
+  console.log('Horarios SNCF:', sncfList.length, 'estaciones de tren,', ter, `con ${TER_MIN} trenes regionales o más por día laborable`, sncfLoaded ? '' : '· AVISO: se ignora (demasiado pocas)');
+}
+// Estación SNCF que corresponde a una estación de OpenStreetMap: la más cercana a menos de 400 m, o una del mismo nombre a menos de 1,5 km.
+function sncfMatch(la, lo, name) {
+  const cla = Math.floor(la * 100), clo = Math.floor(lo * 100), nm = norm(name);
+  let near = null, same = null;
+  for (let i = -2; i <= 2; i++) for (let j = -3; j <= 3; j++) for (const s of sncfCells.get((cla + i) + ',' + (clo + j)) || []) {
+    const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180), d = Math.sqrt(dx * dx + dy * dy);
+    if (nm && d <= 1500 && norm(s.name) === nm && (!same || d < same.d)) same = { s, d };
+    if (d <= 400 && (!near || d < near.d)) near = { s, d };
+  }
+  return same || near;
+}
+// Nombre: el de OpenStreetMap si es el mismo con acentos y mayúsculas (« École-Valentin », « Pont-de-Bois »); si no, el de la SNCF.
+const prettyName = s => s.osmName || (s.name === s.name.toUpperCase() ? s.name.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, m => m.toUpperCase()) : s.name);
+
 // Fibra y cierre del cobre por commune (ANCT «Indicateur France Très Haut Débit», Licence Ouverte 2.0).
 function loadFibre(file) {
   const lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
@@ -386,6 +425,7 @@ function loadFibre(file) {
   // Las fuentes complementarias nunca bloquean la generación: si fallan, se avisa y se continúa.
   if (RAILROUTES && fs.existsSync(RAILROUTES)) { try { loadRailRoutes(RAILROUTES); } catch (e) { console.warn('AVISO líneas de metro y tranvía:', e.message); } }
   if (TRAINRELS && fs.existsSync(TRAINRELS)) { try { loadTrains(TRAINRELS, TRAINSTOPS); } catch (e) { console.warn('AVISO trenes:', e.message); } }
+  if (SNCF && fs.existsSync(SNCF)) { try { loadSncf(SNCF); } catch (e) { console.warn('AVISO horarios SNCF:', e.message); } }
   if (BUSROUTES && fs.existsSync(BUSROUTES)) { try { loadBusRoutes(BUSROUTES); } catch (e) { console.warn('AVISO líneas de bus:', e.message); } }
   if (FIBRE && fs.existsSync(FIBRE)) { try { loadFibre(FIBRE); } catch (e) { console.warn('AVISO fibra:', e.message); } }
   if (SITES && fs.existsSync(SITES)) { try { loadSites(SITES); } catch (e) { console.warn('AVISO antenas:', e.message); } }
@@ -406,6 +446,13 @@ function loadFibre(file) {
       const p = centroid(g); if (!p) continue;
       if (idfmLoaded && (c[0] === 1 || c[0] === 2) && inIdf(p[0], p[1])) continue;
       if (c[0] === 9 && idfmLoaded && nearIdfmRail(p[0], p[1])) { STATS.trainFromIdfm = (STATS.trainFromIdfm || 0) + 1; continue; }
+      if (c[0] === 9 && sncfLoaded) { // la decide el horario SNCF; se guarda su nombre si es el mismo, para escribirlo bien
+        const m = sncfMatch(p[0], p[1], c[2]);
+        if (m) {
+          if (norm(c[2]) === norm(m.s.name) && m.d < m.s.osmD) { m.s.osmName = c[2]; m.s.osmD = m.d; }
+          STATS.trainFromSncf = (STATS.trainFromSncf || 0) + 1; continue;
+        }
+      }
       if (c[0] === 9) { // estación de tren: solo si tiene una línea de todos los días
         const L = trainStops.size || trainStopById.size ? trainLabel(p[0], p[1], t['@type'] === 'node' ? +t['@id'] : -1) : null;
         if (L === null) { trainDropped++; if (trainDroppedLog.length < 300) trainDroppedLog.push(`${p[0].toFixed(4)},${p[1].toFixed(4)} ${c[2]}`); continue; }
@@ -439,6 +486,17 @@ function loadFibre(file) {
     }
     if (++n % 1e6 === 0) console.log(n, 'objetos');
   }
+  // Estaciones SNCF con trenes regionales todos los días laborables. En Île-de-France y alrededores (a menos de 1,5 km de una
+  // estación de RER o Transilien) manda IDFM: así no aparece « Paris Bercy » ni una gare parisienne como tren de cercanías.
+  const sncfFewLog = [];
+  if (sncfLoaded) for (const s of sncfList) {
+    if (s.n < TER_MIN) { if (s.n > 0) { STATS.sncfFew = (STATS.sncfFew || 0) + 1; if (sncfFewLog.length < 120) sncfFewLog.push(`${s.name} (${s.n})`); } continue; }
+    if (idfmLoaded && nearIdfmRail(s.la, s.lo, 1500)) { STATS.sncfNearIdfm = (STATS.sncfNearIdfm || 0) + 1; continue; }
+    add(s.la, s.lo, 9, 0, prettyName(s) + '\tTER');
+    STATS.trainStations = (STATS.trainStations || 0) + 1;
+    STATS.trainSncf = (STATS.trainSncf || 0) + 1;
+    if (trainKeptLog.length < 60) trainKeptLog.push(`${prettyName(s)} [TER ${s.n}/j]`);
+  }
   const blobs = [], index = {}; let off = 0, total = 0;
   for (const [k, t] of tiles) {
     const N = t.lat.length; total += N;
@@ -463,10 +521,11 @@ function loadFibre(file) {
   console.log('Recuentos:', JSON.stringify(STATS));
   if (process.env.STRICT && bad.length) { console.error('ERROR: extracto incompleto, no se publica. ' + bad.join(', ')); process.exit(1); }
   const meta = { sitesQuarter: (process.env.SITES_Q || '').replace('_', ' ') || null, fibreQuarter: communes._q || null, stats: STATS };
-  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap', tiles: index, communes, meta }), 'utf8');
+  const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap; horaires SNCF Voyageurs (ODbL)', tiles: index, communes, meta }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
-  console.log('Estaciones de tren guardadas fuera de Île-de-France:', STATS.trainStations || 0, '· descartadas (sin línea de todos los días):', trainDropped);
+  console.log('Estaciones de tren guardadas fuera de Île-de-France:', STATS.trainStations || 0, `(SNCF ${STATS.trainSncf || 0}, OpenStreetMap ${(STATS.trainStations || 0) - (STATS.trainSncf || 0)})`, '· OpenStreetMap descartadas (sin línea de todos los días):', trainDropped);
+  console.log(`  SNCF con menos de ${TER_MIN} trenes regionales al día (no se guardan):`, sncfFewLog.join(' | '));
   console.log('  ejemplos guardadas:', trainKeptLog.join(' | '));
   for (const l of trainDroppedLog) console.log('  tren descartada:', l);
   console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
