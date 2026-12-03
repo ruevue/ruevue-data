@@ -2,16 +2,18 @@
 // Futuras estaciones del Grand Paris Express: líneas y fecha de apertura prevista por tramo.
 // Calendario confirmado por la Société des grands projets (consejo de supervisión del 24/09/2026).
 // Fuentes: infra360.fr (28/09/2026) y constructionbtp.com (25/09/2026). Actualizar si cambia.
+// Línea 18 (Massy‑Palaiseau – Christ de Saclay): «2027». El 23/11/2026 IDFM juzgó «très compromise» la apertura de diciembre;
+// a 03/12/2026 no hay fecha nueva oficial. Comprobado el 03/12/2026.
 // Las ubicaciones vienen del conjunto oficial «Point de localisation des gares du Grand Paris Express» (SGP, Licence Ouverte).
 // El orden importa: gana la primera coincidencia (por eso «aeroport» va antes que «rer» en Le Bourget).
 module.exports = [
   // Estaciones solo de la línea 14, ya en servicio: se ignoran.
   { re: /rungis|thiais|chevilly|bicetre|kremlin|maison blanche|saint ouen|hay les roses|pont cardinet|porte de clichy/, skip: true },
   // Ligne 18
-  { re: /massy palaiseau/, lines: '18', open: 'décembre 2026' },
-  { re: /orsay|universite paris saclay/, lines: '18', open: 'décembre 2026' },
-  { re: /\bpalaiseau\b|polytechnique/, lines: '18', open: 'décembre 2026' },
-  { re: /cea|saint aubin|christ de saclay/, lines: '18', open: 'décembre 2026' },
+  { re: /massy palaiseau/, lines: '18', open: '2027' },
+  { re: /orsay|universite paris saclay/, lines: '18', open: '2027' },
+  { re: /\bpalaiseau\b|polytechnique/, lines: '18', open: '2027' },
+  { re: /cea|saint aubin|christ de saclay/, lines: '18', open: '2027' },
   { re: /massy opera/, lines: '18', open: 'automne 2027' },
   { re: /antonypole/, lines: '18', open: 'automne 2027' },
   { re: /aeroport d orly|orly aeroport/, lines: '18', open: 'automne 2027' },
