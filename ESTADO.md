@@ -1,10 +1,10 @@
 # Última actualización de los datos
 
-Generado el 2026-12-04 11:17 UTC.
+Generado el 2026-12-04 23:38 UTC.
 
 ```json
 {
- "built": "2026-12-04T11:17:19.968Z",
+ "built": "2026-12-04T23:38:12.662Z",
  "sitesQuarter": "2026 T2",
  "fibreQuarter": "2026 T2",
  "healthV": 2,
