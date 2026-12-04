@@ -1,0 +1,697 @@
+{
+ "osm_error": "HTTP Error 502: Bad Gateway",
+ "ign": {
+  "address:Mémorial de l'abolition de l'esclavage Nantes": [
+   {
+    "label": "Avenue de l’Abolition de l’Esclavage 97300 Cayenne",
+    "type": "street",
+    "score": 0.5566085528756958,
+    "lon": -52.322543,
+    "lat": 4.937442
+   }
+  ],
+  "poi:Mémorial de l'abolition de l'esclavage Nantes": [
+   {
+    "label": [
+     "Mémorial de l'Abolition de l'Esclavage"
+    ],
+    "type": [
+     "monument",
+     "zone d'activité ou d'intérêt"
+    ],
+    "score": 0.7836363636363636,
+    "lon": -1.565136,
+    "lat": 47.209334
+   }
+  ],
+  "address:Quai de la Fosse Nantes": [
+   {
+    "label": "Quai de la Fosse 44100 Nantes",
+    "type": "street",
+    "score": 0.9813881818181819,
+    "lon": -1.564877,
+    "lat": 47.209927
+   }
+  ],
+  "poi:Quai de la Fosse Nantes": [],
+  "address:Parc des Chantiers Nantes": [
+   {
+    "label": "Mail des Chantiers 44200 Nantes",
+    "type": "street",
+    "score": 0.649751948051948,
+    "lon": -1.568654,
+    "lat": 47.204691
+   },
+   {
+    "label": "Rue des Chantiers Crucy 44100 Nantes",
+    "type": "street",
+    "score": 0.5580532231404959,
+    "lon": -1.583616,
+    "lat": 47.198445
+   },
+   {
+    "label": "Rue du Parc Menier 44100 Nantes",
+    "type": "street",
+    "score": 0.3702461038961039,
+    "lon": -1.612447,
+    "lat": 47.200874
+   }
+  ],
+  "poi:Parc des Chantiers Nantes": [
+   {
+    "label": [
+     "Ponton des Chantiers"
+    ],
+    "type": [
+     "port",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.4909090909090909,
+    "lon": -1.569474,
+    "lat": 47.20629
+   },
+   {
+    "label": [
+     "Chantiers Navals"
+    ],
+    "type": [
+     "station de tramway",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.3999999999999999,
+    "lon": -1.567525,
+    "lat": 47.208885
+   },
+   {
+    "label": [
+     "Station Marguerite-Chantiers Navals"
+    ],
+    "type": [
+     "service dédié aux véhicules",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.31423670668953685,
+    "lon": -1.568367,
+    "lat": 47.209125
+   }
+  ],
+  "address:Boulevard Léon Bureau Nantes": [
+   {
+    "label": "Boulevard Léon Bureau 44200 Nantes",
+    "type": "street",
+    "score": 0.9734836363636363,
+    "lon": -1.564043,
+    "lat": 47.206275
+   }
+  ],
+  "poi:Boulevard Léon Bureau Nantes": [
+   {
+    "label": [
+     "Boulevard de Doulon"
+    ],
+    "type": [
+     "station de tramway",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.375609756097561,
+    "lon": -1.520023,
+    "lat": 47.224433
+   },
+   {
+    "label": [
+     "Pont du Boulevard de Mauves"
+    ],
+    "type": [
+     "pont",
+     "construction",
+     "construction linéaire"
+    ],
+    "score": 0.36711798839458404,
+    "lon": -1.517737,
+    "lat": 47.222059
+   }
+  ],
+  "address:Boulevard de l'Estuaire Nantes": [
+   {
+    "label": "Boulevard de l'Estuaire 44200 Nantes",
+    "type": "street",
+    "score": 0.97627,
+    "lon": -1.562767,
+    "lat": 47.203837
+   },
+   {
+    "label": "Rue de l'Angélique des Estuaires 44200 Nantes",
+    "type": "street",
+    "score": 0.4082115667311412,
+    "lon": -1.558722,
+    "lat": 47.207615
+   }
+  ],
+  "poi:Boulevard de l'Estuaire Nantes": [
+   {
+    "label": [
+     "Boulevard de Doulon"
+    ],
+    "type": [
+     "station de tramway",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.387012987012987,
+    "lon": -1.520023,
+    "lat": 47.224433
+   },
+   {
+    "label": [
+     "Pont du Boulevard de Mauves"
+    ],
+    "type": [
+     "pont",
+     "construction",
+     "construction linéaire"
+    ],
+    "score": 0.3536178107606679,
+    "lon": -1.517737,
+    "lat": 47.222059
+   },
+   {
+    "label": [
+     "Véloparc Estuaire"
+    ],
+    "type": [
+     "service dédié aux vélos",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.34805194805194806,
+    "lon": -1.553639,
+    "lat": 47.204629
+   }
+  ],
+  "address:Rue de la République Nantes": [
+   {
+    "label": "Place de la République 44200 Nantes",
+    "type": "street",
+    "score": 0.7185736363636364,
+    "lon": -1.554786,
+    "lat": 47.205164
+   },
+   {
+    "label": "Avenue de la République 92000 Nanterre",
+    "type": "street",
+    "score": 0.663765867768595,
+    "lon": 2.211511,
+    "lat": 48.905152
+   },
+   {
+    "label": "Place de la République 60440 Nanteuil-le-Haudouin",
+    "type": "street",
+    "score": 0.5060818181818182,
+    "lon": 2.808746,
+    "lat": 49.141417
+   }
+  ],
+  "poi:Rue de la République Nantes": [
+   {
+    "label": [
+     "République"
+    ],
+    "type": [
+     "quartier",
+     "zone d'habitation"
+    ],
+    "score": 0.44545454545454544,
+    "lon": -1.558744,
+    "lat": 47.204131
+   },
+   {
+    "label": [
+     "Véloparc République"
+    ],
+    "type": [
+     "service dédié aux vélos",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.38409090909090904,
+    "lon": -1.554337,
+    "lat": 47.205579
+   },
+   {
+    "label": [
+     "Station Marguerite-République"
+    ],
+    "type": [
+     "service dédié aux véhicules",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.3602272727272727,
+    "lon": -1.555115,
+    "lat": 47.205111
+   }
+  ],
+  "address:Boulevard Benoni Goullin Nantes": [
+   {
+    "label": "Boulevard Bénoni Goullin 44200 Nantes",
+    "type": "street",
+    "score": 0.9712763636363635,
+    "lon": -1.552785,
+    "lat": 47.201645
+   }
+  ],
+  "poi:Boulevard Benoni Goullin Nantes": [
+   {
+    "label": [
+     "Boulevard de Doulon"
+    ],
+    "type": [
+     "station de tramway",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.40649350649350646,
+    "lon": -1.520023,
+    "lat": 47.224433
+   },
+   {
+    "label": [
+     "Pont du Boulevard de Mauves"
+    ],
+    "type": [
+     "pont",
+     "construction",
+     "construction linéaire"
+    ],
+    "score": 0.3038461538461538,
+    "lon": -1.517737,
+    "lat": 47.222059
+   }
+  ],
+  "address:Quai Wilson Nantes": [
+   {
+    "label": "Quai Président Wilson 44200 Nantes",
+    "type": "street",
+    "score": 0.5752006060606061,
+    "lon": -1.570483,
+    "lat": 47.199751
+   }
+  ],
+  "poi:Quai Wilson Nantes": [],
+  "address:Basse-Île Rezé": [
+   {
+    "label": "Rue de la Basse Ile 44400 Rezé",
+    "type": "street",
+    "score": 0.6965763636363635,
+    "lon": -1.568055,
+    "lat": 47.196134
+   },
+   {
+    "label": "Rue de la Basse Lande 44400 Rezé",
+    "type": "street",
+    "score": 0.35074870129870134,
+    "lon": -1.540501,
+    "lat": 47.180392
+   },
+   {
+    "label": "Résidence Basse Ville 35850 Irodouër",
+    "type": "street",
+    "score": 0.34748181818181817,
+    "lon": -1.951364,
+    "lat": 48.249658
+   }
+  ],
+  "poi:Basse-Île Rezé": [
+   {
+    "label": [
+     "la Basse Île"
+    ],
+    "type": [
+     "lieu-dit habité",
+     "zone d'habitation"
+    ],
+    "score": 0.5198347107438017,
+    "lon": -1.56072,
+    "lat": 47.196167
+   }
+  ],
+  "address:Rue de la Basse Île Rezé": [
+   {
+    "label": "Rue de la Basse Ile 44400 Rezé",
+    "type": "street",
+    "score": 0.9693036363636361,
+    "lon": -1.568055,
+    "lat": 47.196134
+   },
+   {
+    "label": "Rue de la Basse Lande 44400 Rezé",
+    "type": "street",
+    "score": 0.6429564935064935,
+    "lon": -1.540501,
+    "lat": 47.180392
+   },
+   {
+    "label": "Place Basse de la Résidence 61340 Perche en Nocé",
+    "type": "street",
+    "score": 0.393575294117647,
+    "lon": 0.681551,
+    "lat": 48.378268
+   }
+  ],
+  "poi:Rue de la Basse Île Rezé": [
+   {
+    "label": [
+     "la Basse Île"
+    ],
+    "type": [
+     "lieu-dit habité",
+     "zone d'habitation"
+    ],
+    "score": 0.4877742946708464,
+    "lon": -1.56072,
+    "lat": 47.196167
+   }
+  ],
+  "address:Hôtel de Ville Rezé": [
+   {
+    "label": "Résidence de l'Hôtel de Ville 62800 Liévin",
+    "type": "street",
+    "score": 0.44661442815249264,
+    "lon": 2.775911,
+    "lat": 50.417328
+   },
+   {
+    "label": "Residence de L Hotel de Ville 59165 Auberchicourt",
+    "type": "street",
+    "score": 0.44371079178885625,
+    "lon": 3.235769,
+    "lat": 50.331189
+   },
+   {
+    "label": "Rue des Resi de l’Hotel de Ville 25600 Sochaux",
+    "type": "street",
+    "score": 0.4390633057851239,
+    "lon": 6.832419,
+    "lat": 47.514542
+   }
+  ],
+  "poi:Hôtel de Ville Rezé": [
+   {
+    "label": [
+     "Résidence de l'Hôtel de Ville"
+    ],
+    "type": [
+     "quartier",
+     "zone d'habitation"
+    ],
+    "score": 0.3217758985200846,
+    "lon": 3.910869,
+    "lat": 43.66111
+   },
+   {
+    "label": [
+     "Résidence de l'Hôtel de Ville"
+    ],
+    "type": [
+     "quartier",
+     "zone d'habitation"
+    ],
+    "score": 0.3152892561983471,
+    "lon": 2.775911,
+    "lat": 50.417328
+   },
+   {
+    "label": [
+     "Résidence de l'Hôtel de Ville"
+    ],
+    "type": [
+     "quartier",
+     "zone d'habitation"
+    ],
+    "score": 0.3152892561983471,
+    "lon": 0.369058,
+    "lat": 48.349059
+   }
+  ],
+  "address:Place Jean-Baptiste Daviais Rezé": [
+   {
+    "label": "Place Jean Baptiste Daviais 44400 Rezé",
+    "type": "street",
+    "score": 0.9626381818181817,
+    "lon": -1.569557,
+    "lat": 47.191326
+   }
+  ],
+  "poi:Place Jean-Baptiste Daviais Rezé": [
+   {
+    "label": [
+     "Place Jean-Baptiste Remontet"
+    ],
+    "type": [
+     "parking",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.4127272727272728,
+    "lon": 3.923912,
+    "lat": 46.050916
+   },
+   {
+    "label": [
+     "Place Jean-Baptiste Moreau"
+    ],
+    "type": [
+     "parking",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.387012987012987,
+    "lon": 0.790856,
+    "lat": 47.502228
+   },
+   {
+    "label": [
+     "Place Jean-Baptiste Bareille"
+    ],
+    "type": [
+     "parking",
+     "transport",
+     "équipement de transport"
+    ],
+    "score": 0.37727272727272726,
+    "lon": -0.378552,
+    "lat": 43.325949
+   }
+  ],
+  "address:Boulevard du Général de Gaulle Rezé": [
+   {
+    "label": "Boulevard du Général de Gaulle 13450 Grans",
+    "type": "street",
+    "score": 0.7351591443850266,
+    "lon": 5.06377,
+    "lat": 43.609089
+   },
+   {
+    "label": "Boulevard Général de Gaulle 13690 Graveson",
+    "type": "street",
+    "score": 0.6727257219251337,
+    "lon": 4.776592,
+    "lat": 43.84994
+   },
+   {
+    "label": "Boulevard Général de Gaulle 13103 Saint-Étienne-du-Grès",
+    "type": "street",
+    "score": 0.6722529946524064,
+    "lon": 4.723688,
+    "lat": 43.782367
+   }
+  ],
+  "poi:Boulevard du Général de Gaulle Rezé": [],
+  "address:Pont des Trois Continents": [
+   {
+    "label": "Rue des Continents 97121 Anse-Bertrand",
+    "type": "street",
+    "score": 0.47123606060606055,
+    "lon": -61.480658,
+    "lat": 16.449636
+   },
+   {
+    "label": "Rue des 5 Continents 51430 Bezannes",
+    "type": "street",
+    "score": 0.43819523510971786,
+    "lon": 4.001769,
+    "lat": 49.223154
+   },
+   {
+    "label": "Allée des 5 Continents 93390 Clichy-sous-Bois",
+    "type": "street",
+    "score": 0.41858419354838705,
+    "lon": 2.550367,
+    "lat": 48.903867
+   }
+  ],
+  "poi:Pont des Trois Continents": [
+   {
+    "label": [
+     "Pont des Trois Continents"
+    ],
+    "type": [
+     "pont",
+     "construction",
+     "construction surfacique"
+    ],
+    "score": 0.8545454545454545,
+    "lon": -1.561865,
+    "lat": 47.198161
+   }
+  ],
+  "address:Pont Anne de Bretagne Nantes": [
+   {
+    "label": "Rue Marie Anne du Boccage 44000 Nantes",
+    "type": "street",
+    "score": 0.3822937662337662,
+    "lon": -1.570298,
+    "lat": 47.215771
+   },
+   {
+    "label": "Rue Anne Marie 44300 Nantes",
+    "type": "street",
+    "score": 0.3772269518716577,
+    "lon": -1.507079,
+    "lat": 47.233835
+   },
+   {
+    "label": "Avenue Sainte Anne 44100 Nantes",
+    "type": "street",
+    "score": 0.3743114004914005,
+    "lon": -1.579034,
+    "lat": 47.202506
+   }
+  ],
+  "poi:Pont Anne de Bretagne Nantes": [
+   {
+    "label": [
+     "Pont Anne de Bretagne"
+    ],
+    "type": [
+     "pont",
+     "construction",
+     "construction linéaire"
+    ],
+    "score": 0.7057851239669422,
+    "lon": -1.565948,
+    "lat": 47.208337
+   },
+   {
+    "label": [
+     "Internat Anne de Bretagne"
+    ],
+    "type": [
+     "structure d'accueil pour personnes handicapées",
+     "zone d'activité ou d'intérêt"
+    ],
+    "score": 0.5426573426573427,
+    "lon": -1.582378,
+    "lat": 47.207082
+   },
+   {
+    "label": [
+     "Statue Anne de Bretagne"
+    ],
+    "type": [
+     "monument",
+     "zone d'activité ou d'intérêt"
+    ],
+    "score": 0.5006993006993007,
+    "lon": -1.550457,
+    "lat": 47.216504
+   }
+  ],
+  "address:Atout Sud Rezé": [],
+  "poi:Atout Sud Rezé": [
+   {
+    "label": [
+     "Atout Sud"
+    ],
+    "type": [
+     "divers commercial",
+     "zone d'activité ou d'intérêt"
+    ],
+    "score": 0.5779904306220096,
+    "lon": -1.565433,
+    "lat": 47.194832
+   }
+  ]
+ },
+ "nominatim": {
+  "Mémorial de l'abolition de l'esclavage, Nantes": [
+   {
+    "name": "Mémorial de l’Abolition de l’Esclavage, Dobrée, Dobrée - Bon Port, Centre Ville, Nantes, Loire-Atlantique, Pays de la Lo",
+    "type": "pedestrian",
+    "lat": 47.2094801,
+    "lon": -1.5645301
+   },
+   {
+    "name": "Mémorial de l’Abolition de l’Esclavage, Dobrée, Dobrée - Bon Port, Centre Ville, Nantes, Loire-Atlantique, Pays de la Lo",
+    "type": "board",
+    "lat": 47.2098134,
+    "lon": -1.5618034
+   }
+  ],
+  "Parc des Chantiers, Nantes": [
+   {
+    "name": "Parc Des Chantiers, Mail des Chantiers, Île Sainte-Anne, Sainte-Anne - Zone portuaire, Île de Nantes, Nantes, Loire-Atla",
+    "type": "map",
+    "lat": 47.2053287,
+    "lon": -1.5670417
+   }
+  ],
+  "Hôtel de Ville, Rezé": [
+   {
+    "name": "Rezé - Hôtel de Ville, Place Saint-Pierre, Basse Île, Rezé, Nantes, Loire-Atlantique, Pays de la Loire, France métropoli",
+    "type": "car_sharing",
+    "lat": 47.1912682,
+    "lon": -1.5704206
+   }
+  ],
+  "Basse-Île, Rezé": [
+   {
+    "name": "Basse Île, Rezé, Nantes, Loire-Atlantique, Pays de la Loire, France métropolitaine, 44400, France",
+    "type": "hamlet",
+    "lat": 47.1966418,
+    "lon": -1.5706575
+   },
+   {
+    "name": "Basse Île, Boulevard Victor Schœlcher, Haute Île, Rezé, Nantes, Loire-Atlantique, Pays de la Loire, France métropolitain",
+    "type": "bus_stop",
+    "lat": 47.1959044,
+    "lon": -1.5621454
+   },
+   {
+    "name": "Basse Île, Rue Abbé Grégoire, Basse Île, Rezé, Nantes, Loire-Atlantique, Pays de la Loire, France métropolitaine, 44400,",
+    "type": "platform",
+    "lat": 47.1956846,
+    "lon": -1.5631191
+   }
+  ],
+  "Nouvel hôpital, Île de Nantes": [],
+  "Pont des Trois-Continents": [
+   {
+    "name": "Pont des Trois-Continents, Boulevard Victor Schœlcher, Haute Île, Rezé, Nantes, Loire-Atlantique, Pays de la Loire, Fran",
+    "type": "bridge",
+    "lat": 47.1981215,
+    "lon": -1.5618946
+   },
+   {
+    "name": "Pont des Trois Continents, Île Sainte-Anne, Sainte-Anne - Zone portuaire, Île de Nantes, Nantes, Loire-Atlantique, Pays ",
+    "type": "primary",
+    "lat": 47.1981246,
+    "lon": -1.5618652
+   }
+  ]
+ }
+}
