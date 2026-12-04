@@ -136,7 +136,11 @@ out tags;'''
         print(f'== {city}: sin respuesta ({ex}); se conservan los datos anteriores', flush=True)
         for p in projects:
             old = previous.get((p['city'], p['mode'], p['line']))
-            result.append({**(old or {'stations': [], 'trace': []}), 'city': p['city'], 'mode': p['mode'], 'line': p['line'], 'open': p['open']})
+            keep = {**(old or {'stations': [], 'trace': []}), 'city': p['city'], 'mode': p['mode'], 'line': p['line'], 'open': p['open']}
+            manual = [{'name': x['name'], 'lat': x['lat'], 'lon': x['lon'], 'src': 'officiel'} for x in p.get('stations', [])]
+            if manual:
+                keep['stations'] = manual + [s for s in keep.get('stations', []) if s.get('src') != 'officiel' and s['name'] not in {m['name'] for m in manual}]
+            result.append(keep)
         continue
     nodes = {x['id']: x for x in els if x['type'] == 'node'}
     ways = {x['id']: x for x in els if x['type'] == 'way' and x.get('geometry')}
@@ -173,7 +177,10 @@ out tags;'''
                 return 'tram'
             return None
         stext = lambda t: ' '.join(str(t.get(k, '')) for k in ('network', 'line', 'route_ref', 'construction:route_ref', 'ref')).lower()
-        # Wikidata primero: estaciones de la línea marcadas «en construction» o «en projet», con su posición.
+        # Estaciones puestas a mano en scripts/futures.js (anuncio oficial, sin datos abiertos aún): van primero.
+        for x in p.get('stations', []):
+            add_station(x['lat'], x['lon'], x['name'], 'officiel')
+        # Wikidata: estaciones de la línea marcadas «en construction» o «en projet», con su posición.
         if p.get('wd'):
             wd = wikidata_stations(p['wd'])
             if wd is None:
