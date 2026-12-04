@@ -1,0 +1,21 @@
+# Temporal (rama diag-nantes): posiciones de las nuevas estaciones de tranvía de Nantes. Se borra al terminar.
+name: Diag Nantes
+on:
+  push:
+    branches: [diag-nantes]
+    paths: ['diag/nantes.py', '.github/workflows/diag-nantes.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -u diag/nantes.py
+      - run: |
+          git config user.name "ruevue-bot"
+          git config user.email "ruevue@users.noreply.github.com"
+          git add diag/nantes-out.json
+          git commit -m "Diag Nantes: resultado" || exit 0
+          git push origin HEAD:diag-nantes
