@@ -1,12 +1,13 @@
 # Última actualización de los datos
 
-Generado el 2026-12-03 23:23 UTC.
+Generado el 2026-12-04 11:17 UTC.
 
 ```json
 {
- "built": "2026-12-03T23:23:27.676Z",
+ "built": "2026-12-04T11:17:19.968Z",
  "sitesQuarter": "2026 T2",
  "fibreQuarter": "2026 T2",
+ "healthV": 2,
  "stats": {
   "railRoutes": 355,
   "trainRels": 1178,
@@ -27,7 +28,7 @@ Generado el 2026-12-03 23:23 UTC.
   "trainSncf": 2356,
   "sncfFew": 73,
   "sncfNearIdfm": 55,
-  "points": 10997187,
+  "points": 10984559,
   "tiles": 329,
   "futures": 0
  }
