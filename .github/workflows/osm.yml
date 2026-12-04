@@ -10,11 +10,12 @@ on:
   push:
     branches: [main]
     paths: ['scripts/**', '.github/workflows/osm.yml']
-# Nunca dos generaciones a la vez: si llega otra, la anterior se cancela.
-# En una rama de pruebas, el grupo es otro: nunca cancela ni toca la generación de main.
+# Nunca dos generaciones a la vez: si llega otra, espera a que termine la que está en marcha (no se cancela:
+# cancelarla durante «Publicar», entre borrar la versión anterior y subir la nueva, dejaba la web sin extracto).
+# En una rama de pruebas, el grupo es otro: nunca espera ni toca la generación de main.
 concurrency:
   group: osm-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

@@ -26,6 +26,7 @@ const MINOR = new Set(['residential', 'unclassified', 'service', 'living_street'
 const BUSWAY_KEYS = ['busway', 'busway:right', 'busway:left', 'busway:both'];
 // 25: voie réservée aux bus. 26: ancien axe principal transformé pour bus et vélos (ex. Rue de Rivoli).
 function roadCat(t) {
+  if (/^(yes|avalanche_protector)$/.test(t.tunnel || '') || t.covered === 'yes') return 0;
   if (ROAD[t.highway]) return ROAD[t.highway];
   if (t.highway === 'busway') return 25;
   const psv = /designated|yes/.test(t.bus || '') || /designated|yes/.test(t.psv || '');
@@ -49,10 +50,22 @@ function tile(lat, lon) {
   if (!t) { t = { lat: [], lon: [], cat: [], ex: [], nm: [], names: new Map([['', 0]]) }; tiles.set(k, t); }
   return t;
 }
+function cut(s, n) {
+  s = String(s || '').trim();
+  if (s.length <= n) return s;
+  const c = s.slice(0, n - 1), i = c.lastIndexOf(' ');
+  return (i > n * 0.6 ? c.slice(0, i) : c).replace(/[\s,;:·–-]+$/, '') + '…';
+}
+function cutFields(name) {
+  const f = String(name || '').split('\t');
+  f[0] = cut(f[0], 80);
+  if (f[1] && f[1].length > 160) { const L = f[1].split(' · '); while (L.length > 1 && L.join(' · ').length > 160) L.pop(); f[1] = L.join(' · '); }
+  return f.join('\t');
+}
 function add(lat, lon, cat, ex, name) {
   if (!(lat > -90 && lat < 90 && lon > -180 && lon < 180)) return;
   const t = tile(lat, lon);
-  name = (name || '').slice(0, 80);
+  name = cutFields(name);
   let i = t.names.get(name);
   if (i === undefined) { i = t.names.size; t.names.set(name, i); }
   t.lat.push(lat); t.lon.push(lon); t.cat.push(cat); t.ex.push(Math.max(0, Math.min(255, ex | 0))); t.nm.push(i);
@@ -104,7 +117,8 @@ function classify(t) {
   if (t.highway === 'bus_stop') {
     const refs = new Set(busLines.get(+t['@id']) || []);
     for (const r of String(t.route_ref || t['route_ref:bus'] || '').split(/[;,]/)) { const x = r.trim(); if (x && x.length <= 6) refs.add(x); }
-    const lines = [...refs].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · ');
+    const clean = new Set([...refs].map(x => String(x).replace(/:(A|R|AR|ALLER|RETOUR)$/i, '').trim()).filter(Boolean));
+    const lines = [...clean].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · ');
     return [0, 0, lines ? name + '\t' + lines : name];
   }
   if ((t.railway === 'station' && (t.station === 'subway' || t.subway === 'yes')) || (t.railway === 'subway_entrance' && name)) return [1, 0, name];
@@ -117,23 +131,23 @@ function classify(t) {
   if (t.amenity === 'parking' && !priv) {
     const kind = { underground: 1, 'multi-storey': 2, street_side: 3, lane: 3, on_kerb: 3, half_on_kerb: 3 }[t.parking] || 0;
     const fee = { yes: 1, no: 2 }[t.fee] || 0;
-    return [4, kind | (fee << 2), (t.name || '').slice(0, 50)];
+    return [4, kind | (fee << 2), cut(t.name, 50)];
   }
   if (t.amenity === 'bicycle_parking' && !priv) return [5, parseInt(t.capacity, 10) || 0, ''];
   if (t.amenity === 'bicycle_rental') return [6, 0, name || t.network || t.operator || ''];
   // Lugares del día a día con nombre o marca (Carrefour, Lidl, pharmacie, collège…). El «extra» indica el tipo.
-  const label = (t.brand || t.name || '').slice(0, 60);
+  const label = cut(t.brand || t.name, 60);
   if (t.shop && !/^(vacant|no|disused)$/.test(t.shop) && !t['disused:shop']) {
     const sub = { supermarket: 1, convenience: 2, bakery: 3 }[t.shop] || 0;
     return [FOOD.has(t.shop) ? 10 : 11, sub, sub ? label : ''];
   }
   if (t.amenity === 'marketplace') return [10, 4, label];
-  const health = { pharmacy: 1, doctors: 2, clinic: 3, hospital: 3, dentist: 4 }[t.amenity];
+  const health = { pharmacy: 1, doctors: 2, hospital: 3, dentist: 4, clinic: 5 }[t.amenity];
   if (health) return [12, health, label];
   if (t.amenity === 'school' || t.amenity === 'kindergarten') {
     const fr = (t['school:FR'] || '').toLowerCase();
     const lvl = t.amenity === 'kindergarten' || /maternelle/.test(fr) ? 1 : /l[eé]mentaire|primaire/.test(fr) ? 2 : /coll[eè]ge/.test(fr) ? 3 : /lyc[eé]e/.test(fr) ? 4 : 5;
-    return [14, lvl, (t.name || '').slice(0, 60)];
+    return [14, lvl, cut(t.name, 60)];
   }
   if (t.leisure === 'fitness_centre') return [16, 1, label];
   if (t.leisure === 'sports_centre' && !PRIVATE.test(t.access || '')) return [16, /swimming/.test(t.sport || '') ? 3 : 2, label];
@@ -205,7 +219,7 @@ function loadGpe(file) {
     if (!hit) { missing.push(text); continue; }
     if (hit.skip) continue;
     const display = p[nameKeys[0]] || text;
-    add(g.coordinates[1], g.coordinates[0], 7, 0, String(display).slice(0, 60) + '\t' + hit.lines + '\t' + hit.open);
+    add(g.coordinates[1], g.coordinates[0], 7, 0, cut(display, 60) + '\t' + hit.lines + '\t' + hit.open);
     ok++;
   }
   STATS.gpe = ok;
@@ -484,7 +498,7 @@ function loadFibre(file) {
         mode = hit.mode;
         const oy = /^\d{4}/.test(od) ? +od.slice(0, 4) : 0; // una fecha ya pasada en OSM no se tiene en cuenta
         const open = oy >= new Date().getFullYear() ? String(oy) : hit.open;
-        c[2] = [nm.slice(0, 60), hit.line, open, mode].join('\t');
+        c[2] = [cut(nm, 60), hit.line, open, mode].join('\t');
         futureCount++; futureCities[hit.city + ' ' + hit.mode + ' ' + hit.line] = (futureCities[hit.city + ' ' + hit.mode + ' ' + hit.line] || 0) + 1;
         if (futureLog.length < 300) futureLog.push(`${p[0].toFixed(3)},${p[1].toFixed(3)} ${c[2].replace(/\t/g, ' | ')}`);
       }
@@ -527,7 +541,7 @@ function loadFibre(file) {
   const bad = Object.entries(MIN).filter(([k, v]) => !((STATS[k] || 0) >= v)).map(([k, v]) => `${k}=${STATS[k] || 0} (mínimo ${v})`);
   console.log('Recuentos:', JSON.stringify(STATS));
   if (process.env.STRICT && bad.length) { console.error('ERROR: extracto incompleto, no se publica. ' + bad.join(', ')); process.exit(1); }
-  const meta = { sitesQuarter: (process.env.SITES_Q || '').replace('_', ' ') || null, fibreQuarter: communes._q || null, stats: STATS };
+  const meta = { sitesQuarter: (process.env.SITES_Q || '').replace('_', ' ') || null, fibreQuarter: communes._q || null, healthV: 2, stats: STATS };
   const header = Buffer.from(JSON.stringify({ v: 1, built: new Date().toISOString(), licence: 'ODbL 1.0 — © les contributeurs OpenStreetMap; horaires SNCF Voyageurs (ODbL)', tiles: index, communes, meta }), 'utf8');
   const pre = Buffer.alloc(10); pre.write('RVOSM1', 0, 'latin1'); pre.writeUInt32LE(header.length, 6);
   fs.writeFileSync(OUT, Buffer.concat([pre, header, ...blobs]));
