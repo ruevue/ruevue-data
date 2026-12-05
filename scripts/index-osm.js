@@ -338,7 +338,7 @@ function loadBusRoutes(file) {
 // Trenes de todos los días (ver scripts/trains.js): paradas de las líneas regionales con sus coordenadas.
 // Una estación se guarda si es miembro de una de esas líneas o si tiene una de sus paradas a menos de 400 m
 // (las paradas suelen estar en el andén, a unos metros del punto de la estación).
-const trainStopById = new Map(); // id de nodo → true si alguna línea es TER de la SNCF
+const trainStopById = new Map(); // id de nodo → etiqueta: «TER», «Nice–Digne» o ''
 const trainStops = new Map();    // celda → [{la, lo, ter}]
 let trainDropped = 0; const trainDroppedLog = [], trainKeptLog = [];
 function loadTrains(relsFile, stopsFile) {
@@ -363,14 +363,14 @@ function loadTrains(relsFile, stopsFile) {
 }
 // null = ninguna línea de todos los días cerca (estación solo TGV, Intercités, turística o cerrada).
 function trainLabel(la, lo, id) {
-  if (trainStopById.has(id)) return trainStopById.get(id) ? 'TER' : '';
+  if (trainStopById.has(id)) return trainStopById.get(id) || '';
   const cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
-  let found = false, ter = false;
+  let found = false, label = '';
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of trainStops.get((cla + i) + ',' + (clo + j)) || []) {
     const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180);
-    if (dx * dx + dy * dy <= 400 * 400) { found = true; ter = ter || s.ter; }
+    if (dx * dx + dy * dy <= 400 * 400) { found = true; label = label || s.ter; }
   }
-  return found ? (ter ? 'TER' : '') : null;
+  return found ? label : null;
 }
 // Gares SNCF (« Horaires SNCF », SNCF Voyageurs, ODbL; ver scripts/ter-gtfs.js): fuente principal de los trenes de todos
 // los días fuera de Île-de-France. OpenStreetMap no tiene las líneas TER de muchas estaciones (Troyes, Carnoules, Gevrey…);

@@ -53,19 +53,24 @@ function isRegional(tags) {
   return REGIONAL_NAME.test(txt);
 }
 const isSncfTer = tags => SNCF_TER.test([tags.network, tags.name, tags.operator, tags.brand].filter(Boolean).join(' '));
+// Chemins de fer de Provence (Nice–Digne): van en la red «Zou !» de la Región, pero no son TER de la SNCF (billete y
+// horarios propios). En Niza salían como «Train Gambetta (TER)»; ahora como «Train Gambetta (ligne Nice–Digne)».
+const PROVENCE = /chemins de fer de provence|train des pignes/i;
+const stopLabel = tags => { const txt = [tags.network, tags.name, tags.operator, tags.brand].filter(Boolean).join(' ');
+  return PROVENCE.test(txt) ? 'Nice–Digne' : SNCF_TER.test(txt) ? 'TER' : ''; };
 
-// Nodos miembro de las líneas regionales (paradas y andenes): id → true si alguna de sus líneas es TER de la SNCF.
+// Nodos miembro de las líneas regionales (paradas y andenes): id → etiqueta de la estación («TER», «Nice–Digne» o '').
 function regionalStopIds(relations) {
   const ids = new Map();
   for (const r of relations) {
     if (!isRegional(r.tags)) continue;
-    const ter = isSncfTer(r.tags);
-    for (const m of r.members) if (m.type === 'n') ids.set(m.id, ids.get(m.id) || ter);
+    const label = stopLabel(r.tags);
+    for (const m of r.members) if (m.type === 'n') ids.set(m.id, ids.get(m.id) || label);
   }
   return ids;
 }
 
-module.exports = { parseRelations, isRegional, isSncfTer, regionalStopIds };
+module.exports = { parseRelations, isRegional, isSncfTer, stopLabel, regionalStopIds };
 
 if (require.main === module) {
   const file = process.argv[2];
