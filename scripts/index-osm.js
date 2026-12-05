@@ -3,7 +3,7 @@
 // Uso: node scripts/index-osm.js filtered.geojsonseq ruevue-osm.bin [gares-idf.geojson] [gares-gpe.geojson] [fibre.csv] [sites.csv] [busroutes.opl] [railroutes.opl] [trainrels.opl] [trainstops.opl] [gares-sncf.tsv]
 // Categorías: 0 bus, 1 metro, 2 tram, 3 RER, 4 aparcamiento, 5 aparcabicis, 6 alquiler bici, 7 futura estación, 8 antena móvil,
 // 9 estación de tren de todos los días (Transilien en Île-de-France; TER y cercanías en el resto, nunca solo TGV o Intercités),
-// 10-16 comercios y servicios, 20-26 vías. En los nombres de estaciones y paradas: "Nombre\tlíneas\tapertura".
+// 10-16 comercios y servicios, 17 funicular de una red de transporte (Lyon F1 y F2, Montmartre…), 20-26 vías. En los nombres de estaciones y paradas: "Nombre\tlíneas\tapertura".
 // Formato: "RVOSM1" + uint32 longitud de cabecera + cabecera JSON {built, tiles:{clave:[offset,len,n]}} + teselas gzip.
 // Cada tesela (0,5° x 0,5°): uint32 n, uint32 lenNombres, nombres JSON, relleno a 4, float32 lat[n], float32 lon[n], uint32 nombre[n], uint8 cat[n], uint8 extra[n].
 const fs = require('fs');
@@ -17,7 +17,7 @@ const communes = {};
 const GPE_TABLE = require('./gpe');
 const FUTURES = require('./futures');
 const STATS = {}; // recuentos por fuente, para validar el extracto antes de publicarlo
-let futureCount = 0, skippedFutures = 0; const futureLog = [], skippedLog = [], futureCities = {};
+let futureCount = 0, skippedFutures = 0; const futureLog = [], skippedLog = [], futureCities = {}, funicularLog = [];
 if (!IN || !OUT) { console.error('Uso: node index-osm.js entrada.geojsonseq salida.bin'); process.exit(1); }
 
 const ROAD = { motorway: 20, trunk: 21, primary: 22, secondary: 23, tertiary: 24 };
@@ -121,6 +121,10 @@ function classify(t) {
     const lines = [...clean].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).join(' · ');
     return [0, 0, lines ? name + '\t' + lines : name];
   }
+  // Funiculares de una red de transporte (Lyon F1 y F2 de TCL, Montmartre de la RATP…): categoría 17, con su línea si la tiene.
+  // Los turísticos o históricos, fuera. Antes se descartaban con los trenes y faltaban en el informe (pruebas del 05/12/2026).
+  if ((t.railway === 'station' || t.railway === 'halt') && t.station === 'funicular' && name && (t.network || t.operator)
+    && t.usage !== 'tourism' && t['railway:preserved'] !== 'yes') return [17, 0, name];
   if ((t.railway === 'station' && (t.station === 'subway' || t.subway === 'yes')) || (t.railway === 'subway_entrance' && name)) return [1, 0, name];
   if ((t.railway === 'station' || t.railway === 'halt') && /\bRER\b/.test(t.network || '')) return [3, 0, name];
   if (t.railway === 'tram_stop' || (t.railway === 'station' && t.station === 'light_rail')) return [2, 0, name];
@@ -246,7 +250,7 @@ function loadSites(file) {
   STATS.antennas = n;
   console.log('Antenas móviles:', n);
 }
-// Líneas de metro y tranvía fuera de Île-de-France (relaciones route=subway/tram/light_rail en OPL, con sus nodos):
+// Líneas de metro, tranvía y funicular fuera de Île-de-France (relaciones route=subway/tram/light_rail/funicular en OPL, con sus nodos):
 // cada estación toma los números de las líneas cuyas paradas están a pocos metros.
 const railStops = new Map(); // celda → [{la, lo, mode, ref}]
 const railById = new Map();  // id de nodo → Set de líneas (paradas que son miembros directos)
@@ -279,7 +283,7 @@ function loadRailRoutes(file) {
       const T = / T([^ ]*)/.exec(line), M = / M([^ ]*)/.exec(line); if (!T || !M) continue;
       const tags = {};
       for (const kv of T[1].split(',')) { const i = kv.indexOf('='); if (i > 0) tags[dec(kv.slice(0, i))] = dec(kv.slice(i + 1)); }
-      const ref = (tags.ref || '').trim(), mode = tags.route === 'subway' ? 1 : (tags.route === 'tram' || tags.route === 'light_rail') ? 2 : 0;
+      const ref = (tags.ref || '').trim(), mode = tags.route === 'subway' ? 1 : (tags.route === 'tram' || tags.route === 'light_rail') ? 2 : tags.route === 'funicular' ? 17 : 0;
       if (!ref || ref.length > 5 || !mode || /^(disused|abandoned|proposed)/.test(tags.state || '')) continue;
       const building = /^construction/.test(tags.state || '');
       const byId = building ? futById : railById, byCell = building ? futStops : railStops;
@@ -300,7 +304,7 @@ function loadRailRoutes(file) {
 }
 function railLines(la, lo, cat, id) {
   const refs = new Set(railById.get(id) || []);
-  const R = cat === 1 ? 150 : 100, cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
+  const R = cat === 2 ? 100 : 150, cla = Math.floor(la * 100), clo = Math.floor(lo * 100);
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of railStops.get((cla + i) + ',' + (clo + j)) || []) {
     if (s.mode !== cat) continue;
     const dy = (s.la - la) * 111320, dx = (s.lo - lo) * 111320 * Math.cos(la * Math.PI / 180);
@@ -502,7 +506,8 @@ function loadFibre(file) {
         futureCount++; futureCities[hit.city + ' ' + hit.mode + ' ' + hit.line] = (futureCities[hit.city + ' ' + hit.mode + ' ' + hit.line] || 0) + 1;
         if (futureLog.length < 300) futureLog.push(`${p[0].toFixed(3)},${p[1].toFixed(3)} ${c[2].replace(/\t/g, ' | ')}`);
       }
-      if ((c[0] === 1 || c[0] === 2) && railStops.size && !c[2].includes('\t')) { const L = railLines(p[0], p[1], c[0], +t['@id']); if (L) c[2] = (c[2] || (c[0] === 1 ? 'Station de métro' : 'Arrêt de tram')) + '\t' + L; }
+      if ((c[0] === 1 || c[0] === 2 || c[0] === 17) && railStops.size && !c[2].includes('\t')) { const L = railLines(p[0], p[1], c[0], +t['@id']); if (L) c[2] = (c[2] || (c[0] === 1 ? 'Station de métro' : 'Arrêt de tram')) + '\t' + L; }
+      if (c[0] === 17) { STATS.funicular = (STATS.funicular || 0) + 1; if (funicularLog.length < 80) funicularLog.push(c[2].replace('\t', ' [') + (c[2].includes('\t') ? ']' : '')); }
       add(p[0], p[1], c[0], c[1], c[2]);
     }
     if (++n % 1e6 === 0) console.log(n, 'objetos');
@@ -550,6 +555,7 @@ function loadFibre(file) {
   console.log('  SNCF según OpenStreetMap pero sin trenes en el horario (no se guardan):', sncfNoServiceLog.join(' | '));
   console.log('  ejemplos guardadas:', trainKeptLog.join(' | '));
   for (const l of trainDroppedLog) console.log('  tren descartada:', l);
+  console.log('Funiculares:', STATS.funicular || 0, '·', funicularLog.join(' | '));
   console.log('Estaciones en obras fuera de Île-de-France:', futureCount, '· descartadas por no corresponder a un proyecto verificado:', skippedFutures);
   for (const l of [...new Set(futureLog)].sort()) console.log('  obra:', l);
   console.log('Estaciones en obras por proyecto:', JSON.stringify(futureCities));

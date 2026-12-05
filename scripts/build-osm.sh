@@ -62,8 +62,8 @@ osmium tags-filter france.osm.pbf \
 # Líneas de autobús: relaciones route=bus (solo la relación, sin sus miembros) en texto OPL, para saber qué líneas paran en cada parada.
 osmium tags-filter france.osm.pbf r/route=bus -R -o busroutes.osm.pbf --overwrite || echo "AVISO: líneas de bus"
 if [ -f busroutes.osm.pbf ]; then osmium cat busroutes.osm.pbf -f opl -o busroutes.opl --overwrite || true; rm -f busroutes.osm.pbf; fi
-# Líneas de metro y tranvía fuera de Île-de-France: relaciones con sus paradas (y coordenadas) en OPL.
-osmium tags-filter france.osm.pbf r/route=subway,tram,light_rail -o railroutes.osm.pbf --overwrite || echo "AVISO: líneas de metro y tranvía"
+# Líneas de metro, tranvía y funicular fuera de Île-de-France: relaciones con sus paradas (y coordenadas) en OPL.
+osmium tags-filter france.osm.pbf r/route=subway,tram,light_rail,funicular -o railroutes.osm.pbf --overwrite || echo "AVISO: líneas de metro, tranvía y funicular"
 if [ -f railroutes.osm.pbf ]; then osmium cat railroutes.osm.pbf -f opl -o railroutes.opl --overwrite || true; rm -f railroutes.osm.pbf; fi
 # Trenes de todos los días (TER, cercanías, tram-train; nunca solo TGV o Intercités): relaciones route=train sin sus miembros,
 # las paradas de las líneas regionales (scripts/trains.js) y después solo esos nodos, con sus coordenadas.
